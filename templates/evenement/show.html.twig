@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Evenement{% endblock %}
+
+{% block body %}
+    <h1>Evenement</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ evenement.id }}</td>
+            </tr>
+            <tr>
+                <th>Titre</th>
+                <td>{{ evenement.titre }}</td>
+            </tr>
+            <tr>
+                <th>Type_evnm</th>
+                <td>{{ evenement.typeEvnm }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ evenement.description }}</td>
+            </tr>
+            <tr>
+                <th>Date_debut</th>
+                <td>{{ evenement.dateDebut ? evenement.dateDebut|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Date_fin</th>
+                <td>{{ evenement.dateFin ? evenement.dateFin|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Lieu</th>
+                <td>{{ evenement.lieu }}</td>
+            </tr>
+            <tr>
+                <th>Organisateur_id</th>
+                <td>{{ evenement.organisateurId }}</td>
+            </tr>
+            <tr>
+                <th>Statut</th>
+                <td>{{ evenement.statut }}</td>
+            </tr>
+            <tr>
+                <th>Nombre_max_participant</th>
+                <td>{{ evenement.nombreMaxParticipant }}</td>
+            </tr>
+            <tr>
+                <th>Recompense_id</th>
+                <td>{{ evenement.recompenseId }}</td>
+            </tr>
+            <tr>
+                <th>Visibilite</th>
+                <td>{{ evenement.visibilite ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Participants</th>
+                <td>{{ evenement.participants ? evenement.participants|join(', ') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_evenement_index') }}">back to list</a>
+
+    <a href="{{ path('app_evenement_edit', {'id': evenement.id}) }}">edit</a>
+
+    {{ include('evenement/_delete_form.html.twig') }}
+{% endblock %}
