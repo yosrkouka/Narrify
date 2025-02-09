@@ -1,15 +1,32 @@
 {{ form_start(form, {'attr': {'class': 'form-container animated fadeIn'}}) }}
     <div class="form-card">
-        <h2 class="form-title">Formulaire d'événement</h2>
+        <h2 class="form-title">Formulaire de Donation</h2>
 
         <div class="form-group">
-            {{ form_label(form.titre, 'Titre', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.titre, {'attr': {'class': 'form-input', 'placeholder': 'Entrez le titre de l\'événement'}}) }}
+            {{ form_label(form.nom, 'Nom de la donation', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.nom, {'attr': {'class': 'form-input', 'placeholder': 'Entrez le nom de la donation'}}) }}
         </div>
 
         <div class="form-group">
             {{ form_label(form.description, 'Description', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.description, {'attr': {'class': 'form-input', 'placeholder': 'Décrivez l\'événement', 'rows': 4}}) }}
+            {{ form_widget(form.description, {'attr': {'class': 'form-input', 'placeholder': 'Décrivez la donation', 'rows': 4}}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.type_don, 'Type de don', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.type_don, {'attr': {'class': 'form-input'}}) }}
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                {{ form_label(form.objectif_montant, 'Objectif de montant', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.objectif_montant, {'attr': {'class': 'form-input', 'placeholder': 'Montant cible'}}) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.montant_actuel, 'Montant actuel', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.montant_actuel, {'attr': {'class': 'form-input', 'placeholder': 'Montant collecté'}}) }}
+            </div>
         </div>
 
         <div class="form-row">
@@ -25,28 +42,8 @@
         </div>
 
         <div class="form-group">
-            {{ form_label(form.lieu, 'Lieu', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.lieu, {'attr': {'class': 'form-input', 'placeholder': 'Où se déroule l\'événement ?'}}) }}
-        </div>
-
-        <div class="form-group">
-            {{ form_label(form.type_evnm, 'Type d\'événement', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.type_evnm, {'attr': {'class': 'form-input'}}) }}
-        </div>
-
-        <div class="form-group">
             {{ form_label(form.statut, 'Statut', {'label_attr': {'class': 'form-label'}}) }}
             {{ form_widget(form.statut, {'attr': {'class': 'form-input'}}) }}
-        </div>
-
-        <div class="form-group">
-            {{ form_label(form.nombre_max_participant, 'Participants max', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.nombre_max_participant, {'attr': {'class': 'form-input', 'placeholder': 'Nombre maximum de participants'}}) }}
-        </div>
-
-        <div class="form-group">
-            {{ form_label(form.visibilite, 'Visibilité', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.visibilite, {'attr': {'class': 'form-checkbox'}}) }}
         </div>
 
         <button type="submit" class="form-button">

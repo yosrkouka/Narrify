@@ -1,5 +1,5 @@
-<form method="post" action="{{ path('evenement_delete', {'id': evenement.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet événement ?');">
-    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ evenement.id) }}">
+<form method="post" action="{{ path('donation_delete', {'id': donation.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette donation ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ donation.id) }}">
     <button type="submit" class="delete-button">
         <i class="fas fa-trash"></i> Supprimer
     </button>
