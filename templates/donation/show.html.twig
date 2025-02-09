@@ -29,13 +29,13 @@
         </div>
 
         <div class="donation-actions">
-            <a href="{{ path('donation_edit', {'id': donation.id}) }}" class="action-button">
+            <a href="{{ path('app_donation_edit', {'id': donation.id}) }}" class="action-button">
                 <i class="fas fa-edit"></i> Modifier
             </a>
             {{ include('donation/_delete_form.html.twig') }}
         </div>
 
-        <a href="{{ path('donation_index') }}" class="back-link">
+        <a href="{{ path('app_donation_index') }}" class="back-link">
             <i class="fas fa-arrow-left"></i> Retour à la liste
         </a>
     </div>
