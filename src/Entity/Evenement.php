@@ -1,9 +1,10 @@
 <?php
 
 namespace App\Entity;
+
 use App\Enum\TypeEvnm;
 use App\Enum\Statut;
-use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints as Assert; 
 use App\Repository\EvenementRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -17,42 +18,83 @@ class Evenement
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "Le titre ne peut pas être vide.")]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: "Le titre doit contenir au moins 2 caractères.",
+        maxMessage: "Le titre ne peut pas dépasser 255 caractères."
+    )]
     private ?string $titre = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\Choice(callback: [TypeEvnm::class, 'getTypes'])]
+    #[Assert\NotBlank(message: "Le type d'événement ne peut pas être vide.")]
+    #[Assert\Choice(callback: [TypeEvnm::class, 'getTypes'], message: "Le type d'événement est invalide.")]
     private ?string $type_evnm = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: "La description ne peut pas être vide.")]
+    #[Assert\Length(
+        min: 10,
+        max: 1000,
+        minMessage: "La description doit contenir au moins 10 caractères.",
+        maxMessage: "La description ne peut pas dépasser 1000 caractères."
+    )]
     private ?string $description = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[Assert\NotBlank(message: "La date de début ne peut pas être vide.")]
+    #[Assert\DateTime(message: "La date de début doit être une date valide.")]
     private ?\DateTimeInterface $date_debut = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[Assert\NotBlank(message: "La date de fin ne peut pas être vide.")]
+    #[Assert\DateTime(message: "La date de fin doit être une date valide.")]
+    #[Assert\GreaterThan(
+        propertyPath: "date_debut",
+        message: "La date de fin doit être postérieure à la date de début."
+    )]
     private ?\DateTimeInterface $date_fin = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "Le lieu ne peut pas être vide.")]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: "Le lieu doit contenir au moins 2 caractères.",
+        maxMessage: "Le lieu ne peut pas dépasser 255 caractères."
+    )]
     private ?string $lieu = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "L'ID de l'organisateur ne peut pas être vide.")]
+    #[Assert\Positive(message: "L'ID de l'organisateur doit être un nombre positif.")]
     private ?int $organisateur_id = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\Choice(callback: [Statut::class, 'getStatuts'])]
+    #[Assert\NotBlank(message: "Le statut ne peut pas être vide.")]
+    #[Assert\Choice(callback: [Statut::class, 'getStatuts'], message: "Le statut est invalide.")]
     private ?string $statut = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "Le nombre maximum de participants ne peut pas être vide.")]
+    #[Assert\Positive(message: "Le nombre maximum de participants doit être un nombre positif.")]
     private ?int $nombre_max_participant = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "L'ID de la récompense ne peut pas être vide.")]
+    #[Assert\Positive(message: "L'ID de la récompense doit être un nombre positif.")]
     private ?int $recompense_id = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(message: "La visibilité ne peut pas être nulle.")]
     private ?bool $visibilite = null;
 
     #[ORM\Column(type: Types::ARRAY)]
+    #[Assert\NotNull(message: "La liste des participants ne peut pas être nulle.")]
     private array $participants = [];
+
+    
 
     public function getId(): ?int
     {

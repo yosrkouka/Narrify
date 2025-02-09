@@ -7,6 +7,7 @@ use App\Enum\StatutDon;
 use App\Repository\DonationRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert; 
 
 #[ORM\Entity(repositoryClass: DonationRepository::class)]
 class Donation
@@ -17,36 +18,70 @@ class Donation
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "Le nom ne peut pas être vide.")]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: "Le nom doit contenir au moins 2 caractères.",
+        maxMessage: "Le nom ne peut pas dépasser 255 caractères."
+    )]
     private ?string $nom = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: "La description ne peut pas être vide.")]
+    #[Assert\Length(
+        min: 10,
+        max: 1000,
+        minMessage: "La description doit contenir au moins 10 caractères.",
+        maxMessage: "La description ne peut pas dépasser 1000 caractères."
+    )]
     private ?string $description = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\Choice(callback: [TypeDon::class, 'getTypes'])]
+    #[Assert\NotBlank(message: "Le type de don ne peut pas être vide.")]
+    #[Assert\Choice(callback: [TypeDon::class, 'getTypes'], message: "Le type de don est invalide.")]
     private ?string $type_don = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "L'objectif de montant ne peut pas être vide.")]
+    #[Assert\Positive(message: "L'objectif de montant doit être un nombre positif.")]
     private ?float $objectif_montant = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "Le montant actuel ne peut pas être vide.")]
+    #[Assert\PositiveOrZero(message: "Le montant actuel doit être un nombre positif ou zéro.")]
     private ?float $montant_actuel = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[Assert\NotBlank(message: "La date de début ne peut pas être vide.")]
+    #[Assert\DateTime(message: "La date de début doit être une date valide.")]
     private ?\DateTimeInterface $date_debut = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[Assert\NotBlank(message: "La date de fin ne peut pas être vide.")]
+    #[Assert\DateTime(message: "La date de fin doit être une date valide.")]
+    #[Assert\GreaterThan(
+        propertyPath: "date_debut",
+        message: "La date de fin doit être postérieure à la date de début."
+    )]
     private ?\DateTimeInterface $date_fin = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\Choice(callback: [StatutDon::class, 'getStatuts'])]
+    #[Assert\NotBlank(message: "Le statut ne peut pas être vide.")]
+    #[Assert\Choice(callback: [StatutDon::class, 'getStatuts'], message: "Le statut est invalide.")]
     private ?string $statut = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "L'ID du bénéficiaire ne peut pas être vide.")]
+    #[Assert\Positive(message: "L'ID du bénéficiaire doit être un nombre positif.")]
     private ?int $beneficiaire_id = null;
 
     #[ORM\Column(type: Types::ARRAY)]
+    #[Assert\NotNull(message: "La liste des donateurs ne peut pas être nulle.")]
     private array $donateurs_list = [];
+
+    // ... (méthodes getters et setters)
+
 
     public function getId(): ?int
     {
