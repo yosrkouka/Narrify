@@ -1,53 +1,43 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Donation index{% endblock %}
+{% block title %}Liste des événements{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/evenement.css') }}">
+{% endblock %}
 
 {% block body %}
-    <h1>Donation index</h1>
+    <div class="page-container">
+        <h1 class="page-title">Liste des événements</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>Description</th>
-                <th>Type_don</th>
-                <th>Objectif_montant</th>
-                <th>Montant_actuel</th>
-                <th>Date_debut</th>
-                <th>Date_fin</th>
-                <th>Statut</th>
-                <th>Beneficiaire_id</th>
-                <th>Donateurs_list</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for donation in donations %}
-            <tr>
-                <td>{{ donation.id }}</td>
-                <td>{{ donation.nom }}</td>
-                <td>{{ donation.description }}</td>
-                <td>{{ donation.typeDon }}</td>
-                <td>{{ donation.objectifMontant }}</td>
-                <td>{{ donation.montantActuel }}</td>
-                <td>{{ donation.dateDebut ? donation.dateDebut|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ donation.dateFin ? donation.dateFin|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ donation.statut }}</td>
-                <td>{{ donation.beneficiaireId }}</td>
-                <td>{{ donation.donateursList ? donation.donateursList|join(', ') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_donation_show', {'id': donation.id}) }}">show</a>
-                    <a href="{{ path('app_donation_edit', {'id': donation.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="12">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+        <div class="event-grid">
+            {% for evenement in evenements %}
+                <div class="event-card animated fadeInUp">
+                    <h2 class="event-title">{{ evenement.titre }}</h2>
+                    <p class="event-description">{{ evenement.description }}</p>
+                    <p class="event-date">
+                        <i class="fas fa-calendar-alt"></i> {{ evenement.date_debut|date('d/m/Y') }} - {{ evenement.date_fin|date('d/m/Y') }}
+                    </p>
+                    <p class="event-location">
+                        <i class="fas fa-map-marker-alt"></i> {{ evenement.lieu }}
+                    </p>
+                    <div class="event-actions">
+                        <a href="{{ path('evenement_show', {'id': evenement.id}) }}" class="action-button">
+                            <i class="fas fa-eye"></i> Voir
+                        </a>
+                        <a href="{{ path('evenement_edit', {'id': evenement.id}) }}" class="action-button">
+                            <i class="fas fa-edit"></i> Modifier
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <p class="no-events">Aucun événement trouvé.</p>
+            {% endfor %}
+        </div>
 
-    <a href="{{ path('app_donation_new') }}">Create new</a>
+        <a href="{{ path('evenement_new') }}" class="create-button">
+            <i class="fas fa-plus"></i> Créer un nouvel événement
+        </a>
+    </div>
 {% endblock %}
