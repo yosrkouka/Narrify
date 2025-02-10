@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Chapter index{% endblock %}
+
+{% block body %}
+    <h1 style="color:white;">Chapter index</h1>
+
+    <table class="table" style="color:white;">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Tag</th>
+                <th>Content</th>
+                <th>Choices</th>
+                <th>actions</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+        {% for chapter in chapters %}
+            <tr>
+                <td >{{ chapter.id }}</td>
+                <td>{{ chapter.tag }}</td>
+                <td>{{ chapter.content }}</td>
+                
+                <td>
+                    {% if chapter.choices is not empty %}
+                        <ul>
+                            {% for choice in chapter.choices %}
+                                <li>{{ choice.tag }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No choices available.</p>
+                    {% endif %}
+                </td>
+           
+                
+                <td>
+                    <a href="{{ path('app_chapter_show', {'id': chapter.id}) }}">show</a>
+                    <a href="{{ path('app_chapter_edit', {'id': chapter.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_chapter_new') }}">Create new</a>
+{% endblock %}
