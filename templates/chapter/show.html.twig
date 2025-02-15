@@ -7,7 +7,7 @@
    
 {% endblock %}
 {% block body %}
-    <h1 style="color:white;">Chapter</h1>
+    <h1 style="color:white;">Lire les chapitres</h1>
 
 
 <div class="breadcrumb-option">
@@ -36,6 +36,12 @@
                     <h2 style="font-family:Cursive;color:black;text-align: center;">{{chapter.tag}}<h2>
                       <p style="color:black;"> {{chapter.content}}</p>
                     </div>
+                    <div> 
+                    <a href="{{ path('app_chapter_edit', {'id': chapter.id}) }}" class="" target="_blank">
+                         <i class="fa fa-edit"></i> Modifier le chapitre 
+                    </a><br>
+                    </div>
+                    <br>
                     <div class="anime__details__episodes">
                         <div class="section-title">
                             <h5 class="h5test">Chapitre suivant</h5>
@@ -44,11 +50,10 @@
                     {% if chapter.choices is not empty %}
     <div class="container-buttons">
         {% for choice in chapter.choices %}
-          
                 <div class="tooltip-container">
-                    <button class="btn-scenario" onmouseover="showTooltip(this)" onmouseout="hideTooltip(this)">
+                    <button class="btn-scenario" onmouseover="showTooltip(this)" onmouseout="hideTooltip(this)" onclick="window.location.href='{{ path('app_chapter_show', {'id': choice.id}) }}'">
                       Scenario {{ loop.index == 1 ? 'A' : 'B' }}
-
+                        
                     </button>
                     <span class="tooltip-text">{{ choice.tag }}</span>
                 </div>

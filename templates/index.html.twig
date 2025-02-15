@@ -57,7 +57,7 @@
                                             <li>{{ story.status }}</li>
                                             <li>{{ story.genre }}</li>
                                         </ul>
-                                        <h5><a href="#">{{ story.title }}</a></h5>
+                                        <h5><a href="{{ path('app_story_show', {'id': story.id}) }}">{{ story.title }}</a></h5>
                                     </div>
                                 </div>
                             </div>
@@ -84,7 +84,7 @@
                                      data-setbg="{{ asset('img/hero/' ~ story.coverPhoto) }}">
                                     <div class="ep">18 / ?</div>
                                     <div class="view"><i class="fa fa-eye"></i> </div>
-                                    <h5><a href="#">{{ story.title }}</a></h5>
+                                    <h5><a href="{{ path('app_story_show', {'id': story.id}) }}">{{ story.title }}</a></h5>
                                 </div>
                             {% endfor %}
                         </div>

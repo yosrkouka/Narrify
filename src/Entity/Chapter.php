@@ -31,13 +31,17 @@ class Chapter
 
     // Define relationship to Story (One Chapter belongs to One Story)
     #[ORM\ManyToOne(targetEntity: Story::class, inversedBy: 'chapters')]
-    #[ORM\JoinColumn(nullable: false)]
-    #[Assert\NotBlank(message: 'Selectionner votre hisoire ')]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]   // Add onDelete="CASCADE"
+    #[Assert\NotBlank(message: 'Selectionner votre histoire')]
     private ?Story $story = null;
+    
+    #[ORM\Column]
+    private ?bool $locked = null;
 
     public function __construct()
     {
-        $this->choices = new ArrayCollection(); // Initialize the collection
+        $this->choices = new ArrayCollection();
+        $this->locked=true; // Initialize the collection
     }
 
     public function getId(): ?int
@@ -90,6 +94,18 @@ class Chapter
     public function setStory(?Story $story): static
     {
         $this->story = $story;
+        return $this;
+    }
+
+    public function isLocked(): ?bool
+    {
+        return $this->locked;
+    }
+
+    public function setLocked(bool $locked): static
+    {
+        $this->locked = $locked;
+
         return $this;
     }
 }

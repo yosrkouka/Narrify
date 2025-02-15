@@ -4,7 +4,7 @@
 
 {% block body %}
     <div class="containerSC">
-        <h3>Nouveau Chapitre</h3>
+        <h3>Nouveau Chapitre <div>{{idStory}}</div><p>test: {{chapter.story.id}}</p></h3>
 
         {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
 
@@ -62,18 +62,11 @@
             </div>
 
             <!-- Story Field -->
-            <div class="input-group input-group-icon">
-                {{ form_widget(form.story) }}
-                <div class="input-icon">
-                    <i class="fa fa-book"></i>
-                </div>
-                {% if form_errors(form.story) %}
-                    <div class="form-error">{{ form_errors(form.story) }}</div>
-                {% endif %}
-            </div>
+            
+         
         </div>
 
-        <button class="btn btn-primary">Submit</button>
+        <button class=".site-btn btn-primary">Submit</button>
 
         {{ form_end(form) }}
     </div>

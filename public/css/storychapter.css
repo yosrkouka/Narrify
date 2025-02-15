@@ -303,3 +303,71 @@ select option {
     margin-left: 70%;
     
 }
+/*--------------anime details------------------*/
+.details_pic_2{
+  width: 1000px;
+  height: 1000px;
+}
+/* Section des chapitres */
+.chapter-section {
+  margin-top: 30px;
+}
+
+.chapter-section h4 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.chapter-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 200px;
+  margin: 10px;
+  margin-left: 250px;
+  background-color: #0000005e;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.chapter-box:hover {
+  transform: scale(1.05);
+  background-color: #e0e0e0;
+}
+
+.chapter-box span {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.chapter-box i {
+  font-size: 30px;
+  color: #555;
+}
+
+.chapter-box a i {
+  color: #ffffff; /* Couleur pour l'icône de verrouillage */
+}
+
+.chapter-box i.fa-lock {
+  color: #ffffff; /* Cadenas en rouge */
+}
+.chapter-box i.fa-shield-alt {
+  color: #ffffff; /* Cadenas en rouge */
+}
+
+.chapter-box i.fa-unlock {
+  color: #12009b; /* Livre ouvert en vert */
+}
+
+.text-muted {
+  color: #888;
+}

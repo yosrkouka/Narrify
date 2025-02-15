@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="{{ asset('css/slicknav.min.css') }}" type="text/css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}" type="text/css">
      <link rel="stylesheet" href="{{ asset('css/storychapter.css') }}">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <style>
     /* Centrer les boutons dans une liste */
 
@@ -59,7 +61,7 @@ form .form-group.has-error textarea {
                 <div class="col-lg-2">
                     <div class="header__logo">
                         <a href="{{ path('home') }}">
-                            <img src="{{ asset('images/logo.png') }}" alt="">
+                            <img src="{{ asset('img/logo.png') }}" alt="">
                         </a>
                     </div>
                 </div>
@@ -86,8 +88,12 @@ form .form-group.has-error textarea {
                 </div>
                 <div class="col-lg-2">
                     <div class="header__right">
+                        
                         <a href="#" class="search-switch"><span class="icon_search"></span></a>
                         <a href="#"><span class="icon_profile"></span></a>
+                        <a href="{{ path('app_story_new') }}" class="add-story-btn">
+                     <span class="icon_plus"></span>
+                        </a>
                     </div>
                 </div>
             </div>

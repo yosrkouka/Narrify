@@ -4,11 +4,11 @@
 
 {% block body %}
 
-    <h3>Nouvelle histoire</h3>
+ 
     {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
 
     <div class="containerSC">
-        <form>
+        
             <div class="row">
                 <h4 style="text-align: center;">Details</h4>
 
@@ -71,9 +71,9 @@
                 </div>
             </div>
 
-            <button class="btn btn-primary">Submit</button>
-            <a href="{{ path('app_chapter_new') }}">Ajouter des chapitres</a>
-        </form>
+            <button class="site-btn primary-btn">Submit</button>
+           
+        
     </div>
 
     {{ form_end(form) }}

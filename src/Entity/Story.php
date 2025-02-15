@@ -49,6 +49,7 @@ class Story
      * @var Collection<int, Chapter>
      */
     #[ORM\OneToMany(targetEntity: Chapter::class, mappedBy: 'relation')]
+   
     private Collection $chapters;
 
     public function __construct()

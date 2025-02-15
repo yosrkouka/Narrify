@@ -1,0 +1,5 @@
+<p>contenu de l&#39;histoire :<br />
+<br />
+Lorem ipsum dolor sit amet, consectetur adipisicing elit. Omnis nam et deserunt. Possimus aliquam magni libero fugiat necessitatibus error nobis magnam eligendi incidunt reiciendis aspernatur cum, eum repellat ad doloremque?</p>
+
+<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Omnis nam et deserunt. Possimus aliquam magni libero fugiat necessitatibus error nobis magnam eligendi incidunt reiciendis aspernatur cum, eum repellat ad doloremque?</p>

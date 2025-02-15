@@ -27,13 +27,13 @@ final class StoryController extends AbstractController
     }
 
     #[Route('/new', name: 'app_story_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager,ValidatorInterface $validator): Response
+    public function new(Request $request, EntityManagerInterface $entityManager,ValidatorInterface $validator, ChapterRepository $chapterRepository): Response
     {
         $story = new Story();
         $form = $this->createForm(StoryType::class, $story);
         $form->handleRequest($request);
         $errors = $validator->validate($story);
-
+        
         if (count($errors) > 0) {
             // Si des erreurs existent
             return $this->render('story/new.html.twig', [
@@ -50,10 +50,14 @@ final class StoryController extends AbstractController
 
             return $this->redirectToRoute('app_story_index', [], Response::HTTP_SEE_OTHER);
         }
+     else {
+        dump($form->getErrors(true, false));  // Log errors if form is not valid
+    }
 
         return $this->render('story/new.html.twig', [
             'story' => $story,
             'form' => $form,
+            
         ]);
     }
 
@@ -65,9 +69,11 @@ final class StoryController extends AbstractController
             ['story' => $story], 
             ['tag' => 'ASC']
         );
+        $chapters = $chapterRepository->findBy(['story' => $story]);
         return $this->render('story/show.html.twig', [
             'story' => $story,
-            'firstChapter' =>$firstChapter
+            'firstChapter' =>$firstChapter,
+            'chapters'=> $chapters
         ]);
     }
 

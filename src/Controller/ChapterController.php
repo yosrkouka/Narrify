@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Entity\Chapter;
+use App\Entity\Chapter;use App\Entity\Story;
 use App\Form\ChapterType;
 use App\Repository\ChapterRepository;use App\Repository\StoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -22,10 +22,14 @@ final class ChapterController extends AbstractController
         ]);
     }
 
-    #[Route('/new', name: 'app_chapter_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    #[Route('/new/{id}', name: 'app_chapter_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $entityManager, int $id): Response
 {
     $chapter = new Chapter();
+    // Manually set the story entity
+      $story = $entityManager->getRepository(Story::class)->find($id);
+      $chapter->setStory($story);
+
     $form = $this->createForm(ChapterType::class, $chapter);
     $form->handleRequest($request);
 
@@ -52,11 +56,13 @@ final class ChapterController extends AbstractController
         $entityManager->persist($chapter);
         $entityManager->flush();
 
-        return $this->redirectToRoute('app_chapter_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_story_show', ['id' => $id], Response::HTTP_SEE_OTHER);
     }
     return $this->render('chapter/new.html.twig', [
-        'story' => $chapter,
+        'chapter' => $chapter,
         'form' => $form,
+        'idStory'=>$id
+
     ]);
 
 }
@@ -90,20 +96,14 @@ final class ChapterController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $rawContent = $form->get('content')->getData();
-        $allowedTags = '<p><br><strong><em><u><a><h1><h2><h3>'; // Allow these tags
-        $cleanedContent = strip_tags($rawContent, $allowedTags); // Clean the content
+            $entityManager->flush();
 
-        // Set the cleaned content
-        $chapter->setContent($cleanedContent);
-            $entityManager->flush();  // Save any changes to the chapter
-
-            return $this->redirectToRoute('app_chapter_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_chapter_index', ['id' => $chapter->getStory()->getId()], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('chapter/edit.html.twig', [
             'chapter' => $chapter,
-            'form' => $form->createView(),  // Ensure form is properly rendered
+            'form' => $form,
         ]);
     }
 

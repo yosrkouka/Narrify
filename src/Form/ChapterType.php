@@ -22,13 +22,6 @@ class ChapterType extends AbstractType
                 'toolbar' => 'full', // You can use 'basic' if you need fewer options
                 'enterMode' => 'CKEDITOR.ENTER_BR',  // Avoid <p> tags, use <br>
                 'shiftEnterMode' => 'CKEDITOR.ENTER_P', // Shift+Enter uses <p>
-                'forcePasteAsPlainText' => true, // Remove unnecessary styles
-                'removePlugins' => 'elementspath', // Hide element path at bottom
-                'allowedContent' => true, // Allows only necessary HTML tags
-                'extraAllowedContent' => 'strong em u; a[!href]', // Allow specific formatting
-                'removeFormatAttributes' => true, // Avoid unwanted attributes
-                'extraPlugins' => 'autogrow', // Makes editor auto-adjust height
-                'autoGrow_minHeight' => 300, // Minimum height
             ],
         ])
         ->add('choices', EntityType::class, [
@@ -36,11 +29,8 @@ class ChapterType extends AbstractType
             'choice_label' => 'tag',
             'multiple' => true,
             'expanded' => true,
-        ])
-        ->add('story', EntityType::class, [
-            'class' => Story::class,
-            'choice_label' => 'id',
         ]);
+        
     }
 
     public function configureOptions(OptionsResolver $resolver): void
