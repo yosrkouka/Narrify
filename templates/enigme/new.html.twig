@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Enigme{% endblock %}
+
+{% block body %}
+<h1 style="color: white; text-align:center;">Create new Enigme</h1>
+
+    {{ include('enigme/_form.html.twig') }}
+
+<a href="{{ path('app_enigme_index') }}" class="btn btn-secondary mt-3">
+    <i class="fas fa-arrow-left"></i> Retour à la liste
+</a>
+ 
+{% endblock %}
+
