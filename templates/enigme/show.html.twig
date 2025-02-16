@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+
+{% block title %}Détails de l'Énigme{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1 class="text-center " style="color:white;">Détails de l'Énigme</h1>
+
+        <div class="bg-dark p-4 rounded-lg shadow-lg mb-4">
+            <div class="row">
+                <div class="col-md-8">
+                    <h2 class="text-light mb-3">Description</h2>
+                    <p class="text-light">{{ enigme.description }}</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <h3 class="card-title">Informations</h3>
+                            <p class="mb-2">
+    <strong>Difficulté:</strong>
+    {% for i in 1..5 %}
+        {% if i <= enigme.difficulte %}
+            <i class="fas fa-star" style="color: rgb(255, 0, 0);"></i> {# Étoiles remplies en rouge #}
+        {% else %}
+            <i class="far fa-star" style="color: lightgray;"></i> {# Étoiles vides en gris clair #}
+        {% endif %}
+    {% endfor %}
+</p>
+                            <p class="mb-0">
+                                <strong>Points:</strong> {{ enigme.points }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="{{ path('app_enigme_index') }}" class="btn btn-info">
+                <i class="fas fa-arrow-left"></i> Retour à la liste
+            </a>
+            <div>
+                <a href="{{ path('app_enigme_edit', {'id': enigme.id}) }}" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> Modifier
+                </a>
+                {{ include('enigme/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+{% endblock %}
