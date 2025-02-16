@@ -1,0 +1,107 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Chapter{% endblock %}
+
+{% block body %}
+    <div class="containerSC">
+        <h3>Nouveau Chapitre <div>{{idStory}}</div><p>test: {{chapter.story.id}}</p></h3>
+
+        {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+        <div class="row">
+            <!-- Tag Field -->
+            <div class="input-group input-group-icon">
+                {{ form_widget(form.tag, {'attr': {'placeholder': 'Tag'}}) }}
+                <div class="input-icon">
+                    <i class="fa fa-tag"></i>
+                </div>
+                {% if form_errors(form.tag) %}
+                    <div class="form-error">{{ form_errors(form.tag) }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Content Field -->
+            <div class="input-group input-group-icon">
+                {{ form_widget(form.content, {'attr': {'placeholder': 'Content'}}) }}
+                <div class="input-icon">
+                    <i class="fa fa-align-left"></i>
+                </div>
+                {% if form_errors(form.content) %}
+                    <div class="form-error">{{ form_errors(form.content) }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Interactive Chapter Field -->
+            <div class="row">
+                <div class="col-md-12">
+                    <h4>Chapitre interactif?</h4>
+                    <br>
+                    <div class="input-group centrer">
+                        <input type="radio" id="has_choices_yes" name="has_choices" value="yes">
+                        <label for="has_choices_yes">Oui</label>
+                        <input type="radio" id="has_choices_no" name="has_choices" value="no" checked="checked">
+                        <label for="has_choices_no">Non</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Choices Field (conditionally displayed) -->
+            <div class="row" id="choices_field" style="display:none;">
+                <div class="col-md-12">
+                    <h4>Les chapitres disponibles</h4>
+                    <div class="input-group input-group-icon">
+                        {{ form_widget(form.choices, {'attr': {'placeholder': 'Choices'}}) }}
+                        <div class="input-icon">
+                            <i class="fa fa-list"></i>
+                        </div>
+                        {% if form_errors(form.choices) %}
+                            <div class="form-error">{{ form_errors(form.choices) }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Field -->
+            
+         
+        </div>
+
+        <button class=".site-btn btn-primary">Submit</button>
+
+        {{ form_end(form) }}
+    </div>
+
+    <a href="{{ path('app_chapter_index') }}">Back to list</a>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('bundles/fosckeditor/ckeditor.js') }}"></script>
+    <script src="https://cdn.ckeditor.com/4.25.1-lts/standard/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('{{ form.content.vars.id }}');
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hasChoicesYes = document.getElementById('has_choices_yes');
+        const hasChoicesNo = document.getElementById('has_choices_no');
+        const choicesField = document.getElementById('choices_field');
+
+        // Function to show or hide the choices field
+        function toggleChoicesField() {
+            if (hasChoicesYes.checked) {
+                choicesField.style.display = 'block';
+            } else {
+                choicesField.style.display = 'none';
+            }
+        }
+
+        // Add event listeners to the radio buttons
+        hasChoicesYes.addEventListener('change', toggleChoicesField);
+        hasChoicesNo.addEventListener('change', toggleChoicesField);
+
+        // Initialize the display state based on the current radio selection
+        toggleChoicesField();
+    });
+    </script>
+{% endblock %}

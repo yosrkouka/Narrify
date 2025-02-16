@@ -1,0 +1,203 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Chapter{% endblock %}
+{% block head %}
+    {# Si tu veux ajouter un fichier CSS spécifique pour cette page #}
+    <link rel="stylesheet" href="{{ asset('css/storychapter.css') }}">
+   
+{% endblock %}
+{% block body %}
+    <h1 style="color:white;">Lire les chapitres</h1>
+
+
+<div class="breadcrumb-option">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb__links">
+                        <a href="./index.html"><i class="fa fa-home"></i> Home</a>
+                        <a href="./categories.html">Categories</a>
+                        <a href="#">{{story.genre}}</a>
+                        <span>{{story.title}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb End -->
+
+    <!-- Anime Section Begin -->
+    <section class="anime-details spad" style="color:white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="anime__video__player" style="background-color:white;color:black;">
+                    
+                    <h2 style="font-family:Cursive;color:black;text-align: center;">{{chapter.tag}}<h2>
+                      <p style="color:black;"> {{chapter.content}}</p>
+                    </div>
+                    <div> 
+                    <a href="{{ path('app_chapter_edit', {'id': chapter.id}) }}" class="" target="_blank">
+                         <i class="fa fa-edit"></i> Modifier le chapitre 
+                    </a><br>
+                    </div>
+                    <br>
+                    <div class="anime__details__episodes">
+                        <div class="section-title">
+                            <h5 class="h5test">Chapitre suivant</h5>
+                        
+                        </div>
+                    {% if chapter.choices is not empty %}
+    <div class="container-buttons">
+        {% for choice in chapter.choices %}
+                <div class="tooltip-container">
+                    <button class="btn-scenario" onmouseover="showTooltip(this)" onmouseout="hideTooltip(this)" onclick="window.location.href='{{ path('app_chapter_show', {'id': choice.id}) }}'">
+                      Scenario {{ loop.index == 1 ? 'A' : 'B' }}
+                        
+                    </button>
+                    <span class="tooltip-text">{{ choice.tag }}</span>
+                </div>
+         
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No choices available.</p>
+{% endif %}
+<script>
+function showTooltip(button) {
+    let tooltip = button.nextElementSibling;  // Get the tooltip text
+    tooltip.style.visibility = "visible";
+    tooltip.style.opacity = "1";
+}
+
+function hideTooltip(button) {
+    let tooltip = button.nextElementSibling;
+    tooltip.style.visibility = "hidden";
+    tooltip.style.opacity = "0";
+}
+</script>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="anime__details__review">
+                        <div class="section-title">
+                            <h5>Reviews</h5>
+                        </div>
+                        <div class="anime__review__item">
+                            <div class="anime__review__item__pic">
+                                <img src="img/anime/review-1.jpg" alt="">
+                            </div>
+                            <div class="anime__review__item__text">
+                                <h6>Chris Curry - <span>1 Hour ago</span></h6>
+                                <p>whachikan Just noticed that someone categorized this as belonging to the genre
+                                "demons" LOL</p>
+                            </div>
+                        </div>
+                        <div class="anime__review__item">
+                            <div class="anime__review__item__pic">
+                                <img src="img/anime/review-2.jpg" alt="">
+                            </div>
+                            <div class="anime__review__item__text">
+                                <h6>Lewis Mann - <span>5 Hour ago</span></h6>
+                                <p>Finally it came out ages ago</p>
+                            </div>
+                        </div>
+                        <div class="anime__review__item">
+                            <div class="anime__review__item__pic">
+                                <img src="img/anime/review-3.jpg" alt="">
+                            </div>
+                            <div class="anime__review__item__text">
+                                <h6>Louis Tyler - <span>20 Hour ago</span></h6>
+                                <p>Where is the episode 15 ? Slow update! Tch</p>
+                            </div>
+                        </div>
+                        <div class="anime__review__item">
+                            <div class="anime__review__item__pic">
+                                <img src="img/anime/review-4.jpg" alt="">
+                            </div>
+                            <div class="anime__review__item__text">
+                                <h6>Chris Curry - <span>1 Hour ago</span></h6>
+                                <p>whachikan Just noticed that someone categorized this as belonging to the genre
+                                "demons" LOL</p>
+                            </div>
+                        </div>
+                        <div class="anime__review__item">
+                            <div class="anime__review__item__pic">
+                                <img src="img/anime/review-5.jpg" alt="">
+                            </div>
+                            <div class="anime__review__item__text">
+                                <h6>Lewis Mann - <span>5 Hour ago</span></h6>
+                                <p>Finally it came out ages ago</p>
+                            </div>
+                        </div>
+                        <div class="anime__review__item">
+                            <div class="anime__review__item__pic">
+                                <img src="img/anime/review-6.jpg" alt="">
+                            </div>
+                            <div class="anime__review__item__text">
+                                <h6>Louis Tyler - <span>20 Hour ago</span></h6>
+                                <p>Where is the episode 15 ? Slow update! Tch</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="anime__details__form">
+                        <div class="section-title">
+                            <h5>Your Comment</h5>
+                        </div>
+                        <form action="#">
+                            <textarea placeholder="Your Comment"></textarea>
+                            <button type="submit"><i class="fa fa-location-arrow"></i> Review</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+         
+    <table style="color:white;" class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ chapter.id }}</td>
+            </tr>
+            <tr>
+                <th>Tag</th>
+                <td>{{ chapter.tag }}</td>
+            </tr>
+            <tr>
+                <th>Content</th>
+                <td>
+                <!-- Button to view content -->
+<a href="{{ path('app_chapter_view_content', {'id': chapter.id}) }}" class="btn btn-primary" target="_blank">
+    View Content
+</a></td>
+            </tr>
+             <tr>
+                <th>Choices</th>
+                <td>
+                    {% if chapter.choices is not empty %}
+                        <ul>
+                            {% for choice in chapter.choices %}
+                                <li>{{ choice.tag }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No choices available.</p>
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_chapter_index') }}">back to list</a>
+
+    <a href="{{ path('app_chapter_edit', {'id': chapter.id}) }}">edit</a>
+    <a href="{{ path('app_chapter_download', {'id': chapter.id}) }}" class="btn btn-info">Download as .txt</a>
+
+
+    {{ include('chapter/_delete_form.html.twig') }}
+
+
+{% endblock %}
