@@ -98,7 +98,7 @@ final class ChapterController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_chapter_index', ['id' => $chapter->getStory()->getId()], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_chapter_show', ['id' => $chapter->getId()], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('chapter/edit.html.twig', [
