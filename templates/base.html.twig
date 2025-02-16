@@ -22,9 +22,33 @@
     <link rel="stylesheet" href="{{ asset('css/owl.carousel.min.css') }}" type="text/css">
     <link rel="stylesheet" href="{{ asset('css/slicknav.min.css') }}" type="text/css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}" type="text/css">
+     <link rel="stylesheet" href="{{ asset('css/storychapter.css') }}">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+    /* Centrer les boutons dans une liste */
+
+/*-----form-----*/
+/* Rendre les messages d'erreur rouges */
+
+form .form-error {
+    color: red;
+    font-size: 0.875em;
+}
+
+/* Rendre les champs avec des erreurs de validation en rouge */
+form .form-group.has-error input,
+form .form-group.has-error select,
+form .form-group.has-error textarea {
+    border-color: red;
+}
+
+    </style>
+     
 </head>
 
 <body>
+
     <!-- Page Preloder -->
     <div id="preloder">
         <div class="loader"></div>
@@ -37,7 +61,7 @@
                 <div class="col-lg-2">
                     <div class="header__logo">
                         <a href="{{ path('home') }}">
-                            <img src="{{ asset('images/logo.png') }}" alt="">
+                            <img src="{{ asset('img/logo.png') }}" alt="">
                         </a>
                     </div>
                 </div>
@@ -64,8 +88,12 @@
                 </div>
                 <div class="col-lg-2">
                     <div class="header__right">
+                        
                         <a href="#" class="search-switch"><span class="icon_search"></span></a>
                         <a href="#"><span class="icon_profile"></span></a>
+                        <a href="{{ path('app_story_new') }}" class="add-story-btn">
+                     <span class="icon_plus"></span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -115,6 +143,9 @@
         <script src="{{ asset('js/jquery.slicknav.js') }}"></script>
         <script src="{{ asset('js/owl.carousel.min.js') }}"></script>
         <script src="{{ asset('js/main.js') }}"></script>
+        <script src="https://cdn.ckeditor.com/4.16.2/standard/ckeditor.js"></script>
+
+
     {% endblock %}
 </body>
 </html>
