@@ -1,8 +1,8 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <!-- Hero Section Begin -->
-   <section class="hero">
+<!-- Hero Section Begin -->
+<section class="hero">
     <div class="container">
         <div class="hero__slider owl-carousel">
             {% for story in stories %}
@@ -10,11 +10,13 @@
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="hero__text">
+                                <div class="label">{{ story.genre }}</div>
+                                <h2>{{ story.title }}</h2>
+                                <p>{{ story.description }}</p>
+                                <a href="{{ path('app_story_show', {'id': story.id}) }}">
+                                    <span>Watch Now</span> <i class="fa fa-angle-right"></i>
+                                </a>
 
-                                <div class="label">{{ story.genre }}</div> <!-- Display genre -->
-                                <h2>{{ story.title }}</h2> <!-- Display title -->
-                                <p>{{ story.description }}</p> <!-- Display description -->
-                                <a href="{{ path('app_story_show', {'id': story.id}) }}"><span>Watch Now</span> <i class="fa fa-angle-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -25,21 +27,16 @@
         </div>
     </div>
 </section>
+<!-- Hero Section End -->
 
-    <!-- Hero Section End -->
-    <section class="product spad">
+<!-- Trending Now Section Begin -->
+<section class="product spad">
     <div class="container">
         <div class="row">
+            <!-- Left Side (Trending Products) -->
             <div class="col-lg-8">
                 <div class="trending__product">
                     <div class="row">
-
-                        <div class="col-lg-6">
-                            <div class="hero__text">
-                                <div class="label">Adventure</div>
-                                <h2>Fate / Stay Night: Unlimited Blade Works</h2>
-                                <p>After 30 days of travel across the world...</p>
-                                <a href=""><span>Watch Now</span> <i class="fa fa-angle-right"></i></a>
                         <div class="col-lg-8 col-md-8 col-sm-8">
                             <div class="section-title">
                                 <h4>Trending Now</h4>
@@ -51,6 +48,7 @@
                             </div>
                         </div>
                     </div>
+                    
                     <div class="row">
                         {% for story in latest_stories %}
                             <div class="col-lg-4 col-md-6 col-sm-6">
@@ -74,6 +72,7 @@
                 </div>
             </div>
 
+            <!-- Right Sidebar (Top Views) -->
             <div class="col-lg-4 col-md-6 col-sm-8">
                 <div class="product__sidebar">
                     <div class="product__sidebar__view">
@@ -91,7 +90,7 @@
                                 <div class="product__sidebar__view__item set-bg mix day years"
                                      data-setbg="{{ asset('img/hero/' ~ story.coverPhoto) }}">
                                     <div class="ep">18 / ?</div>
-                                    <div class="view"><i class="fa fa-eye"></i> </div>
+                                    <div class="view"><i class="fa fa-eye"></i></div>
                                     <h5><a href="{{ path('app_story_show', {'id': story.id}) }}">{{ story.title }}</a></h5>
                                 </div>
                             {% endfor %}
@@ -102,5 +101,6 @@
         </div>
     </div>
 </section>
+<!-- Trending Now Section End -->
 
 {% endblock %}
