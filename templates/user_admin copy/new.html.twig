@@ -1,0 +1,141 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<h1 style="color: white;">Création d'utilisateur</h1>
+
+    <!-- Début Fil d'Ariane -->
+    <section class="normal-breadcrumb set-bg" data-setbg="img/normal-breadcrumb.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="normal__breadcrumb__text">
+                        <h2>Inscription</h2>
+                        <p>Bienvenue sur Narrify.</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+    <!-- Fin Fil d'Ariane -->
+
+    <!-- Début Section d'Inscription -->
+    <section class="signup spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="login__form">
+                        <h3>Inscription</h3>
+                        
+
+             {{ form_start(form, {'attr':{'novalidate' : 'novalidate'}}) }}
+    <div class="input__item">
+        <label for="nom" style="font-size: 18px; color: white;">Nom</label>
+        {{ form_widget(form.nom, {'attr': {'class': 'form-control', 'placeholder': 'Entrez votre nom'}}) }}
+        {% for error in form.nom.vars.errors %}
+            <div class="error-message" style="color: red; font-size: 14px;">
+                {{ error.message }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="input__item">
+        <label for="prenom" style="font-size: 18px; color: white;">Prénom</label>
+        {{ form_widget(form.prenom, {'attr': {'class': 'form-control', 'placeholder': 'Entrez votre prénom'}}) }}
+        {% for error in form.prenom.vars.errors %}
+            <div class="error-message" style="color: red; font-size: 14px;">
+                {{ error.message }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="input__item">
+        <label for="e_mail" style="font-size: 18px; color: white;">Email</label>
+        {{ form_widget(form.e_mail, {'attr': {'class': 'form-control', 'placeholder': 'exemple@domaine.com'}}) }}
+        {% for error in form.e_mail.vars.errors %}
+            <div class="error-message" style="color: red; font-size: 14px;">
+                {{ error.message }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="input__item">
+        <label for="mdp" style="font-size: 18px; color: white;">Mot de passe</label>
+        {{ form_widget(form.mdp, {'attr': {'class': 'form-control', 'type': 'password', 'placeholder': 'Entrez votre mot de passe'}}) }}
+        {% for error in form.mdp.vars.errors %}
+            <div class="error-message" style="color: red; font-size: 14px;">
+                {{ error.message }}
+            </div>
+        {% endfor %}
+    </div>
+
+
+
+    <div class="input__item">
+        <label for="num_tel" style="font-size: 18px; color: white;">Numéro de téléphone</label>
+        {{ form_widget(form.num_tel, {'attr': {'class': 'form-control', 'placeholder': 'Entrez votre numéro de téléphone'}}) }}
+        {% for error in form.num_tel.vars.errors %}
+            <div class="error-message" style="color: red; font-size: 14px;">
+                {{ error.message }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="input__item">
+        <label for="adresse" style="font-size: 18px; color: white;">Adresse</label>
+        {{ form_widget(form.adresse, {'attr': {'class': 'form-control', 'placeholder': 'Entrez votre adresse'}}) }}
+        {% for error in form.adresse.vars.errors %}
+            <div class="error-message" style="color: red; font-size: 14px;">
+                {{ error.message }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="input__item">
+        <label for="photo_profil" style="font-size: 18px; color: white;">Photo de profil</label>
+        {{ form_widget(form.photo_profil, {'attr': {'class': 'form-control'}}) }}
+        {% for error in form.photo_profil.vars.errors %}
+            <div class="error-message" style="color: red; font-size: 14px;">
+                {{ error.message }}
+            </div>
+        {% endfor %}
+    </div>
+   
+
+
+    <button type="submit" class="site-btn">S'inscrire</button>
+{{ form_end(form) }}
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="login__social__links">
+                        <h3>Se connecter avec :</h3>
+                        <ul>
+                            <li><a href="#" class="facebook"><i class="fa fa-facebook"></i> Connexion avec Facebook</a></li>
+                            <li><a href="#" class="google"><i class="fa fa-google"></i> Connexion avec Google</a></li>
+                            <li><a href="#" class="twitter"><i class="fa fa-twitter"></i> Connexion avec Twitter</a></li>
+                            <div class="row">
+                                <div class="col-lg-9">
+                                    <div class="text-right mt-4">
+                                        <a href="{{ path('app_user_login') }}" class="site-btn">Se connecter</a>
+                                        <div class="text-right mt-4">
+                                     <a href="{{ path('app_user_index') }}" class="site-btn">Voir la liste</a>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ul>
+                    </div> 
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Fin Section d'Inscription -->
+
+    <!-- Lien vers la liste des utilisateurs -->
+
+{% endblock %}

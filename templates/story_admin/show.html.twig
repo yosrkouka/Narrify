@@ -1,0 +1,58 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Story Details{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h2 class="mb-4">Story Details</h2>
+
+        <div class="card shadow-sm p-4">
+            <h3 class="mb-3"><strong>Title:</strong> {{ story.title }}</h3>
+
+            <p><strong>Description:</strong></p>
+            <div class="border p-3 bg-light">
+                {{ story.description }}
+            </div>
+
+            <p class="mt-3"><strong>Publish Date:</strong> {{ story.publishDate ? story.publishDate|date('Y-m-d H:i') : 'Not published yet' }}</p>
+               
+          
+
+            <h3>chapitres</h3>
+            <div>
+                {% for chapter in chapters %}
+                                <div class="chapter-box">
+                                    
+                                    {% if chapter.isLocked %}
+                                       
+                                            
+                                            <a href="{{ path('app_admin_chapter_show', { id: chapter.id }) }}">
+                                            <span>Chapitre {{ loop.index }}</span>
+                                        </a>
+                                        
+                                    {% else %}
+                                        <a href="{{ path('app_admin_chapter_show', { id: chapter.id }) }}"><span>Chapitre {{ loop.index }}</span>
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            {% else %}
+                                <p class="text-muted">Aucun chapitre disponible.</p>
+                            {% endfor %}
+            
+            </div>
+            
+
+            <div class="mt-4">
+                <a href="{{ path('app_story_admin') }}" class="btn btn-secondary">Back to List</a>
+                <a href="{{ path('app_admin_story_edit', {'id': story.id}) }}" class="btn btn-warning">Edit</a>
+
+                {# Add Chapter Button (Links to New Chapter Form with Pre-filled Story) #}
+                <a href="{{ path('app_admin_chapter_new', {'id': story.id}) }}" class="btn btn-success">
+                    <i class="fas fa-plus"></i> Add Chapter
+                </a>
+
+                {{ include('story_admin/_delete_form.html.twig', { 'path': 'app_admin_story_delete', 'id': story.id }) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

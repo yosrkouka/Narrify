@@ -1,0 +1,65 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Story index{% endblock %}
+
+{% block body %}
+<div class="row">
+    <h1>Story index</h1>
+    <div class="d-flex justify-content-end">
+    <a href="{{ path('app_admin_story_new') }}">
+        <button class="btn btn-rounded btn-inverse-danger">
+            <i class="fa fa-plus"></i> 
+        </button>
+    </a>
+</div>
+    <div class="card">
+    
+    <table class="table table-hover table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Description</th>
+                <th>Cover_photo</th>
+                <th>Publish_date</th>
+                <th>Status</th>
+                <th>Genre</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for story in stories %}
+            <tr>
+                <td>{{ story.id }}</td>
+                <td>{{ story.title }}</td>
+                <td>{{ story.author }}</td>
+                <td>{{ story.description }}</td>
+                <td>{{ story.coverPhoto }}</td>
+                <td>{{ story.publishDate ? story.publishDate|date('Y-m-d') : '' }}</td>
+                <td>  {% if story.status == 'finished' %}
+  <span class="badge badge-success">  <i class="fa fa-check"> </i> {{ story.status }}</span>
+{% elseif story.status == 'pending' %}
+   <span class="badge badge-danger">    <i class="fa fa-spin fa-circle-o-notch"> </i> {{ story.status }}</span>
+{% else %}
+     <span class="badge badge-info"> <i class="fa fa-lock"> </i> {{ story.status }}</span>
+{% endif %}
+               </td>
+                <td>{{ story.genre }}</td>
+                <td>
+                    <a href="{{ path('app_admin_story_show', {'id': story.id}) }}"><button class=" btn btn-rounded btn-inverse-primary">Voir</button></a>
+                    <a href="{{ path('app_admin_story_edit', {'id': story.id}) }}"><button class=" btn btn-rounded btn-inverse-success">Modifier</button></a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</div>
+    
+
+{% endblock %}
