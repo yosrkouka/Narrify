@@ -26,4 +26,11 @@ final class HomeController extends AbstractController
     
       
     }
+    #[Route('/back', name: 'app_back')]
+    public function back(): Response
+    {
+        return $this->render('base2.html.twig', [
+            'controller_name' => 'backController',
+        ]);
+    }
 }

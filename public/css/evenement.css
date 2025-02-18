@@ -1,0 +1,192 @@
+/* Général */
+.page-container {
+    padding: 20px;
+    background-color: #121212; /* Fond sombre */
+    color: #fff;
+}
+
+.main-title {
+    font-size: 32px;
+    color: #00ff00;
+    text-transform: uppercase;
+}
+
+/* GRID ÉVÉNEMENTS */
+.events-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* EVENT CARD */
+.event-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #222;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #ff6600;
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+}
+
+/* BADGE DATE */
+.event-date-badge {
+    font-size: 16px;
+    font-weight: bold;
+    background: #ff6600;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    min-width: 60px;
+}
+
+/* CONTENU */
+.event-content {
+    flex: 1;
+    padding: 0 15px;
+}
+
+/* Détails flexibles */
+h1.page-title {
+    color: green;
+}
+.event-details {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: #bbb;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.detail-item i {
+    color: #ff6600;
+}
+
+/* BOUTONS ACTION */
+.event-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Bouton Voir */
+
+.btn-view {
+    background: #0088ff;
+    color: white;
+}
+
+.btn-view:hover {
+    background: #0056b3;
+}
+
+/* Bouton Modifier */
+.btn-edit {
+    background: #ffcc00;
+    color: black;
+}
+
+.btn-edit:hover {
+    background: #e6b800;
+}
+
+/* Bouton Supprimer */
+.btn-delete {
+    background: #ff4444;
+    color: white;
+    border: none;
+}
+
+.btn-delete:hover {
+    background: #cc0000;
+}
+
+/* TABLEAU */
+.table-responsive {
+    overflow-x: auto;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    margin: 30px 0;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.event-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: white;
+    min-width: 1000px;
+}
+
+.event-table th {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: white;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.event-table td {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    vertical-align: middle;
+    color: white;
+}
+
+.event-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Barre de progression */
+.progress-container {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+    height: 12px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    height: 100%;
+    transition: width 0.5s ease-in-out;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .events-grid {
+        flex-direction: column;
+    }
+
+    .event-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .event-actions {
+        flex-wrap: wrap;
+    }
+}

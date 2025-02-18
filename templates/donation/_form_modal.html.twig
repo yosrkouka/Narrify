@@ -1,0 +1,39 @@
+<div id="donation-form-wrapper">
+    {{ form_start(form, {'attr': {'id': 'donation-modal-form'}}) }}
+        <div class="alert alert-info mb-3">
+            {% if event is defined and event %}
+                Montant actuel collecté : <span id="current-amount">{{ event.getTotalDonations() }}€</span><br>
+                Objectif : {{ event.collectObjectif }}€
+            {% else %}
+                <p>Information de l'événement non disponible</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group mb-3">
+            {{ form_label(form.typeDon, 'Type de don', {'label_attr': {'class': 'form-label text-light'}}) }}
+            {{ form_widget(form.typeDon, {'attr': {'class': 'form-control'}}) }}
+            <div class="text-danger">{{ form_errors(form.typeDon) }}</div>
+        </div>
+
+        <div class="form-group mb-3">
+            {{ form_label(form.montant, 'Montant', {'label_attr': {'class': 'form-label text-light'}}) }}
+            {{ form_widget(form.montant, {'attr': {'class': 'form-control', 'min': '0', 'step': '0.01'}}) }}
+            <div class="text-danger">{{ form_errors(form.montant) }}</div>
+        </div>
+
+        <div class="form-group mb-3">
+            {{ form_label(form.message, 'Message (optionnel)', {'label_attr': {'class': 'form-label text-light'}}) }}
+            {{ form_widget(form.message, {'attr': {'class': 'form-control', 'rows': 3}}) }}
+            <div class="text-danger">{{ form_errors(form.message) }}</div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-gift"></i> Faire le don
+            </button>
+        </div>
+    {{ form_end(form) }}
+</div>
+
+<div id="donation-response" style="display: none;"></div>
+<div id="similar-events" style="display: none;"></div> 

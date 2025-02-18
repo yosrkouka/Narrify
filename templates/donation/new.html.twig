@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer une nouvelle donation{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/donation.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="page-container">
+        <h1 class="page-title">Créer une nouvelle donation</h1>
+        <div class="form-wrapper">
+            {{ include('donation/_form.html.twig') }}
+        </div>
+        <a href="{{ path('app_donation_index') }}" class="back-link">
+            <i class="fas fa-arrow-left"></i> Retour à la liste
+        </a>
+    </div>
+{% endblock %}

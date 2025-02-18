@@ -1,0 +1,21 @@
+.product-details {
+    color: black;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.product-image {
+    max-width: 100%;
+    height: auto;
+    margin: 20px 0;
+}
+
+.product-info {
+    line-height: 1.6;
+}
+
+.product-details h1 {
+    color: black;
+    margin-bottom: 20px;
+} 
