@@ -1,0 +1,63 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+    <h1>Création d'utilisateur</h1>
+
+    <!-- Début Fil d'Ariane -->
+    <section class="normal-breadcrumb set-bg" data-setbg="img/normal-breadcrumb.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="normal__breadcrumb__text">
+                        <h2>Inscription</h2>
+                        <p>Bienvenue sur le blog officiel d'Anime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Fin Fil d'Ariane -->
+
+    <!-- Début Section d'Inscription -->
+    <section class="signup spad">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="login__form">
+                        <h3 class="text-center">Inscription</h3>
+
+                       {{ form_start(form, {'attr':{'novalidate' : 'novalidate'}}) }}
+                        
+                        {% for field in form %}
+                            <div class="form-group">
+                                <label for="{{ field.vars.id }}" class="form-label">
+                                    {{ field.vars.label|default(field.vars.name|capitalize) }}
+                                </label>
+                                {{ form_widget(field, {'attr': {'class': 'form-control', 'placeholder': 'Entrez votre ' ~ field.vars.name}}) }}
+                                
+                                {% if field.vars.errors|length > 0 %}
+                                    <div class="error-message mt-1" style="color: red; font-size: 14px; font-weight: bold;">
+                                        {% for error in field.vars.errors %}
+                                            <p class="m-0">{{ error.message }}</p>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="site-btn">S'inscrire</button>
+                        </div>
+
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Fin Section d'Inscription -->
+
+{% endblock %}

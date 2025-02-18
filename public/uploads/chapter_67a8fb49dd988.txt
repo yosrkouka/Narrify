@@ -1,0 +1,9 @@
+<p>hello dear reader !*</p>
+
+<ol>
+	<li><samp><small><kbd>hello dear reader!</kbd></small></samp>
+
+	<hr />
+	<hr /><br />
+	&nbsp;</li>
+</ol>

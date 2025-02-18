@@ -1,0 +1,40 @@
+{% extends 'admin/base_admin.html.twig' %}
+{% block body %}
+    <div class="container mt-5">
+        <h1 class="text-center text-primary">Ajouter une Récompense</h1>
+
+        <div class="card p-4 shadow-lg mt-4">
+            {{ form_start(form) }}
+
+            <div class="form-group mb-3">
+                {{ form_label(form.type_recompense, 'Type de Récompense', {'label_attr': {'class': 'fw-bold'}}) }}
+                {{ form_widget(form.type_recompense, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le type de récompense'}}) }}
+                {% for error in form.type_recompense.vars.errors %}
+                    <small class="text-danger">{{ error.message }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group mb-3">
+                {{ form_label(form.date_expiration, 'Date d\'Expiration', {'label_attr': {'class': 'fw-bold'}}) }}
+                {{ form_widget(form.date_expiration, {'attr': {'class': 'form-control'}}) }}
+                {% for error in form.date_expiration.vars.errors %}
+                    <small class="text-danger">{{ error.message }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group mb-3">
+                {{ form_label(form.enigme, 'Énigme Associée', {'label_attr': {'class': 'fw-bold'}}) }}
+                {{ form_widget(form.enigme, {'attr': {'class': 'form-control'}}) }}
+                {% for error in form.enigme.vars.errors %} 
+                    <small class="text-danger">{{ error.message }}</small>
+                {% endfor %}
+            </div>
+
+            <button class="btn btn-success mt-3"><i class="fas fa-save"></i> {{ button_label|default('Enregistrer') }}</button>
+
+            {{ form_end(form) }}
+        </div>
+
+        <a href="{{ path('app_recompense_index') }}" class="btn btn-secondary mt-3"><i class="fas fa-arrow-left"></i> Retour à la liste</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block body %}
+   
+
+    
+
+    <!-- Blog Details Section Begin -->
+    <section class="blog-details spad">
+        <div class="container">
+            <div class="row d-flex justify-content-center">
+                <div class="col-lg-8">
+                    <div class="blog__details__title">
+                        <h6> <span>- {{ post.createdAt|date('F d, Y') }}</span></h6>
+                        <h2>{{ post.title }}</h2>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="blog__details__pic">
+                        <img src="img/blog/details/blog-details-pic.jpg" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="blog__details__content">
+                        <div class="blog__details__text">
+                            <p>{{ post.content }}</p>
+                        </div>
+
+                    
+
+                        <div class="blog__details__comment">
+                            <h4>Replies</h4>
+                            {% for reply in post.replies %}
+                                <div class="blog__details__comment__item">
+                                    <div class="blog__details__comment__item__pic">
+                                        <img src="img/blog/details/comment-1.png" alt="">
+                                    </div>
+                                    <div class="blog__details__comment__item__text">
+                                        <span>{{ reply.createAt|date('F d, Y') }}</span>
+                                        <h5>Anonymous</h5>
+                                        <p>{{ reply.content }}</p>
+                                        
+                                    </div>
+                                </div>
+                            {% else %}
+                                <p>No replies yet.</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="blog__details__form">
+                            <h4>Leave A Reply</h4>
+                            {{ form_start(form) }}
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        {{ form_row(form.content, {'attr': {'placeholder': 'Your Reply'}}) }}
+                                        <button type="submit" class="site-btn">Submit</button>
+                                    </div>
+                                </div>
+                            {{ form_end(form) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Blog Details Section End -->
+
+    
+      <!-- Search model Begin -->
+      <div class="search-model">
+        <div class="h-100 d-flex align-items-center justify-content-center">
+            <div class="search-close-switch"><i class="icon_close"></i></div>
+            <form class="search-model-form">
+                <input type="text" id="search-input" placeholder="Search here.....">
+            </form>
+        </div>
+    </div>
+    <!-- Search model end -->
+
+    <!-- Js Plugins -->
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/jquery.nice-select.min.js"></script>
+    <script src="js/mixitup.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+{% endblock %}

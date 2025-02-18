@@ -1,0 +1,42 @@
+{% extends 'admin/base_admin.html.twig' %}
+{% block title %}Modifier une Récompense{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1 class="text-center" style="color:white;">Modifier une Récompense</h1>
+
+        <div class="card p-4 shadow-lg mt-4">
+            {{ form_start(form) }}
+
+            <div class="form-group mb-3">
+                {{ form_label(form.type_recompense, 'Type de Récompense', {'label_attr': {'class': 'fw-bold'}}) }}
+                {{ form_widget(form.type_recompense, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le type de récompense'}}) }}
+                <div class="text-danger">
+                    {{ form_errors(form.type_recompense) }}
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                {{ form_label(form.date_expiration, 'Date d\'Expiration', {'label_attr': {'class': 'fw-bold'}}) }}
+                {{ form_widget(form.date_expiration, {'attr': {'class': 'form-control'}}) }}
+                <div class="text-danger">
+                    {{ form_errors(form.date_expiration) }}
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                {{ form_label(form.enigme, 'Enigme Associée', {'label_attr': {'class': 'fw-bold'}}) }}
+                {{ form_widget(form.enigme, {'attr': {'class': 'form-control'}}) }}
+                <div class="text-danger">
+                    {{ form_errors(form.enigme) }}
+                </div>
+            </div>
+
+            <button class="btn btn-warning mt-3"><i class="fas fa-edit"></i> {{ button_label|default('Mettre à jour') }}</button>
+
+            {{ form_end(form) }}
+        </div>
+
+        <a href="{{ path('app_recompense_index') }}" class="btn btn-danger mt-3"><i class="fas fa-arrow-left"></i> Retour à la liste</a>
+    </div>
+{% endblock %}

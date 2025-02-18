@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Énigmes {% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1 class="text-center" style="color:rgb(205, 200, 198);">Liste des Enigmes</h1>
+
+        <!-- Bouton pour ajouter une nouvelle énigme -->
+        <div class="text-center my-3">
+            <a href="{{ path('app_enigme_new') }}" class="btn btn-danger">Créer une nouvelle énigme</a>
+        </div>
+
+        <!-- Table des énigmes -->
+        <table class="table table-bordered text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Description</th>
+                    <th>Réponse</th>
+                    <th>Difficulté</th>
+                    <th>Points</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for enigme in enigmes %}
+                <tr>
+                    <td style="color: #FFD700; font-weight: bold;">{{ enigme.id }}</td> <!-- Jaune -->
+            <td style="color:rgb(220, 222, 224);">{{ enigme.description }}</td> <!-- Bleu -->
+            <td style="color:rgb(215, 219, 215);">{{ enigme.reponseC }}</td> <!-- Vert -->
+            <td style="color:rgb(205, 204, 202);">{{ enigme.difficulte }}/5</td> <!-- Orange -->
+            <td style="color:rgb(212, 209, 210); font-weight: bold;">{{ enigme.points }}</td> <!-- Rouge -->
+                    <td>
+                        <a href="{{ path('app_enigme_show', {'id': enigme.id}) }}" class="btn btn-info btn-sm">Voir</a>
+                        <a href="{{ path('app_enigme_edit', {'id': enigme.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+                        <form method="post" action="{{ path('app_enigme_delete', {'id': enigme.id}) }}" style="display:inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette énigme ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ enigme.id) }}">
+                            <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-danger">Aucune énigme trouvée.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

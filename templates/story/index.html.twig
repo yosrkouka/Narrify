@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Story index{% endblock %}
+
+{% block body %}
+    <h1>Story index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Description</th>
+                <th>Cover_photo</th>
+                <th>Publish_date</th>
+                <th>Status</th>
+                <th>Genre</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for story in stories %}
+            <tr>
+                <td>{{ story.id }}</td>
+                <td>{{ story.title }}</td>
+                <td>{{ story.author }}</td>
+                <td>{{ story.description }}</td>
+                <td>{{ story.coverPhoto }}</td>
+                <td>{{ story.publishDate ? story.publishDate|date('Y-m-d') : '' }}</td>
+                <td>{{ story.status }}</td>
+                <td>{{ story.genre }}</td>
+                <td>
+                    <a href="{{ path('app_story_show', {'id': story.id}) }}">show</a>
+                    <a href="{{ path('app_story_edit', {'id': story.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_story_new') }}">Create new</a>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Détails de la Récompense{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1 class="text-center text-light">Détails de la Récompense</h1>
+
+        <div class="card bg-dark text-white mt-4">
+            <div class="card-body">
+                <table class="table table-borderless text-white">
+                    <tbody>
+                        <tr>
+                            <th scope="row">ID :</th>
+                            <td>{{ recompense.id }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Type de Récompense :</th>
+                            <td>{{ recompense.typeRecompense }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Date d'Expiration :</th>
+                            <td>{{ recompense.dateExpiration ? recompense.dateExpiration|date('Y-m-d H:i') : 'Non définie' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <a href="{{ path('app_recompense_admin_index') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Retour à la liste
+            </a>
+            <a href="{{ path('app_recompense_admin_edit', {'id': recompense.id}) }}" class="btn btn-warning">
+                <i class="fas fa-edit"></i> Modifier
+            </a>
+            {{ include('recompense_admin/_delete_form.html.twig') }}
+            
+        </div>
+    </div>
+{% endblock %}
