@@ -4,7 +4,7 @@
 
 {% block body %}
     <div class="container mt-5">
-        <h1 class="text-center text-primary">Modifier une Récompense</h1>
+        <h1 class="text-center" style="color:white;">Modifier une Récompense</h1>
 
         <div class="card p-4 shadow-lg mt-4">
             {{ form_start(form) }}
@@ -38,6 +38,6 @@
             {{ form_end(form) }}
         </div>
 
-        <a href="{{ path('app_recompense_index') }}" class="btn btn-secondary mt-3"><i class="fas fa-arrow-left"></i> Retour à la liste</a>
+        <a href="{{ path('app_recompense_index') }}" class="btn btn-danger mt-3"><i class="fas fa-arrow-left"></i> Retour à la liste</a>
     </div>
 {% endblock %}
