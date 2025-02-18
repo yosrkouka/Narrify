@@ -36,7 +36,7 @@ final class RecompenseAdminController extends AbstractController
             $entityManager->flush();
             $this->addFlash('success', 'Récompense créée avec succès.');
 
-            return $this->redirectToRoute('app_recompense_admin');
+            return $this->redirectToRoute('app_recompense_admin_index');
         }
 
         return $this->render('recompense_admin/new.html.twig', [
@@ -61,7 +61,7 @@ final class RecompenseAdminController extends AbstractController
             $entityManager->flush();
             $this->addFlash('success', 'Récompense mise à jour avec succès.');
 
-            return $this->redirectToRoute('app_recompense_admin');
+            return $this->redirectToRoute('app_recompense_admin_index');
         }
 
         return $this->render('recompense_admin/edit.html.twig', [
@@ -80,6 +80,6 @@ final class RecompenseAdminController extends AbstractController
             $this->addFlash('success', 'Récompense supprimée avec succès.');
         }
 
-        return $this->redirectToRoute('app_recompense_admin');
+        return $this->redirectToRoute('app_recompense_admin_index');
     }
 }

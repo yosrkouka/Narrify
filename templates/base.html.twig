@@ -72,18 +72,18 @@ form .form-group.has-error textarea {
                         <nav class="header__menu mobile-menu">
                             <ul>
                                 <li class="active"><a href="{{ path('home') }}">Homepage</a></li>
-                                <li><a href="#">Categories <span class="arrow_carrot-down"></span></a>
-                                    <ul class="dropdown">
-                                        <li><a href="#">Categories</a></li>
+                                <li><a href="{{ path('app_evenement_index') }}">Evenement {#<span class="arrow_carrot-down"></span>#}</a>
+                                   {# <ul class="dropdown">
+                                        <li><a href="{{ path('app_evenement_index') }}">Categories</a></li>
                                         <li><a href="#">Anime Details</a></li>
                                         <li><a href="#">Anime Watching</a></li>
                                         <li><a href="#">Blog Details</a></li>
                                         <li><a href="#">Sign Up</a></li>
                                         <li><a href="#">Login</a></li>
-                                    </ul>
+                                    </ul>#}
                                 </li>
-                                <li><a href="#">Our Blog</a></li>
-                                <li><a href="#">Contacts</a></li>
+                                <li><a href="{{path('post_list')}}">Our Blog</a></li>
+                                <li><a href="{{ path('app_enigme_index') }}">Enigme</a></li>
                             </ul>
                         </nav>
                     </div>

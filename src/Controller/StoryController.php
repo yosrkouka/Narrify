@@ -48,7 +48,7 @@ final class StoryController extends AbstractController
             $entityManager->persist($story);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_story_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('home', [], Response::HTTP_SEE_OTHER);
         }
      else {
         dump($form->getErrors(true, false));  // Log errors if form is not valid
@@ -86,7 +86,7 @@ final class StoryController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_story_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('home', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('story/edit.html.twig', [
@@ -103,7 +103,7 @@ final class StoryController extends AbstractController
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_story_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('home', [], Response::HTTP_SEE_OTHER);
     }
    
 }

@@ -38,7 +38,7 @@ final class StoryAdminController extends AbstractController
             $entityManager->persist($story);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_admin_story_index');
+            return $this->redirectToRoute('app_story_admin');
         }
 
         return $this->render('story_admin/new.html.twig', [
@@ -65,7 +65,7 @@ final class StoryAdminController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
-            return $this->redirectToRoute('app_admin_story_index');
+            return $this->redirectToRoute('app_story_admin');
         }
 
         return $this->render('story_admin/edit.html.twig', [
@@ -82,6 +82,6 @@ final class StoryAdminController extends AbstractController
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_admin_story_index');
+        return $this->redirectToRoute('app_story_admin');
     }
 }

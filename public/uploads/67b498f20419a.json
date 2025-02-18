@@ -1,0 +1,492 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "567dc55c",
+   "metadata": {},
+   "source": [
+    "\n",
+    "# <span style=\"color:red\">Test V2 : Arbre de Décision et Évaluation avec Matrice de Confusion</span>"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "6949e63b-9bbe-4b80-9a94-deaff195ff09",
+   "metadata": {},
+   "source": [
+    "##  <span style=\"color:blue\">Consignes pour l'examen </span>"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2852c194",
+   "metadata": {},
+   "source": [
+    "\n",
+    "-1 Veuillez enregistrer le code source selon le format suivant : \"nom_prénom_classe\"\n",
+    "\n",
+    "-2 Seuls les documents fournis par votre enseignant sont autorisés.\n",
+    "\n",
+    "-3 Internet n'est pas autorisé. Veuillez activer le mode avion et désactiver le Wifi.\n",
+    "\n",
+    "-4 Toute utilisation d'Internet (sur PC ou smartphone) sera considérée comme une tentative de fraude.\n",
+    "\n",
+    "-5 Lorsqu'un étudiant quitte la salle de classe, il n'est plus autorisé à récupérer le code source du travail effectué.\n",
+    "\n",
+    "-6 Veuillez vous assurer de vérifier soigneusement votre code avant la récupération. Chaque étudiant est responsable du code qu'il soumet, et aucune réclamation ne sera acceptée une fois que vous aurez quitté la salle."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "22330a2b",
+   "metadata": {},
+   "source": [
+    "# <span style=\"color:blue\">Introduction </span>"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d67451de",
+   "metadata": {},
+   "source": [
+    "Dans ce test, nous cherchons à explorer l’utilisation des $\\textbf{arbres de décision}$ pour prédire la décision d’embauche d’un candidat à partir de diverses caractéristiques telles que l’âge, l’expérience professionnelle, et le niveau d’éducation. L’évaluation des performances du modèle se fait à l’aide de mesures telles que la $\\textbf{précision}$, le $\\textbf{rappel}$, et le $\\textbf{F1-score}$. L'objectif est d'optimiser le modèle en ajustant ses $\\textbf{hyperparamètres}$ pour améliorer la prise de décision et garantir des prédictions plus fiables.Le descriptif des variables de notre dataset est le suivant:\n",
+    "\n",
+    "$\\textbf{date}$ : La date à laquelle les informations ont été enregistrées (peut-être la date de candidature).\\\n",
+    "$\\textbf{cheveux}$ : La couleur des cheveux du candidat (roux, blond, brun, etc.).\\\n",
+    "$\\textbf{age}$ : L'âge du candidat.\\\n",
+    "$\\textbf{exp}$ : L'expérience professionnelle (en années).\\\n",
+    "$\\textbf{salaire}$ : Le salaire proposé ou attendu (en unité monétaire, probablement des euros).\\\n",
+    "$\\textbf{sexe}$ : Le genre du candidat (M pour masculin, F pour féminin).\\\n",
+    "$\\textbf{diplome}$ : Le niveau de diplôme du candidat (bac, licence, master, doctorat).\\\n",
+    "$\\textbf{specialite}$ : La spécialité du candidat (ex. géologie, forage, archéologie, etc.).\\\n",
+    "$\\textbf{note}$ : Une évaluation du candidat (peut-être une note sur 100).\\\n",
+    "$\\textbf{dispo}$ : La disponibilité (oui ou non).\\\n",
+    "$\\textbf{embauche}$ : Statut d'embauche (1 pour embauché, 0 pour non embauché).\\\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "60e4e415-c7b6-43ea-ab88-879da313ea96",
+   "metadata": {},
+   "source": [
+    "# I) Préparation des Données"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "640c217f",
+   "metadata": {},
+   "source": [
+    "## 1. Importer les bibliothèques requises <span style=\"color:green\">(0.5 pt) </span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c0e7ea56",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "9162afc4",
+   "metadata": {},
+   "source": [
+    "## 2. Importer le jeu de données: 'embauche.csv' <span style=\"color:green\">(0.5 pt) </span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "5691f671",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "638e0432-f37b-4663-9ed8-e3a954137679",
+   "metadata": {},
+   "source": [
+    "## 3. Afficher les 5 premières lignes du jeu de données <span style=\"color:green\">(0.5 pt) </span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a3c4c5e3-1dd8-44cb-910e-e6344daddb1b",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "6c702b73",
+   "metadata": {},
+   "source": [
+    "## 4. Afficher les valeurs manquantes <span style=\"color:green\">(0.5 pt) </span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "5b2ab523",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "6d63d700-300a-491d-919f-959737c2d243",
+   "metadata": {},
+   "source": [
+    "## 5. Suprimer les colonnes 'Unnamed: 0' et 'date' <span style=\"color:green\">(0.5 pt) </span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "becabf4e-7ce8-4325-ba6e-6ddfd59c06f5",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f833b1d1",
+   "metadata": {},
+   "source": [
+    "## 6. Remplacer les valeurs manquantes des variables numériques par leur valeur médiane <span style=\"color:green\">(1 pt)</span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8daf2ae7",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "7766fe29",
+   "metadata": {},
+   "source": [
+    "## 7. Remplacer les valeurs manquantes des variables catégoriques par leur mode <span style=\"color:green\">(1 pt)</span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "69d17d86",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "fec8fa1b-2d4a-4882-b2ce-a2fffbf0480b",
+   "metadata": {},
+   "source": [
+    "## 8. Utiliser LabelEncoder pour encoder les variables catégorielles dans votre jeu de données <span style=\"color:green\">(1.5 pts) </span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f22be5fc-8f7c-43c6-b8f7-baf771e27a15",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "9ebc8bb3-143e-444b-a383-7eec1003b063",
+   "metadata": {},
+   "source": [
+    "## 9.Importer et instancier MinMaxScaler <span style=\"color:green\">(0.5 pt)</span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "40cff1b6-c02a-4b5f-9234-e1968e54b80c",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "3ab743e0-68b2-4536-a2fa-f039d69a8bfc",
+   "metadata": {},
+   "source": [
+    "## 10. Normaliser les variables quantitives continues <span style=\"color:green\">(1 pt)</span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4c0a0608-1011-42a7-9678-9be161aa5567",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "e60b182c-08b6-4968-b6c3-26db840c934d",
+   "metadata": {},
+   "source": [
+    "# II) Construction du Modèle d'Arbre de Décision"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f45eb061-3585-4832-b748-17bc562031cb",
+   "metadata": {},
+   "source": [
+    "## 1. Diviser le dataset en deux tableaux (features et target): <span style=\"color:green\">(1 pt) </span>\n",
+    "  * X : contenant toutes les données à l'exception de la colonne 'embauche'\n",
+    "  * y : contenant la colonne 'embauche'"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "262713b4-7d2e-4bff-a448-75aa1de87e91",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ae7a3853-58b2-480c-9d4c-2cb1eb667933",
+   "metadata": {},
+   "source": [
+    "## 2. Importer le Modèle d'Arbre de Décision <span style=\"color:green\">(0.5 pt)</span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e8773390-3744-4595-972a-7990cc7e05d9",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "49c9085c-b162-4dd1-b5d9-2a4f111e3137",
+   "metadata": {},
+   "source": [
+    "## 3. Créer un modèle d'arbre de décision pour classer vos données. <span style=\"color:green\">(0.5 pt)</span>\n",
+    "\n",
+    "$\\color{red}{\\text{Utilisez le critère de 'gini' pour mesurer l'impureté des nœuds et limitez la profondeur maximale de l'arbre à 5.}}$"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "5e7df3f3-20f0-49f0-8881-b1161453f820",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "93ab66f0-f1c6-4c3d-bbb3-7a4d447ba7f4",
+   "metadata": {},
+   "source": [
+    "## 4. Importer la fonction train_test_split du module model_selection <span style=\"color:green\">(1 pt) </span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "74ed5f78-7809-4949-8f64-72c3e38dcf59",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0eb80a47-f686-4768-9a30-e586d1c7149a",
+   "metadata": {},
+   "source": [
+    "## 5. Diviser vos données en un ensemble d'entraînement et un ensemble de test, avec 30% des données réservées pour le test et fixer l'aléatoire à 42. <span style=\"color:green\">(1 pt) </span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "845056ac-4914-49c0-b349-9c28ad15df3e",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ef06cf67-755b-4b2d-bb70-b0e2f8f85fc1",
+   "metadata": {},
+   "source": [
+    "## 6. Entraîner le modèle d'Arbre de Décision avec les données d'entrainement <span style=\"color:green\">(1 pt)</span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "156b55e2-f4f3-4d06-9ce7-e41b87f97a5a",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "6c94f802-c804-49a2-9f75-3659e478586a",
+   "metadata": {},
+   "source": [
+    "## 7. Afficher de la structure de l'arbre <span style=\"color:green\">(1 pt)</span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "97a08d74-c881-4fb6-81b8-7c79c1c92ea5",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "134f7c29-8109-46c0-b9d5-983cd4559795",
+   "metadata": {},
+   "source": [
+    "# III) Évaluation du Modèle"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "fcf9e17b-9263-46da-85ca-52197f3f8302",
+   "metadata": {},
+   "source": [
+    "## 1.  Importer les bibliothèques necesssaires pour analyser les métriques d'évaluation  <span style=\"color:green\">(1 pt) </span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "9d6d8e54-82fa-41ec-a6ee-24048f6c97ed",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c9158531-9b39-4e8b-b48e-ad1066daa36e",
+   "metadata": {},
+   "source": [
+    "## 2. Donner la prédiction sur l’Ensemble de Test <span style=\"color:green\">(0.5 pt)</span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "810c210c-b726-4983-89b1-891744a4ce9b",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8dec17d5-e497-463b-9e0c-5b7d2a4713f3",
+   "metadata": {},
+   "source": [
+    "## 3. Calculer et visualiser la matrice de confusion pour évaluer la qualité des prédictions du modèle <span style=\"color:green\">(1 pt)</span>\n",
+    "- Affichez les valeurs réelles des classes (`y_test`) et les valeurs prédites par le modèle (`y_pred`). Ensuite, évaluez les performances du modèle en calculant son score (précision) sur l'ensemble de test.  "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "acc339fb-677f-4787-8991-5680a4ef50db",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "837bda49-9f1f-4124-9543-c817055edcc3",
+   "metadata": {},
+   "source": [
+    "# 4. Afficher le rapport de classification <span style=\"color:green\">(1 pt) </span>"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1d8aad14-8db1-4dcc-aa98-fdddb9c60215",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "68affc7e-cd75-47ac-99c1-6408d41f49c1",
+   "metadata": {},
+   "source": [
+    "## 5. Analyser les résultats obtenus de la matrice de confusion <span style=\"color:green\">(1 pt) </span>"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0b80069a-3cbf-46e2-b01c-27d662c8d945",
+   "metadata": {},
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a45239be-20a6-4e38-a240-5351b0628489",
+   "metadata": {},
+   "source": [
+    "## 6. Proposer une solution pour améliorer la performance du modèle <span style=\"color:green\">(2 pts)</span>"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "3288d8e3",
+   "metadata": {},
+   "source": [
+    "Votre réponse : ...................................."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1c7d17ee",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.11.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

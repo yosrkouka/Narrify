@@ -1,11 +1,37 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base_admin.html.twig' %}
 
 {% block title %}New Commande{% endblock %}
 
 {% block body %}
     <h1 style="color: white;">Create new Commande</h1>
 
-    {{ include('commande/_form.html.twig') }}
+    
 
-    <a href="{{ path('app_commande_index') }}" class="btn btn-secondary" style="color: white;">back to list</a>
+   
+      <div class="container mt-4">
+        <h2>Commande</h2>
+
+        {# Display validation errors if any #}
+      
+
+        {# Story Creation Form #}
+         {{ form_start(form, { 'attr': {'class': 'form-horizontal', 'novalidate': 'novalidate'} }) }}
+
+        {% for field in form %}
+            <div class="form-group row mb-3">
+                {{ form_label(field, null, {'label_attr': {'class': 'col-sm-3 col-form-label'}}) }}
+                <div class="col-sm-9">
+                    {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(field) }}
+                </div>
+            </div>
+        {% endfor %}
+        
+ 
+  <button type="submit" class="btn btn-primary mt-3">Ajouter</button>
+    <a href="{{ path('app_commande_index') }}" class="btn btn-secondary" style="color: white;">voir list</a>
+     
+
+        {{ form_end(form) }}
+    </div>
 {% endblock %}
