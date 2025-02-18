@@ -1,0 +1,12 @@
+{{ form_start(form) }}
+<table>
+    {% for field in form %}
+        <tr>
+            <td>{{ form_label(field) }}</td>  {# Affichage du label #}
+            <td>{{ form_widget(field) }}</td> {# Affichage du champ de saisie #}
+            <td>{{ form_errors(field) }}</td> {# Affichage des erreurs #}
+        </tr>
+    {% endfor %}
+</table>
+<button class="btn btn-success">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}

@@ -1,0 +1,66 @@
+{% extends 'admin/base_admin.html.twig' %}
+{% block title %}Produit{% endblock %}
+
+{% block body %}
+    <style>
+        table {
+            color: black !important;
+        }
+        
+        table td, table th {
+            color: black !important;
+        }
+        
+        .back-to-list {
+            color: black !important;
+        }
+        
+        /* Pour s'assurer que tous les textes dans cette section sont noirs */
+        .container, .content, .table-responsive {
+            color: black !important;
+        }
+    </style>
+
+    <h1>Produit</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ produit.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ produit.nom }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ produit.description }}</td>
+            </tr>
+            <tr>
+                <th>Prix</th>
+                <td>{{ produit.prix }}</td>
+            </tr>
+            <tr>
+                <th>Categories</th>
+                <td>{{ produit.categories }}</td>
+            </tr>
+            <tr>
+                <th>Quantite</th>
+                <td>{{ produit.quantite }}</td>
+            </tr>
+            <tr>
+                <th>Image</th>
+                <td>{% if produit.image %}
+						<img src="{{ asset('uploads/' ~ produit.image) }}" class="card-img-top" alt="{{produit.image}}" width="150" height="300">
+					{% endif %}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_produit_index') }}" style="color: black;" class="btn btn-secondary">back to list</a>
+
+    <a href="{{ path('app_produit_edit', {'id': produit.id}) }}" class="btn btn-warning">edit</a>
+
+    {{ include('produit/_delete_form.html.twig') }}
+{% endblock %}

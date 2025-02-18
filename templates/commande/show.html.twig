@@ -1,0 +1,38 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Commande{% endblock %}
+
+{% block body %}
+    <h1>Commande</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ commande.id }}</td>
+            </tr>
+            <tr>
+                <th>Adresse_livraison</th>
+                <td>{{ commande.adresseLivraison }}</td>
+            </tr>
+            <tr>
+                <th>Mode_paiement</th>
+                <td>{{ commande.modePaiement }}</td>
+            </tr>
+            <tr>
+                <th>Date_livraison_estimee</th>
+                <td>{{ commande.dateLivraisonEstimee ? commande.dateLivraisonEstimee|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Total</th>
+                <td>{{ commande.total }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_commande_index') }}" class="btn btn-secondary">back to list</a>
+
+    <a href="{{ path('app_commande_edit', {'id': commande.id}) }}"  class="btn btn-warning">edit</a>
+
+    {{ include('commande/_delete_form.html.twig') }}
+{% endblock %}
