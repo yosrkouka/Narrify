@@ -3,38 +3,58 @@
     max-width: 800px;
     margin: 0 auto;
     padding: 20px;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.1); /* Fond semi-transparent */
     border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
 }
 
+/* Carte du formulaire */
 .form-card {
     padding: 20px;
 }
 
+/* Titre */
 .form-title {
     font-size: 24px;
     margin-bottom: 20px;
-    color: #333;
+    color: #fff; /* Texte blanc */
 }
 
+/* Groupes de formulaire */
 .form-group {
     margin-bottom: 15px;
 }
 
+/* Labels */
 .form-label {
     font-weight: bold;
-    color: #555;
+    color: black; /* Texte noir */
 }
 
-.form-input {
+/* Champs de saisie */
+.form-input, .form-textarea, .form-select {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Bordure blanche semi-transparente */
     border-radius: 5px;
     font-size: 16px;
+    background: transparent; /* Fond transparent */
+    color: #fff; /* Texte blanc */
 }
 
+/* Placeholder */
+.form-input::placeholder, .form-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Focus */
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: #007bff; /* Bordure bleue au focus */
+    outline: none;
+    box-shadow: 0 0 5px #007bff;
+}
+
+/* Bouton */
 .form-button {
     background: #007bff;
     color: #fff;
@@ -43,8 +63,10 @@
     border-radius: 5px;
     cursor: pointer;
     font-size: 16px;
+    transition: background 0.3s ease-in-out;
 }
 
+/* Effet au survol */
 .form-button:hover {
     background: #0056b3;
 }

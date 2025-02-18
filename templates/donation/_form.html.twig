@@ -1,53 +1,37 @@
-{{ form_start(form, {'attr': {'class': 'form-container animated fadeIn'}}) }}
+{{ form_start(form, {'attr': {'class': 'form-container animated fadeIn'}) }}
     <div class="form-card">
-        <h2 class="form-title">Formulaire de Donation</h2>
+        <h2 class="form-title" style="color: white; text-align: center;">Formulaire de Donation</h2>
 
-        <div class="form-group">
-            {{ form_label(form.nom, 'Nom de la donation', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.nom, {'attr': {'class': 'form-input', 'placeholder': 'Entrez le nom de la donation'}}) }}
+        <div class="form-group-radio">
+            <legend>{{ form_label(form.typeDon, 'Type de don', {'label_attr': {'style': 'color: black;'}}) }}</legend>
+            {{ form_widget(form.typeDon, {
+                'attr': {'class': 'radio-group'},
+                'expanded': true,
+                'multiple': false
+            }) }}
+            <div class="text-danger">{{ form_errors(form.typeDon) }}</div>
         </div>
 
         <div class="form-group">
-            {{ form_label(form.description, 'Description', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.description, {'attr': {'class': 'form-input', 'placeholder': 'Décrivez la donation', 'rows': 4}}) }}
+            {{ form_label(form.montant, 'Montant', {'label_attr': {'class': 'form-label', 'style': 'color: black;'}}) }}
+            {{ form_widget(form.montant, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le montant'}}) }}
+            <div class="text-danger">{{ form_errors(form.montant) }}</div>
         </div>
 
         <div class="form-group">
-            {{ form_label(form.type_don, 'Type de don', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.type_don, {'attr': {'class': 'form-input'}}) }}
-        </div>
-
-        <div class="form-row">
-            <div class="form-group">
-                {{ form_label(form.objectif_montant, 'Objectif de montant', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.objectif_montant, {'attr': {'class': 'form-input', 'placeholder': 'Montant cible'}}) }}
-            </div>
-
-            <div class="form-group">
-                {{ form_label(form.montant_actuel, 'Montant actuel', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.montant_actuel, {'attr': {'class': 'form-input', 'placeholder': 'Montant collecté'}}) }}
-            </div>
-        </div>
-
-        <div class="form-row">
-            <div class="form-group">
-                {{ form_label(form.date_debut, 'Date de début', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.date_debut, {'attr': {'class': 'form-input'}}) }}
-            </div>
-
-            <div class="form-group">
-                {{ form_label(form.date_fin, 'Date de fin', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.date_fin, {'attr': {'class': 'form-input'}}) }}
-            </div>
+            {{ form_label(form.message, 'Message', {'label_attr': {'class': 'form-label', 'style': 'color: black;'}}) }}
+            {{ form_widget(form.message, {'attr': {'class': 'form-control', 'placeholder': 'Votre message (optionnel)'}}) }}
+            <div class="text-danger">{{ form_errors(form.message) }}</div>
         </div>
 
         <div class="form-group">
-            {{ form_label(form.statut, 'Statut', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.statut, {'attr': {'class': 'form-input'}}) }}
+            {{ form_label(form.dateDon, 'Date du don', {'label_attr': {'class': 'form-label', 'style': 'color: white;'}}) }}
+            {{ form_widget(form.dateDon, {'attr': {'class': 'form-control'}}) }}
+            <div class="text-danger">{{ form_errors(form.dateDon) }}</div>
         </div>
 
-        <button type="submit" class="form-button">
-            <i class="fas fa-save"></i> Enregistrer
+        <button type="submit" class="btn btn-primary mt-3">
+            <i class="fas fa-save"></i> {{ button_label|default('Enregistrer') }}
         </button>
     </div>
 {{ form_end(form) }}

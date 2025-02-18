@@ -1,0 +1,13 @@
+{% extends 'base2.html.twig' %}
+
+{% block title %}Edit Event{% endblock %}
+
+{% block body %}
+    <h1>Edit Event</h1>
+
+    {{ include('event2/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_event2_index') }}">back to list</a>
+
+    {{ include('event2/_delete_form.html.twig') }}
+{% endblock %}

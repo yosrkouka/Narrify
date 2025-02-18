@@ -1,56 +1,53 @@
-{{ form_start(form, {'attr': {'class': 'form-container animated fadeIn'}}) }}
-    <div class="form-card">
-        <h2 class="form-title">Formulaire d'événement</h2>
+<h1 class="page-title" style="color: white; text-align: center;">Créer un nouvel événement</h1>
 
-        <div class="form-group">
-            {{ form_label(form.titre, 'Titre', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.titre, {'attr': {'class': 'form-input', 'placeholder': 'Entrez le titre de l\'événement'}}) }}
-        </div>
+{{ form_start(form, {'attr': {'class': 'event-form'}}) }}
+    <div class="form-group">
+        {{ form_label(form.titre, null, {'label_attr': {'class': 'form-label', 'style': 'color: white;'}}) }}
+        {{ form_widget(form.titre, {'attr': {'class': 'form-control'}}) }}
+        <div class="text-danger">{{ form_errors(form.titre) }}</div>
+    </div>
 
-        <div class="form-group">
-            {{ form_label(form.description, 'Description', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.description, {'attr': {'class': 'form-input', 'placeholder': 'Décrivez l\'événement', 'rows': 4}}) }}
-        </div>
+    <div class="form-group-radio">
+        <legend>{{ form_label(form.typeEvenement, null, {'label_attr': {'style': 'color: white;'}}) }}</legend>
+        {{ form_widget(form.typeEvenement, {
+            'attr': {'class': 'radio-group'},
+            'expanded': true,
+            'multiple': false
+        }) }}
+        <div class="text-danger">{{ form_errors(form.typeEvenement) }}</div>
+    </div>
 
-        <div class="form-row">
-            <div class="form-group">
-                {{ form_label(form.date_debut, 'Date de début', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.date_debut, {'attr': {'class': 'form-input'}}) }}
-            </div>
+    <div class="form-group">
+        {{ form_label(form.description, null, {'label_attr': {'class': 'form-label', 'style': 'color: white;'}}) }}
+        {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+        <div class="text-danger">{{ form_errors(form.description) }}</div>
+    </div>
 
-            <div class="form-group">
-                {{ form_label(form.date_fin, 'Date de fin', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.date_fin, {'attr': {'class': 'form-input'}}) }}
-            </div>
-        </div>
+    <div class="form-group">
+        {{ form_label(form.date, null, {'label_attr': {'class': 'form-label', 'style': 'color: white;'}}) }}
+        {{ form_widget(form.date, {'attr': {'class': 'form-control'}}) }}
+        <div class="text-danger">{{ form_errors(form.date) }}</div>
+    </div>
 
-        <div class="form-group">
-            {{ form_label(form.lieu, 'Lieu', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.lieu, {'attr': {'class': 'form-input', 'placeholder': 'Où se déroule l\'événement ?'}}) }}
-        </div>
+    <div class="form-group">
+        {{ form_label(form.lieu, null, {'label_attr': {'class': 'form-label', 'style': 'color: white;'}}) }}
+        {{ form_widget(form.lieu, {'attr': {'class': 'form-control'}}) }}
+        <div class="text-danger">{{ form_errors(form.lieu) }}</div>
+    </div>
 
-        <div class="form-group">
-            {{ form_label(form.type_evnm, 'Type d\'événement', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.type_evnm, {'attr': {'class': 'form-input'}}) }}
-        </div>
+    <div class="form-group">
+        {{ form_label(form.nbrParticipant, null, {'label_attr': {'class': 'form-label', 'style': 'color: white;'}}) }}
+        {{ form_widget(form.nbrParticipant, {'attr': {'class': 'form-control'}}) }}
+        <div class="text-danger">{{ form_errors(form.nbrParticipant) }}</div>
+    </div>
 
-        <div class="form-group">
-            {{ form_label(form.statut, 'Statut', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.statut, {'attr': {'class': 'form-input'}}) }}
-        </div>
+    <div class="form-group">
+        {{ form_label(form.collectObjectif, null, {'label_attr': {'class': 'form-label', 'style': 'color: white;'}}) }}
+        {{ form_widget(form.collectObjectif, {'attr': {'class': 'form-control'}}) }}
+        <div class="text-danger">{{ form_errors(form.collectObjectif) }}</div>
+    </div>
 
-        <div class="form-group">
-            {{ form_label(form.nombre_max_participant, 'Participants max', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.nombre_max_participant, {'attr': {'class': 'form-input', 'placeholder': 'Nombre maximum de participants'}}) }}
-        </div>
-
-        <div class="form-group">
-            {{ form_label(form.visibilite, 'Visibilité', {'label_attr': {'class': 'form-label'}}) }}
-            {{ form_widget(form.visibilite, {'attr': {'class': 'form-checkbox'}}) }}
-        </div>
-
-        <button type="submit" class="form-button">
-            <i class="fas fa-save"></i> Enregistrer
-        </button>
+    <div class="form-actions">
+        <button class="btn btn-primary mt-3">{{ button_label|default('Enregistrer') }}</button>
     </div>
 {{ form_end(form) }}

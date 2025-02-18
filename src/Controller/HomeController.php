@@ -15,4 +15,11 @@ final class HomeController extends AbstractController
             'controller_name' => 'HomeController',
         ]);
     }
+    #[Route('/back', name: 'app_back')]
+    public function back(): Response
+    {
+        return $this->render('base2.html.twig', [
+            'controller_name' => 'backController',
+        ]);
+    }
 }
