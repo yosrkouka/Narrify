@@ -1,0 +1,55 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Edit Chapter{% endblock %}
+
+{% block body %}
+      {{ form_start(form, { 'attr': {'class': 'form-horizontal', 'novalidate': 'novalidate'} }) }}
+
+        {% for field in form %}
+            <div class="form-group row mb-3">
+                {{ form_label(field, null, {'label_attr': {'class': 'col-sm-3 col-form-label'}}) }}
+                <div class="col-sm-9">
+                    {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(field) }}
+                </div>
+            </div>
+        {% endfor %}
+        <button  type="submit" class=".site-btn btn btn-primary">Mettre à jour</button>
+      {{ include('chapter_admin/_delete_form.html.twig') }}
+    <a href="{{ path('app_admin_chapter_index') }}">Retour à la liste</a>
+
+   
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('bundles/fosckeditor/ckeditor.js') }}"></script>
+    <script src="https://cdn.ckeditor.com/4.25.1-lts/standard/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('{{ form.content.vars.id }}');
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hasChoicesYes = document.getElementById('has_choices_yes');
+        const hasChoicesNo = document.getElementById('has_choices_no');
+        const choicesField = document.getElementById('choices_field');
+
+        // Function to show or hide the choices field
+        function toggleChoicesField() {
+            if (hasChoicesYes.checked) {
+                choicesField.style.display = 'block';
+            } else {
+                choicesField.style.display = 'none';
+            }
+        }
+
+        // Add event listeners to the radio buttons
+        hasChoicesYes.addEventListener('change', toggleChoicesField);
+        hasChoicesNo.addEventListener('change', toggleChoicesField);
+
+        // Initialize the display state based on the current selection
+        toggleChoicesField();
+    });
+    </script>
+{% endblock %}

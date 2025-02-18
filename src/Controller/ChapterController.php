@@ -70,6 +70,11 @@ final class ChapterController extends AbstractController
     #[Route('/{id}', name: 'app_chapter_show', methods: ['GET'])]
     public function show(Chapter $chapter, ChapterRepository $chapterRepository, StoryRepository $storyRepository): Response
     {
+        $lastChapter = $chapterRepository->findOneBy(
+            ['story' => $chapter->getStory()],  
+            ['tag' => 'DESC'] 
+        );
+        
         // Ensure to load the 'choices' properly with the 'leftJoin'
         $chapter = $chapterRepository->createQueryBuilder('c')
             ->leftJoin('c.choices', 'choice')
@@ -85,7 +90,8 @@ final class ChapterController extends AbstractController
 
         return $this->render('chapter/show.html.twig', [
             'chapter' => $chapter,
-            'story' => $story 
+            'story' => $story,
+            'lastChapter' =>$lastChapter
         ]);
     }
 

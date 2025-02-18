@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 class Enigme
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
+     #[ORM\GeneratedValue]
     #[ORM\Column(type: 'integer')]
     private ?int $id = null;
 
