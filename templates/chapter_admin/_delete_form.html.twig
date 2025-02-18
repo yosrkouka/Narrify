@@ -1,0 +1,7 @@
+
+<form method="post" action="{{ path('app_admin_chapter_delete', {'id': chapter.id}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ chapter.id) }}">
+    <button type="submit" class="btn btn-danger" ><i class="fa fa-trash"></i></button>
+</form>
+
+

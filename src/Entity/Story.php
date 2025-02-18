@@ -40,7 +40,7 @@ class Story
     private ?\DateTimeInterface $publish_date = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $status = "Locked";
+    private ?string $status = "Unfinished";
 
     #[ORM\Column(length: 255)]
     private ?string $genre = null;

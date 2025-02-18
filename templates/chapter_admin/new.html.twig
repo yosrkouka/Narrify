@@ -1,0 +1,34 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Create New chapter{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h2></h2>
+
+        {# Display validation errors if any #}
+      
+
+        {# Story Creation Form #}
+       {{ form_start(form, { attr: { 'class': 'form-horizontal', 'novalidate': 'novalidate' } }) }}
+
+
+
+        {% for field in form %}
+            <div class="form-group row mb-3">
+                {{ form_label(field, null, {'label_attr': {'class': 'col-sm-3 col-form-label'}}) }}
+                <div class="col-sm-9">
+                    {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(field) }}
+                </div>
+            </div>
+        {% endfor %}
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-primary mt-3">Envoyer</button>
+            <a href="{{ path('app_admin_chapter_index') }}" class="btn btn-secondary mt-3">Back to List</a>
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
