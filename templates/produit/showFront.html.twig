@@ -1,45 +1,46 @@
 {% extends 'base.html.twig' %}
+
 {% block title %}Produit{% endblock %}
 
 {% block body %}
     <div style="margin-bottom: 100px; margin-top: 100px;">
-        <h1 style="color: black;">Produit</h1>
+        <h1 style="color: white;">Produit</h1>
 
         <table class="table">
-            <tbody style="color: black;">
+            <tbody style="color: white;">
                 <tr>
-                    <th style="color: black;">Id</th>
-                    <td style="color: black;">{{ produit.id }}</td>
+                    <th style="color: white;">Id</th>
+                    <td style="color: white;">{{ produit.id }}</td>
                 </tr>
                 <tr>
-                    <th style="color: black;">Nom</th>
-                    <td style="color: black;">{{ produit.nom }}</td>
+                    <th style="color: white;">Nom</th>
+                    <td style="color: white;">{{ produit.nom }}</td>
                 </tr>
                 <tr>
-                    <th style="color: black;">Description</th>
-                    <td style="color: black;">{{ produit.description }}</td>
+                    <th style="color: white;">Description</th>
+                    <td style="color: white;">{{ produit.description }}</td>
                 </tr>
                 <tr>
-                    <th style="color: black;">Prix</th>
-                    <td style="color: black;">{{ produit.prix }}</td>
+                    <th style="color: white;">Prix</th>
+                    <td style="color: white;">{{ produit.prix }}</td>
                 </tr>
                 <tr>
-                    <th style="color: black;">Categories</th>
-                    <td style="color: black;">{{ produit.categories }}</td>
+                    <th style="color: white;">Categories</th>
+                    <td style="color: white;">{{ produit.categories }}</td>
                 </tr>
                 <tr>
-                    <th style="color: black;">Quantite</th>
-                    <td style="color: black;">{{ produit.quantite }}</td>
+                    <th style="color: white;">Quantite</th>
+                    <td style="color: white;">{{ produit.quantite }}</td>
                 </tr>
                 <tr>
-                    <th style="color: black;">Image</th>
-                    <td style="color: black;">{% if produit.image %}
-                        <img src="{{ asset('uploads/' ~ produit.image) }}" class="card-img-top" alt="{{produit.image}}" width="150" height="300">
+                    <th style="color: white;">Image</th>
+                    <td style="color: white;">{% if produit.image %}
+                        <img src="{{ asset('uploads/' ~ produit.image) }}" class="card-img-top" alt="{{produit.image}}" width="100" height="200">
                     {% endif %}</td>
                 </tr>
             </tbody>
         </table>
 
-        <a href="{{ path('app_produit_indexfront') }}" style="color: black;">back to list</a>
+        <a href="{{ path('app_produit_indexfront') }}" style="color: white;">back to list</a>
     </div>
 {% endblock %}

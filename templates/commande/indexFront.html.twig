@@ -3,6 +3,21 @@
 {% block title %}Commande index{% endblock %}
 
 {% block body %}
+    <style>
+        body {
+            color: white;
+        }
+        .table {
+            color: white;
+        }
+        .table th, .table td {
+            color: white;
+        }
+        a {
+            color: lightblue;
+        }
+    </style>
+
     <h1>Commande index</h1>
 
     <table class="table">
@@ -13,7 +28,7 @@
                 <th>Mode_paiement</th>
                 <th>Date_livraison_estimee</th>
                 <th>Total</th>
-                <th>actions</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -30,11 +45,10 @@
             </tr>
         {% else %}
             <tr>
-                <td colspan="6">no records found</td>
+                <td colspan="6">No records found</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
-
 
 {% endblock %}

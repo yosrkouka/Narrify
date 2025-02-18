@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>{% block title %}Admin Panel{% endblock %}</title>
-    
+
     <!-- Admin-specific CSS & assets -->
     <link rel="stylesheet" href="{{ asset('assets/vendors/mdi/css/materialdesignicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendors/ti-icons/css/themify-icons.css') }}">
@@ -15,19 +15,23 @@
     <link rel="shortcut icon" href="{{ asset('assets/images/favicon.png') }}" />
 
     <style>
+      body {
+        background-color: #000000; /* Fond noir */
+      }
+
       input[type="text"],
       input[type="number"],
       textarea,
       select,
       label,
       .form-label {
-        color: #000000 !important; /* Force black text */
-        background-color: #ffffff !important; /* White background */
+        color: #ffffff !important; /* Texte blanc */
+        background-color: #333333 !important; /* Fond gris foncé pour les champs */
       }
-      
+
       /* Style spécifique pour tous les textes du formulaire */
       form {
-        color: #000000 !important;
+        color: #ffffff !important;
         width: 50% !important;           /* Largeur du formulaire */
         margin: 2cm auto 0 auto !important;    /* 2cm en haut, auto sur les côtés, 0 en bas */
         padding: 20px !important;        /* Espacement intérieur */
@@ -88,7 +92,7 @@
                 </a>
               </li>
               <li class="nav-item menu-items">
-                <a class="nav-link" href="{{path('app_commande_index')}}">
+                <a class="nav-link" href="{{path('app_produit_index')}}">
                   <span class="menu-icon">
                     <i class="mdi mdi-product"></i>
                   </span>
@@ -224,11 +228,11 @@
           <!-- Main Content Section -->
           <div class="col-12 col-md-9">
             {% block body %}{% endblock %}
-    
+
           </div>
-          
+
         </div>
-        
+
       </div>
 
       <footer>
