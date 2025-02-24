@@ -70,6 +70,9 @@ class User
     #[Assert\NotBlank(message: "Ce champs est obligatoire.")]
     private ?string $photo_profil = null;
 
+    #[ORM\Column(type: Types::ARRAY)]
+    private array $roles = [];
+
 
 
     public function getId(): ?int
@@ -158,6 +161,18 @@ class User
     public function setPhotoProfil(string $photo_profil): static
     {
         $this->photo_profil = $photo_profil;
+
+        return $this;
+    }
+
+    public function getRoles(): array
+    {
+        return $this->roles;
+    }
+
+    public function setRoles(array $roles): static
+    {
+        $this->roles = $roles;
 
         return $this;
     }
