@@ -7,7 +7,10 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
+
+#[ORM\Table(name: '`user`')]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
+#[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['e_mail'])]
 class User
 {
     #[ORM\Id]
@@ -70,7 +73,10 @@ class User
     #[Assert\NotBlank(message: "Ce champs est obligatoire.")]
     private ?string $photo_profil = null;
 
-    #[ORM\Column(type: Types::ARRAY)]
+     /**
+     * @var list<string> The user roles
+     */
+    #[ORM\Column]
     private array $roles = [];
 
 
@@ -104,12 +110,12 @@ class User
         return $this;
     }
 
-    public function getEMail(): ?string
+    public function getEmail(): ?string
     {
         return $this->e_mail;
     }
 
-    public function setEMail(string $e_mail): static
+    public function setEmail(string $e_mail): static
     {
         $this->e_mail = $e_mail;
 
@@ -165,16 +171,46 @@ class User
         return $this;
     }
 
+   
+ /**
+     * A visual identifier that represents this user.
+     *
+     * @see UserInterface
+     */
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->e_mail;
+    }
+       /**
+     * @see UserInterface
+     *
+     * @return list<string>
+     */
     public function getRoles(): array
     {
-        return $this->roles;
+        $roles = $this->roles;
+        // guarantee every user at least has ROLE_USER
+        $roles[] = 'ROLE_USER';
+
+        return array_unique($roles);
     }
 
+    /**
+     * @param list<string> $roles
+     */
     public function setRoles(array $roles): static
     {
         $this->roles = $roles;
 
         return $this;
+    }
+     /**
+     * @see UserInterface
+     */
+    public function eraseCredentials(): void
+    {
+        // If you store any temporary, sensitive data on the user, clear it here
+        // $this->plainPassword = null;
     }
     
 }

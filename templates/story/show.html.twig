@@ -129,7 +129,7 @@
                                     {% if chapter.isLocked %}
                                        
                                             
-                                            <a href="{{ path('app_chapter_show', { id: chapter.id }) }}">lien
+                                            <a href="{{ path('app_chapter_show', { id: chapter.id }) }}">
                                             <i class="fa fa-lock"></i>
                                         </a>
                                         
@@ -137,7 +137,7 @@
                                         <a href="{{ path('app_chapter_show', { id: chapter.id }) }}">lien
                                             <i class="fa fa-unlock"></i>
                                         </a>
-                                    {% endif %}
+                                    {% endif %} 
                                 </div>
                             {% else %}
                                 <p class="text-muted">Aucun chapitre disponible.</p>
