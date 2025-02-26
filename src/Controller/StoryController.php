@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Chapter;
 use App\Entity\Story;
+use App\Entity\User;
 use App\Form\StoryType;
 use App\Repository\ChapterRepository;
 use App\Repository\StoryRepository;
@@ -13,6 +14,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 #[Route('/story')]
 final class StoryController extends AbstractController
@@ -27,7 +30,7 @@ final class StoryController extends AbstractController
     }
 
     #[Route('/new', name: 'app_story_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager,ValidatorInterface $validator, ChapterRepository $chapterRepository): Response
+    public function new(Request $request, EntityManagerInterface $entityManager,ValidatorInterface $validator, ChapterRepository $chapterRepository, SessionInterface $session): Response
     {
         $story = new Story();
         $form = $this->createForm(StoryType::class, $story);
@@ -42,12 +45,21 @@ final class StoryController extends AbstractController
             ]);
         }
         if ($form->isSubmitted() && $form->isValid()) {
+            $userId = $session->get('user_id');
+            $user = $entityManager->getRepository(User::class)->find($userId);
             
                 $story->setPublishDate(new \DateTime());
             
             $entityManager->persist($story);
             $entityManager->flush();
+            if ($user) {
+                // Set the story creator (user who created it)
+                $story->setCreator($user);
+                $entityManager->persist($story);
+                $entityManager->flush();
 
+                return $this->redirectToRoute('story_list');
+            }
             return $this->redirectToRoute('home', [], Response::HTTP_SEE_OTHER);
         }
      else {
@@ -94,6 +106,10 @@ final class StoryController extends AbstractController
             'form' => $form,
         ]);
     }
+    
+
+
+
 
     #[Route('/{id}', name: 'app_story_delete', methods: ['POST'])]
     public function delete(Request $request, Story $story, EntityManagerInterface $entityManager): Response
@@ -105,5 +121,32 @@ final class StoryController extends AbstractController
 
         return $this->redirectToRoute('home', [], Response::HTTP_SEE_OTHER);
     }
+    #[Route('/stories', name: 'story_list', priority: 10)]
+    public function list(EntityManagerInterface $entityManager, SessionInterface $session): Response
+    {
+        // Retrieve user ID from the session
+        $userId = $session->get('user_id');
+        dump($userId); // This will immediately stop execution and show the result in the browser
+
+    
+        if (!$userId) {
+            throw new \Exception("User ID not found in session.");
+        }
+    
+        // Fetch the User entity using the retrieved ID
+        $user = $entityManager->getRepository(User::class)->find($userId);
+    
+        if (!$user) {
+            throw new \Exception("User not found.");
+        }
+    
+        // Fetch stories created by the logged-in user
+        $stories = $entityManager->getRepository(Story::class)->findBy(['creator' => $user]);
+    
+        return $this->render('story/list.html.twig', [
+            'stories' => $stories,
+        ]);
+    }
+    
    
 }

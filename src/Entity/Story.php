@@ -52,6 +52,9 @@ class Story
    
     private Collection $chapters;
 
+    #[ORM\ManyToOne(inversedBy: 'stories')]
+    private ?User $creator = null;
+
     public function __construct()
     {
         $this->chapters = new ArrayCollection();
@@ -181,6 +184,18 @@ class Story
                 $chapter->setStory(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getCreator(): ?User
+    {
+        return $this->creator;
+    }
+
+    public function setCreator(?User $creator): static
+    {
+        $this->creator = $creator;
 
         return $this;
     }

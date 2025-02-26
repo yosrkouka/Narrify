@@ -22,7 +22,11 @@ class LoginController extends AbstractController
             $user = $entityManager->getRepository(User::class)->findOneBy(['e_mail' => $email]);
 
             if ($user && $user->getMdp() === $password) {
-                $session->set('user', $user->getEmail()); // Store session
+                if ($user && $user->getMdp() === $password) {
+                    $session->set('user_id', $user->getId()); // ✅ Store user ID instead of email
+                    return $this->redirectToRoute('home');
+                }
+                 // Store session
                 return $this->redirectToRoute('home');
             } else {
                 return new Response("Invalid credentials");

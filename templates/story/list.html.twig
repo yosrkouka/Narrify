@@ -1,0 +1,153 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Stories{% endblock %}
+
+{% block body %}
+<style>
+/* Base container styling */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Story list styling */
+.story-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Story item styling */
+.story-item {
+    background-color: transparent;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: none;
+    border: 1px solid #ddd;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.story-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Story title */
+.story-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+
+/* Story description */
+.story-description {
+    font-size: 1.1rem;
+    color: whitesmoke;
+    margin-top: 10px;
+    font-style: italic;
+    cursor: pointer;
+}
+
+/* Story footer */
+.story-footer {
+    font-size: 1rem;
+    color: #666;
+    margin-top: 15px;
+}
+
+/* Image styling */
+.story-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* Hover effect */
+.story-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Empty state message */
+.text-center {
+    font-size: 1.2rem;
+    color:rgb(255, 255, 255);
+    padding: 30px 0;
+}
+/* Delete icon styling */
+.delete-icon {
+    font-size: 1.5rem;
+    color: #e74c3c;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.delete-icon:hover {
+    color: #c0392b;
+}
+
+.delete-container {
+    margin-top: 10px;
+    text-align: right;
+    color:white;
+}
+
+
+</style>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">My Stories</h1>
+
+        {% if stories is empty %}
+            <p class="text-center">You haven't created any stories yet.</p>
+        {% else %}
+            <div class="story-list">
+                {% for story in stories %}
+                    <div class="story-item" data-id="{{ story.id }}">
+                        <div class="story-header">
+                            {% if story.coverPhoto %}
+                                <img src="{{ asset('img/hero/' ~ story.coverPhoto) }}" alt="Story Image" class="story-image">
+                            {% endif %}
+                            <h4 class="story-title" ondblclick="editTitle(this)">{{ story.title }}</h4>
+                        </div>
+                        <p class="story-description" ondblclick="editDescription(this)">{{ story.description | slice(0, 150) }}...</p>
+                        <p class="story-footer">
+                            <strong>Created by:</strong> {{ story.creator.nom }} {{ story.creator.prenom }}
+                        </p>
+                         <!-- Delete Icon -->
+                    {% if app.session.get('user_id') == story.creator.id %}
+                        <div class="delete-container">
+                            
+                            {{ include('story/_delete_form.html.twig') }}
+                        </div>
+                    {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+
+    <script>
+        function editTitle(element) {
+            const currentTitle = element.innerText;
+            const newTitle = prompt("Edit Title:", currentTitle);
+            if (newTitle) {
+                element.innerText = newTitle;
+                // Optionally, you can send an AJAX request to update the title in the database here
+            }
+        }
+
+        function editDescription(element) {
+            const currentDescription = element.innerText;
+            const newDescription = prompt("Edit Description:", currentDescription);
+            if (newDescription) {
+                element.innerText = newDescription;
+                // Optionally, you can send an AJAX request to update the description in the database here
+            }
+        }
+    </script>
+{% endblock %}
