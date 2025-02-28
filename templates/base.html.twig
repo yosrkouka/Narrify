@@ -91,7 +91,11 @@ form .form-group.has-error textarea {
                 <div class="col-lg-2">
                     <div class="header__right">
                         <a href="#" class="search-switch"><span class="icon_search"></span></a>
-                        <a href="{{path('app_user_new')}}"><span class="icon_profile"></span></a>
+                         {% if app.session.get('user_id') %}
+                        <a href="{{path('app_logout')}}"><span class="icon_profile"></span>LogOut</a>
+                         {% else %}
+                          <a href="{{path('app_logout')}}"><span class="icon_profile"></span></a>
+                          {% endif %}
                         <a href="{{ path('app_story_new') }}" class="add-story-btn">
                      <span class="icon_plus"></span>
                         </a>
@@ -104,8 +108,9 @@ form .form-group.has-error textarea {
         </div>
     </header>
     <!-- Header End -->
-
-    {% block body %}{% endblock %}
+ 
+                                
+                                 {% block body %}{% endblock %}
 
     <!-- Footer Section Begin -->
     <footer class="footer">

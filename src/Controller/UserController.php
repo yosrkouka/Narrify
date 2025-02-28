@@ -32,6 +32,8 @@ final class UserController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $selectedRole = $request->request->get('role', 'ROLE_READER'); // Défaut à ROLE_READER si vide
+            $user->setRoles([$selectedRole]);
             $entityManager->persist($user);
             $entityManager->flush();
             

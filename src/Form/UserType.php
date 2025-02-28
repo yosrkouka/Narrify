@@ -11,6 +11,7 @@ use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\LessThan;
 use Symfony\Component\Validator\Constraints\Date;
@@ -47,6 +48,10 @@ class UserType extends AbstractType
             ])
             ->add('adresse')
             ->add('photo_profil')
+            ->add('roles', HiddenType::class, [ // Ajout du champ rôle caché
+                'mapped' => false,
+                'attr' => ['id' => 'roleInput']
+            ]);
         ;
     }
 

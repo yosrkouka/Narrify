@@ -98,7 +98,7 @@ final class StoryController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('home', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('story_list');
         }
 
         return $this->render('story/edit.html.twig', [
@@ -119,7 +119,7 @@ final class StoryController extends AbstractController
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('home', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('story_list');
     }
     #[Route('/stories', name: 'story_list', priority: 10)]
     public function list(EntityManagerInterface $entityManager, SessionInterface $session): Response

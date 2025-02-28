@@ -5,6 +5,19 @@
 <section class="hero">
     <div class="container">
         <div class="hero__slider owl-carousel">
+{% if roles is not empty %}
+    {% for role in roles %}
+        {% if role == 'ROLE_READER' %}
+            You are connected as Reader.
+        {% elseif role == 'ROLE_WRITER' %}
+            You are connected as Writer.
+        {% else %}
+            You are connected as ADMIN.
+        {% endif %}
+    {% endfor %}
+{% else %}
+    You are not logged in.
+{% endif %}
             {% for story in stories %}
                 <div class="hero__items set-bg" data-setbg="{{ asset('img/hero/' ~ story.coverPhoto) }}">
                     <div class="row">

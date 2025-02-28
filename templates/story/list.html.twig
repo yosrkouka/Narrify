@@ -111,15 +111,17 @@
                             {% if story.coverPhoto %}
                                 <img src="{{ asset('img/hero/' ~ story.coverPhoto) }}" alt="Story Image" class="story-image">
                             {% endif %}
-                            <h4 class="story-title" ondblclick="editTitle(this)">{{ story.title }}</h4>
+                            <h4 class="story-title">{{ story.title }}</h4>
                         </div>
-                        <p class="story-description" ondblclick="editDescription(this)">{{ story.description | slice(0, 150) }}...</p>
+                        <p class="story-description" >{{ story.description | slice(0, 50) }}...</p>
                         <p class="story-footer">
                             <strong>Created by:</strong> {{ story.creator.nom }} {{ story.creator.prenom }}
                         </p>
                          <!-- Delete Icon -->
+
                     {% if app.session.get('user_id') == story.creator.id %}
                         <div class="delete-container">
+                        <a href="{{ path('app_story_edit', {'id': story.id}) }}"> <i class="fa fa-edit"></i></a>
                             
                             {{ include('story/_delete_form.html.twig') }}
                         </div>
@@ -131,23 +133,5 @@
     </div>
 
 
-    <script>
-        function editTitle(element) {
-            const currentTitle = element.innerText;
-            const newTitle = prompt("Edit Title:", currentTitle);
-            if (newTitle) {
-                element.innerText = newTitle;
-                // Optionally, you can send an AJAX request to update the title in the database here
-            }
-        }
-
-        function editDescription(element) {
-            const currentDescription = element.innerText;
-            const newDescription = prompt("Edit Description:", currentDescription);
-            if (newDescription) {
-                element.innerText = newDescription;
-                // Optionally, you can send an AJAX request to update the description in the database here
-            }
-        }
-    </script>
+  
 {% endblock %}

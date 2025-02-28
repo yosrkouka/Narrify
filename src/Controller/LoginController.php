@@ -23,7 +23,12 @@ class LoginController extends AbstractController
 
             if ($user && $user->getMdp() === $password) {
                 if ($user && $user->getMdp() === $password) {
-                    $session->set('user_id', $user->getId()); // ✅ Store user ID instead of email
+                    $session->set('user_id', $user->getId());
+                    $session->set('roles', $user->getRoles());
+                    if (in_array('ROLE_ADMIN', $user->getRoles())) {
+                        // Redirect to the admin dashboard if the user has the admin role
+                        return $this->redirectToRoute('admin_dashboard');
+                    }
                     return $this->redirectToRoute('home');
                 }
                  // Store session
