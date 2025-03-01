@@ -18,6 +18,9 @@
 {% else %}
     You are not logged in.
 {% endif %}
+<div id="notifications"></div>
+
+
             {% for story in stories %}
                 <div class="hero__items set-bg" data-setbg="{{ asset('img/hero/' ~ story.coverPhoto) }}">
                     <div class="row">
@@ -114,5 +117,15 @@
     </div>
 </section>
 <!-- Trending Now Section End -->
+    <script>
+  const beamsClient = new PusherPushNotifications.Client({
+    instanceId: '2fc47125-457a-41f1-82c2-9e44c2993fd0',
+  });
+
+  beamsClient.start()
+    .then(() => beamsClient.addDeviceInterest('hello'))
+    .then(() => console.log('Successfully registered and subscribed!'))
+    .catch(console.error);
+</script>
 
 {% endblock %}

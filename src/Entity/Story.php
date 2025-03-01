@@ -55,9 +55,17 @@ class Story
     #[ORM\ManyToOne(inversedBy: 'stories')]
     private ?User $creator = null;
 
+    /**
+     * @var Collection<int, Rating>
+     */
+    #[ORM\OneToMany(targetEntity: Rating::class, mappedBy: 'story')]
+    private Collection $ratings;
+    
+
     public function __construct()
     {
         $this->chapters = new ArrayCollection();
+        $this->ratings = new ArrayCollection();
      
     }
     
@@ -196,6 +204,36 @@ class Story
     public function setCreator(?User $creator): static
     {
         $this->creator = $creator;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Rating>
+     */
+    public function getRatings(): Collection
+    {
+        return $this->ratings;
+    }
+
+    public function addRating(Rating $rating): static
+    {
+        if (!$this->ratings->contains($rating)) {
+            $this->ratings->add($rating);
+            $rating->setStory($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRating(Rating $rating): static
+    {
+        if ($this->ratings->removeElement($rating)) {
+            // set the owning side to null (unless already changed)
+            if ($rating->getStory() === $this) {
+                $rating->setStory(null);
+            }
+        }
 
         return $this;
     }

@@ -25,6 +25,21 @@
     <link rel="stylesheet" href="{{ asset('css/evenement.css') }}" type="text/css">
      <link rel="stylesheet" href="{{ asset('css/storychapter.css') }}">
      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+     <script src="https://js.pusher.com/beams/1.0/push-notifications-cdn.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mercure/client"></script>
+<script>
+    const url = new URL("http://localhost:8000/.well-known/mercure");
+    const eventSource = new EventSource(url, {
+        withCredentials: true
+    });
+
+    eventSource.addEventListener("message", function(event) {
+        const notification = JSON.parse(event.data);
+        // Handle the notification (e.g., display it to the user)
+        console.log(notification);
+    });
+</script>
+
 
     <style>
     /* Centrer les boutons dans une liste */
@@ -97,7 +112,7 @@ form .form-group.has-error textarea {
                           <a href="{{path('app_logout')}}"><span class="icon_profile"></span></a>
                           {% endif %}
                         <a href="{{ path('app_story_new') }}" class="add-story-btn">
-                     <span class="icon_plus"></span>
+                        <span class="icon_plus"></span>
                         </a>
                         <a href="{{ path('app_produit_indexfront') }}" class="add-product-btn"><i class="fas fa-shopping-cart"></i></a>
 

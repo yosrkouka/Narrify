@@ -3,6 +3,52 @@
 {% block title %}Story{% endblock %}
 
 {% block body %}
+<style>
+.modal {
+    display: none; /* Caché par défaut */
+   
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 20%;
+    height: 20%;
+    background-color: rgba(0, 0, 0, 0.5);
+
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+    color:black;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 20px;
+    cursor: pointer;
+}
+.rating i {
+    font-size: 24px;
+    color: gray;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.rating i.selected {
+    color: gold;
+}
+
+
+</style>
+
+
     <!-- Section de la barre de navigation (breadcrumb) -->
     <div class="breadcrumb-option">
         <div class="container">
@@ -17,6 +63,7 @@
             </div>
         </div>
     </div>
+ 
 
     <!-- Section des détails de l'anime -->
     <section class="anime-details spad">
@@ -110,15 +157,13 @@
                     <!-- Section des chapitres à droite -->
                     <div class="col-lg-6">
                         <div class="anime__details__rating text-center">
-                            <div class="rating">
-                                <a href="#"><i class="fa fa-star"></i></a>
-                                <a href="#"><i class="fa fa-star"></i></a>
-                                <a href="#"><i class="fa fa-star"></i></a>
-                                <a href="#"><i class="fa fa-star"></i></a>
-                                <a href="#"><i class="fa fa-star-half-o"></i></a>
-                            </div>
-                            <span>1.029 Votes</span>
-                        </div>
+    <div class="rating" id="rating-stars">
+        {% for i in 1..5 %}
+            <a href="#"><i class="fa fa-star {% if i <= averageRating %}filled{% endif %}"></i></a>
+        {% endfor %}
+    </div>
+    <span>{{ averageRating }} Votes</span>
+</div>
 
                         <!-- Section des chapitres -->
                         <div class="chapter-section mt-4">
@@ -170,4 +215,86 @@
         <button><a href="{{ path('app_story_index') }}">Retour à la liste</a></button>
         <button><a href="{{ path('app_story_edit', {'id': story.id}) }}">Modifier</a></button>
     </div>
+    
+<!-- Modal for rating -->
+
+<!-- Modal -->
+<div id="ratingModal" class="modal" data-story-id="{{ story.id }}">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <p style="color:black;">Would you like to rate this story?</p>
+        <div class="rating">
+            <i class="fa fa-star" data-value="1"></i>
+            <i class="fa fa-star" data-value="2"></i>
+            <i class="fa fa-star" data-value="3"></i>
+            <i class="fa fa-star" data-value="4"></i>
+            <i class="fa fa-star" data-value="5"></i>
+        </div>
+        <button id="submitRating"><a href="#" id="submitLink" class="btn btn-secondary">Submit</a></button>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    let rating = null;
+    const storyId = document.getElementById("ratingModal").getAttribute("data-story-id");
+    
+    // Show the modal after 3 seconds
+    setTimeout(() => {
+        document.getElementById("ratingModal").style.display = "flex";
+    }, 3000);
+
+    // Close the modal when "close" is clicked
+    document.querySelector(".close").addEventListener("click", function () {
+        document.getElementById("ratingModal").style.display = "none";
+    });
+
+    const stars = document.querySelectorAll(".rating i");
+
+    stars.forEach(star => {
+        star.addEventListener("click", function () {
+            rating = this.getAttribute("data-value");
+            console.log(`User selected ${rating} stars`);
+
+            // Highlight selected stars
+            highlightStars(rating);
+        });
+    });
+
+    // Submit rating
+    const submitLink = document.getElementById("submitLink");
+    submitLink.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        if (!rating) {
+            console.log("No rating selected");
+            return;
+        }
+
+        // Redirect to the rate-story route with the storyId and selected rating
+         window.location.href = `/story/rate-story/${storyId}/${rating}`;
+    });
+
+    // Function to highlight the stars based on the rating
+    function highlightStars(rating) {
+        stars.forEach(star => {
+            if (parseInt(star.getAttribute("data-value")) <= rating) {
+                star.classList.add("selected");
+            } else {
+                star.classList.remove("selected");
+            }
+        });
+    }
+});
+
+
+</script>
+
+
+
+
+
+
+
 {% endblock %}
