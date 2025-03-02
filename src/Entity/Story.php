@@ -52,6 +52,9 @@ class Story
    
     private Collection $chapters;
 
+    #[ORM\OneToOne(mappedBy: 'story', cascade: ['persist', 'remove'])]
+    private ?Enigme $enigme = null;
+
     public function __construct()
     {
         $this->chapters = new ArrayCollection();
@@ -181,6 +184,23 @@ class Story
                 $chapter->setStory(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getEnigme(): ?Enigme
+    {
+        return $this->enigme;
+    }
+
+    public function setEnigme(Enigme $enigme): static
+    {
+        // set the owning side of the relation if necessary
+        if ($enigme->getStory() !== $this) {
+            $enigme->setStory($this);
+        }
+
+        $this->enigme = $enigme;
 
         return $this;
     }

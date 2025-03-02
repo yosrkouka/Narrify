@@ -18,8 +18,11 @@
         </div>
     </div>
 
+
     <!-- Section des détails de l'anime -->
     <section class="anime-details spad">
+    <!-- Vérifier si l'énigme existe déjà et afficher le message d'avertissement -->
+
         <div class="container">
             <div class="anime__details__content">
                 <div class="row">
@@ -43,6 +46,14 @@
                             <div class="view" style="position: absolute; bottom: 10px; right: 10px; color: white;">
                                 <i class="fa fa-eye"></i> 9141
                             </div>
+                            
+                         
+<!-- Bouton d'ajout d'énigme avec condition -->
+<a class="btn btn-primary {% if story.enigme is not empty %}disabled{% endif %}" href="{{ path('app_enigme_new', { story_id: story.id }) }}" 
+   {% if story.enigme is not empty %}aria-disabled="true" role="button" tabindex="-1"{% endif %}>
+   <i class="fa fa-plus"></i> Énigme
+</a>
+                    
                         </div>
 
                         <!-- Boutons sous l'image -->
@@ -50,6 +61,10 @@
                             <a href="#" class="btn btn-danger" style="padding: 8px 20px; border-radius: 5px;">
                                 <i class="fa fa-heart-o"></i> Abonner
                             </a>
+                           <a {% if story.enigme is not empty %}
+    <i class="alert alert-warning mt-3"  style=" border-radius: 10px"></i>
+        Cette histoire contient déjà une énigme
+{% endif %} </a>
                             {% if firstChapter %}
                                 <a href="{{ path('app_chapter_show', { id: firstChapter.id }) }}" class="btn btn-primary" style="padding: 8px 20px; border-radius: 5px;">
                                     Commencer
@@ -122,7 +137,7 @@
 
                         <!-- Section des chapitres -->
                         <div class="chapter-section mt-4">
-                            <h4>Chapitres</h4>
+                          
                             {% for chapter in chapters %}
                                 <div class="chapter-box">
                                     <span>Chapitre {{ loop.index }}</span>
@@ -170,4 +185,6 @@
         <button><a href="{{ path('app_story_index') }}">Retour à la liste</a></button>
         <button><a href="{{ path('app_story_edit', {'id': story.id}) }}">Modifier</a></button>
     </div>
+ 
+
 {% endblock %}

@@ -36,6 +36,13 @@ class Enigme
     #[ORM\OneToMany(targetEntity: Recompense::class, mappedBy: 'enigme', orphanRemoval: true, cascade: ['persist', 'remove'])]
     private Collection $id_recompense;
 
+    
+    #[ORM\OneToOne(inversedBy: 'enigme', cascade: ['persist', 'remove'])]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Story $story = null;
+
+  
+
     public function __construct()
     {
         $this->id_recompense = new ArrayCollection();
@@ -97,6 +104,20 @@ class Enigme
     /**
      * @return Collection<int, Recompense>
      */
+
+    public function getStory(): ?story
+    {
+        return $this->story;
+    }
+
+    public function setStory(story $story): static
+    { 
+        $this->story = $story;
+
+        return $this;
+    }
+
+   
    
 
    

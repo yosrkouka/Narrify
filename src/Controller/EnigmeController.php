@@ -1,10 +1,11 @@
 <?php
 
 namespace App\Controller;
-
+use App\Entity\Story;
 use App\Entity\Enigme;
 use App\Form\EnigmeType;
 use App\Repository\EnigmeRepository;
+use App\Repository\StoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -21,25 +22,33 @@ final class EnigmeController extends AbstractController{
         ]);
     }
 
-    #[Route('/new', name: 'app_enigme_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
-    {
-        $enigme = new Enigme();
-        $form = $this->createForm(EnigmeType::class, $enigme);
-        $form->handleRequest($request);
+    #[Route('/new/{story_id}', name: 'app_enigme_new', methods: ['GET', 'POST'])]
+public function new(int $story_id, Request $request, EntityManagerInterface $entityManager, StoryRepository $storyRepository): Response
+{
+    $story = $storyRepository->find($story_id);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($enigme);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_enigme_index', [], Response::HTTP_SEE_OTHER);
-        }
-
-        return $this->render('enigme/new.html.twig', [
-            'enigme' => $enigme,
-            'form' => $form,
-        ]);
+    if (!$story) {
+        throw $this->createNotFoundException('Story non trouvée.');
     }
+
+    $enigme = new Enigme();
+    $enigme->setStory($story);
+
+    $form = $this->createForm(EnigmeType::class, $enigme);
+    $form->handleRequest($request);
+
+    if ($form->isSubmitted() && $form->isValid()) {
+        $entityManager->persist($enigme);
+        $entityManager->flush();
+ 
+        return $this->redirectToRoute('home');
+    }
+
+    return $this->render('enigme/new.html.twig', [
+        'form' => $form,
+    ]);
+}
+
 
     #[Route('/{id}', name: 'app_enigme_show', methods: ['GET'])]
     public function show(Enigme $enigme): Response
