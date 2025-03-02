@@ -11,70 +11,42 @@ use Symfony\Component\HttpFoundation\Request;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Enigme;
 use App\Form\EnigmeType;
+use App\Service\NotificationService;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 #[Route('/admin', name: 'admin_')]
 final class AdminController extends AbstractController
 { 
+    private NotificationService $notificationService;
+
+    public function __construct(NotificationService $notificationService)
+    {
+        $this->notificationService = $notificationService;
+    }
+
     #[Route('/', name: 'dashboard')]
-    public function index(StoryRepository $storyRepository,EnigmeRepository $enigmeRepository ): Response
+    public function index(StoryRepository $storyRepository, EnigmeRepository $enigmeRepository): Response
     {
-        $stories = $storyRepository->findAll(); // Récupération des histoires si besoin
-        $enigmes=$enigmeRepository->findAll();
-        return $this->render('admin/dashboard.html.twig', [
-            'stories' => $stories, // Passer les histoires à Twig
-            'enigmes'=> $enigmes
-        ]);
-    }
-    /*
-    #[Route('admin/new', name: 'admin_enigmes_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
-    {
-        $enigme = new Enigme();
-        $form = $this->createForm(EnigmeType::class, $enigme);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($enigme);
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Énigme créée avec succès.');
-            return $this->redirectToRoute('admin_enigmes_list'); // Assure-toi que cette route existe
-        }
-
-        return $this->render('admin/new.html.twig', [
-            'form' => $form->createView(),
-        ]);
-    }
-
-    #[Route('/{id}/edit', name: 'admin_enigmes_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Enigme $enigme, EntityManagerInterface $entityManager, EnigmeRepository $enigmeRepository): Response
-    {
-        $form = $this->createForm(EnigmeType::class, $enigme);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-            $this->addFlash('success', 'Énigme mise à jour avec succès.');
-            return $this->redirectToRoute('admin_enigmes_dashboard');
-        }
+        $stories = $storyRepository->findAll();
+        $enigmes = $enigmeRepository->findAll();
 
         return $this->render('admin/dashboard.html.twig', [
-            'form' => $form->createView(),
-            'enigmes' => $enigmeRepository->findAll(),
+            'stories' => $stories,
+            'enigmes' => $enigmes
         ]);
     }
 
-    #[Route('/{id}/delete', name: 'admin_enigmes_delete', methods: ['POST'])]
-    public function delete(Request $request, Enigme $enigme, EntityManagerInterface $entityManager): Response
+    #[Route('/send', name: 'send_notification', methods: ['POST'])]
+    public function sendNotification(Request $request): JsonResponse
     {
-        if ($this->isCsrfTokenValid('delete'.$enigme->getId(), $request->request->get('_token'))) {
-            $entityManager->remove($enigme);
-            $entityManager->flush();
-            $this->addFlash('success', 'Énigme supprimée avec succès.');
+        $data = json_decode($request->getContent(), true);
+        
+        if (!isset($data['message']) || empty($data['message'])) {
+            return new JsonResponse(['error' => 'Message is required'], 400);
         }
 
-        return $this->redirectToRoute('admin_enigmes_dashboard');
-    }*/
- 
+        $this->notificationService->sendNotification($data['message']);
+
+        return new JsonResponse(['success' => 'Notification sent successfully']);
+    }
 }
-

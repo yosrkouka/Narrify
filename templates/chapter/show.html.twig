@@ -30,12 +30,29 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
-                    <div class="book_content">
-                        <h2 style="font-family:Cursive;color:black;text-align: center;">{{ chapter.tag }}</h2>
-                        <p style="color:black;">{{ chapter.content }}</p>
-                    </div>
+                  <div class="book">
+    <!-- Left Page (Story Cover) -->
+    <div class="page left" style="background-image: url('{{ asset('img/hero/' ~ story.coverPhoto) }}');">
+        <h2>{{ story.title }}</h2>
+        <p>{{ story.description }}</p>
+        <p class="author">By {{ story.author }}</p>
+    </div>
 
-                   
+    <!-- Center Content (Chapter) -->
+    <div style="margin:10px;">
+        <h2 style="text-align:center;">{{ chapter.tag }}</h2>
+        <p style="color:white;">{{ chapter.content|raw }}</p>
+    </div>
+
+    <!-- Right Page (Next Chapter Preview) -->
+    <div class="page right" >
+        <h2>Next Chapter Preview</h2>
+        <p>Get ready for the next exciting part of the story!</p>
+    </div>
+</div>
+
+
+                    
 
                     <!-- Edit Chapter Link -->
                     <div>
