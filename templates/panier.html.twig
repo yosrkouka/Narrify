@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Panier{% endblock %}
+
+{% block body %}
+    <h1 class="text-center my-4" style="color: white;">🛒 Mon Panier</h1>
+
+    {% if panier is empty %}
+        <p class="text-center" style="color: white;">Votre panier est vide.</p>
+    {% else %}
+        <!-- Recherche dynamique -->
+        <div class="text-center mb-3">
+            <input type="text" id="searchInput" class="form-control w-50 mx-auto" placeholder="Rechercher...">
+        </div>
+
+        <!-- Tri -->
+        <div class="text-center mb-3">
+            <strong class="me-2 text-white">Trier par :</strong>
+            <a href="{{ path('app_panier_afficher', {'tri': 'prix_asc'}) }}" class="btn btn-outline-light btn-sm">Prix ↑</a>
+            <a href="{{ path('app_panier_afficher', {'tri': 'prix_desc'}) }}" class="btn btn-outline-light btn-sm">Prix ↓</a>
+            <a href="{{ path('app_panier_afficher', {'tri': 'quantite_asc'}) }}" class="btn btn-outline-light btn-sm">Quantité ↑</a>
+            <a href="{{ path('app_panier_afficher', {'tri': 'quantite_desc'}) }}" class="btn btn-outline-light btn-sm">Quantité ↓</a>
+        </div>
+
+        <!-- Tableau des produits -->
+        <table class="table table-dark table-striped table-hover text-center">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Produit</th>
+                    <th>Prix (€)</th>
+                    <th>Quantité</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="panierTable">
+                {% for item in panier %}
+                    <tr>
+                        <td><img src="{{ asset('uploads/' ~ item.produit.image) }}" width="60" class="rounded"></td>
+                        <td class="fw-bold">{{ item.produit.nom }}</td>
+                        <td class="text-success">{{ item.produit.prix }} €</td>
+                        <td class="text-warning">{{ item.quantite }}</td>
+                        <td>
+                            <a href="{{ path('app_panier_supprimer', {'id': item.produit.id}) }}" class="btn btn-danger btn-sm">🗑 Supprimer</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <!-- JavaScript pour la recherche dynamique sur tous les champs -->
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', function () {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll("#panierTable tr");
+
+            rows.forEach(row => {
+                let cells = row.querySelectorAll("td");
+                let found = false;
+
+                cells.forEach(cell => {
+                    let text = cell.textContent.trim().toLowerCase();
+                    // Vérifier si le texte commence par le filtre
+                    if (text.startsWith(filter)) {
+                        found = true;
+                    }
+                });
+
+                row.style.display = found ? "" : "none";
+            });
+        });
+    </script>
+{% endblock %}

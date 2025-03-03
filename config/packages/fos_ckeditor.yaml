@@ -1,7 +1,0 @@
-fos_ck_editor:
-    default_config: full
-    configs:
-        full:
-            toolbar:
-                - ['Bold', 'Italic', 'Underline', 'Strike', '-', 'Link', 'Unlink', '-', 'Image', 'Table', '-', 'NumberedList', 'BulletedList', '-', 'Blockquote', '-', 'Format', 'Font', 'FontSize']
-            height: 300

@@ -45,10 +45,18 @@ class Commande
     #[ORM\OneToMany(targetEntity: Produit::class, mappedBy: 'commande')]
     private Collection $relation;
 
+    /**
+     */
+    private Collection $id_produit;
+
     public function __construct()
     {
-        $this->relation = new ArrayCollection();
+        $this->id_produit = new ArrayCollection();
     }
+
+   
+
+
 
     public function getId(): ?int
     {
@@ -133,15 +141,24 @@ class Commande
         return $this;
     }
 
-    public function removeRelation(Produit $relation): static
+    /**
+     * @return Collection<int, Panier>
+     */
+    public function getIdProduit(): Collection
     {
-        if ($this->relation->removeElement($relation)) {
-            // set the owning side to null (unless already changed)
-            if ($relation->getCommande() === $this) {
-                $relation->setCommande(null);
-            }
-        }
-
-        return $this;
+        return $this->id_produit;
     }
+
+ 
+
+
+
+  
+
+  
+  
+
+  
+
+ 
 }

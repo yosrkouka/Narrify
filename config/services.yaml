@@ -7,10 +7,18 @@ parameters:
     uploads_directory: '%kernel.project_dir%/public/uploads/posts'
 
 services:
-    # default configuration for services in *this* file
     _defaults:
-        autowire: true      # Automatically injects dependencies in your services.
-        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        autowire: true
+        autoconfigure: true
+        public: true
+
+    # Configure the SmsGenerator service with explicit environment variable arguments
+    App\Service\SmsGenerator:
+        arguments:
+            $twilioAccountSid: '%env(string:TWILIO_ACCOUNT_SID)%'
+            $twilioAuthToken: '%env(string:TWILIO_AUTH_TOKEN)%'
+            $twilioPhoneNumber: '%env(string:TWILIO_PHONE_NUMBER)%'
+
 
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name
