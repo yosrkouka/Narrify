@@ -48,5 +48,6 @@ class StoryRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+    
 
 }

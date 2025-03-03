@@ -19,9 +19,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Mercure\PublisherInterface;
-use Symfony\Component\Mercure\HubInterface;
-use Symfony\Component\Mercure\Update;
+
 
 #[Route('/story')]
 final class StoryController extends AbstractController
@@ -217,12 +215,5 @@ final class StoryController extends AbstractController
         return $this->redirectToRoute('story_list');
     }
 
-    public function sendNotification(HubInterface $hub)
-{
-    $update = new Update(
-        'your_topic',
-        json_encode(['message' => 'New notification!'])
-    );
-    $hub->publish($update);
-}
+
 }
