@@ -75,7 +75,7 @@ final class ProduitController extends AbstractController
             foreach ($users as $user) {
                 // Envoi de l'email
                 $email = new Email();
-                $email->from('tnim21823@gmail.com')
+                $email->from('benkhalifatasnim70@gmail.com')
                       ->subject('New Product Added: ' . $produit->getNom())
                       ->to($user->getEMail())
                       ->html(
@@ -87,7 +87,7 @@ final class ProduitController extends AbstractController
                       );
                 $mailerInterface->send($email);
     
-                // Envoi du SMS
+               // Envoi du SMS
                 $smsMessage = "New product added: " . $produit->getNom() . " at " . $produit->getPrix() . " €!";
                 $this->smsGenerator->sendSms($user->getNumTel(), $smsMessage);  // Using $this->smsGenerator
             }
