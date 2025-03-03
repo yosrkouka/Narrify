@@ -129,6 +129,36 @@ form .form-group.has-error textarea {
     display: block;
     padding: 10px;
 }
+.floating-btn {
+    position: fixed;
+    bottom: 20px; /* Position from the bottom of the screen */
+    right: 20px; /* Position from the right of the screen */
+    padding: 15px 30px;
+    font-size: 18px;
+    color: white;
+    background-color:rgb(145, 0, 0); /* Button color */
+    border-radius: 50px; /* Circular button */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999; /* Ensure the button is above other content */
+    transition: all 0.3s ease;
+}
+
+.floating-btn:hover {
+    background-color:rgb(127, 0, 0); /* Darker color on hover */
+    transform: translateY(-3px); /* Lift effect */
+}
+
+.floating-btn:focus {
+    outline: none; /* Remove focus outline */
+}
+
+.floating-btn i {
+    margin-right: 8px; /* Space between the icon and text */
+}
 
 
     </style>
@@ -163,8 +193,8 @@ form .form-group.has-error textarea {
                         <ul class="d-flex justify-content-center">
                             <li class="active"><a href="{{ path('home') }}">Homepage</a></li>
                             <li><a href="{{ path('app_evenement_index') }}">Evenement</a></li>
-                            <li><a href="{{ path('post_list') }}">Our Blog</a></li>
-                            <li><a href="{{ path('app_enigme_index') }}">Enigme</a></li>
+                            <li><a href="{{ path('post_list') }}">Blog</a></li>
+                            <li><a href="{{ path('app_produit_indexfront') }}">MarketPlace</a></li>
                         </ul>
                     </nav>
                 </div>
@@ -178,16 +208,19 @@ form .form-group.has-error textarea {
 
                     <!-- Login/Logout Button -->
                     {% if app.session.get('user_id') %}
-                        <a href="{{ path('app_logout') }}"><span class="icon_profile"></span> LogOut</a>
+                        <a href="{{ path('app_logout') }}"><span class="icon_profile"></span> </a>
                     {% else %}
-                        <a href="{{ path('app_login') }}"><span class="icon_profile"></span> Log In</a>
+                        <a href="{{ path('app_login') }}"><span class="icon_profile"></span></a>
                     {% endif %}
 
-                    <!-- Add Story Button -->
-                    <a href="{{ path('app_story_new') }}" class="add-story-btn"><span class="icon_plus"></span></a>
-
+  {% if 'ROLE_ADMIN' in app.session.get('roles') or 'ROLE_WRITER' in app.session.get('roles') %}                  <!-- Add Story Button -->
+                 <!-- Always Visible Button -->
+<a href="{{ path('app_story_new') }}" class="btn  floating-btn">
+    + Add New Story
+</a>
+ {% endif %}
                     <!-- Add Product Button -->
-                    <a href="{{ path('app_produit_indexfront') }}" class="add-product-btn"><i class="fas fa-shopping-cart"></i></a>
+                    
 
                     <!-- Notification Dropdown -->
                     <div class="dropdown position-relative">

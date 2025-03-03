@@ -48,6 +48,15 @@ class StoryRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+    public function searchStories(string $query)
+    {
+        return $this->createQueryBuilder('s')
+            ->where('s.title LIKE :query OR s.author LIKE :query OR s.description LIKE :query')
+            ->setParameter('query', '%' . $query . '%')
+            ->getQuery()
+            ->getResult();
+    }
     
+
 
 }

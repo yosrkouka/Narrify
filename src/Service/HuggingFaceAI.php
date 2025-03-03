@@ -35,7 +35,8 @@ class HuggingFaceAI
 
         // Strip out the introductory part that you added for context (if it exists)
         $generatedText = preg_replace('/^.*?Écris un chapitre final captivant en français\./s', '', $generatedText);
-        
+        $generatedText = strip_tags($generatedText);
+        $generatedText = html_entity_decode($generatedText);
         // Return the cleaned result (only the generated final chapter text)
         return trim($generatedText);
     }

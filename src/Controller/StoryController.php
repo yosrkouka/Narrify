@@ -84,37 +84,7 @@ final class StoryController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_story_show', methods: ['GET'])]
-    public function show(
-        Story $story, 
-        ChapterRepository $chapterRepository, 
-        RatingRepository $ratingRepository, 
-        Request $request,
-        SessionInterface $session,
-        EntityManagerInterface $entityManager
-    ): Response {
-        // Get the first chapter based on the 'tag' column (ascending order)
-        $firstChapter = $chapterRepository->findOneBy(
-            ['story' => $story], 
-            ['tag' => 'ASC']
-        );
-        $userId = $session->get('user_id');
-        $user = $entityManager->getRepository(User::class)->find($userId);
 
-        // Get all chapters for the story
-        $chapters = $chapterRepository->findBy(['story' => $story]);
-
-        // Calculate the average rating for the story
-        $averageRating = $ratingRepository->getAverageRating($story);
-
-        // Render the story view with the necessary data
-        return $this->render('story/show.html.twig', [
-            'story' => $story,
-            'firstChapter' => $firstChapter,
-            'chapters' => $chapters,
-            'averageRating' => $averageRating
-        ]);
-    }
     
 
     #[Route('/{id}/edit', name: 'app_story_edit', methods: ['GET', 'POST'])]
@@ -166,19 +136,17 @@ final class StoryController extends AbstractController
     #[Route('/rate-story/{id}/{score}', name: 'rate_story', methods: ['GET'])]
     public function rateStory(
         Story $story, 
-        int $score, // Automatically mapped from the URL parameter {score}
+        int $score,
         EntityManagerInterface $em, 
         RatingRepository $ratingRepository,
         EntityManagerInterface $entityManager, 
         SessionInterface $session
-    ):response {
-        // Get the logged-in user
+    ): JsonResponse {
         $userId = $session->get('user_id');
         $user = $entityManager->getRepository(User::class)->find($userId);
     
-        // Ensure user is logged in
         if (!$user) {
-            throw new \Exception("User not found.");
+            return new JsonResponse(['error' => 'User not found'], 401);
         }
     
         // Check if the user has already rated this story
@@ -188,20 +156,19 @@ final class StoryController extends AbstractController
         ]);
     
         if ($existingRating) {
-            throw new \Exception("You have already rated this story.");
+            return new JsonResponse(['message' => 'Already rated'], 200);
         }
     
-        // Create a new rating with the score passed from the URL
+        // Create a new rating
         $rating = new Rating();
         $rating->setUser($user);
         $rating->setStory($story);
-        $rating->setScore($score); // Use the score from the URL
+        $rating->setScore($score);
     
         $em->persist($rating);
         $em->flush();
     
-        // Redirect to home after rating submission
-        return $this->redirectToRoute('home');
+        return new JsonResponse(['message' => 'Rating submitted successfully'], 200);
     }
     
     #[Route('/{id}', name: 'app_story_delete', methods: ['POST'])]
@@ -214,6 +181,67 @@ final class StoryController extends AbstractController
 
         return $this->redirectToRoute('story_list');
     }
+    
+    #[Route('/search-stories', name: 'search_stories', methods: ['GET'])]
+    public function searchStories(Request $request, StoryRepository $storyRepository): JsonResponse
+    {
+        $query = $request->query->get('q', '');
 
+        if (!$query) {
+            return new JsonResponse([]);
+        }
+
+        $stories = $storyRepository->createQueryBuilder('s')
+            ->where('s.title LIKE :query')
+            ->orWhere('s.description LIKE :query')
+            ->orWhere('s.genre LIKE :query')
+            ->setParameter('query', '%' . $query . '%')
+            ->setMaxResults(10)
+            ->getQuery()
+            ->getResult();
+
+        $response = array_map(function($story) {
+            return [
+                'id' => $story->getId(),
+                'title' => $story->getTitle(),
+                'coverPhoto' => $story->getCoverPhoto(),
+                'genre' => $story->getGenre(),
+            ];
+        }, $stories);
+
+        return new JsonResponse($response);
+    }
+
+    #[Route('/{id}', name: 'app_story_show', methods: ['GET'])]
+    public function show(
+        Story $story, 
+        ChapterRepository $chapterRepository, 
+        RatingRepository $ratingRepository, 
+        Request $request,
+        SessionInterface $session,
+        EntityManagerInterface $entityManager
+    ): Response {
+        // Get the first chapter based on the 'tag' column (ascending order)
+        $firstChapter = $chapterRepository->findOneBy(
+            ['story' => $story], 
+            ['tag' => 'ASC']
+        );
+        $userId = $session->get('user_id');
+        $user = $entityManager->getRepository(User::class)->find($userId);
+
+        // Get all chapters for the story
+        $chapters = $chapterRepository->findBy(['story' => $story]);
+
+        // Calculate the average rating for the story
+        $averageRating = $ratingRepository->getAverageRating($story);
+
+        // Render the story view with the necessary data
+        return $this->render('story/show.html.twig', [
+            'story' => $story,
+            'firstChapter' => $firstChapter,
+            'chapters' => $chapters,
+            'averageRating' => $averageRating
+        ]);
+    }
 
 }

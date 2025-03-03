@@ -6,33 +6,59 @@
     <link rel="stylesheet" href="{{ asset('css/storychapter.css') }}">
     <style>
         
+
+
+
 .pagination-controls {
-    position: relative;
-    width: 100%;
+    display: flex;
+    justify-content: center; /* Center the buttons */
+    align-items: center;     /* Align items vertically */
+    margin-top: 20px;        /* Add space above the buttons */
 }
 
 .arrow-button {
-    font-size: 30px;
+    padding: 10px;
+    font-size: 18px;
     background-color: transparent;
-    border: none;
+    border: 1px solid white;
     color: white;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
-}
-
-.prev-button {
-    left: 0; /* Aligns the left arrow to the extreme left */
-}
-
-.next-button {
-    right: 0; /* Aligns the right arrow to the extreme right */
+    cursor: pointer;
+    transition: background-color 0.3s;
 }
 
 .arrow-button:disabled {
     color: gray;
+    cursor: not-allowed;
 }
+.custom-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #f8a5c2, #f0f0f0);
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+    background: linear-gradient(135deg, #f0f0f0, #f8a5c2);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.custom-btn i {
+    margin-right: 10px;
+}
+
+.custom-btn:focus {
+    outline: none;
+}
+
 
 
     </style>
@@ -112,40 +138,41 @@
                         <p>{{ story.description }}</p>
                         <p class="author">By {{ story.author }}</p>
                     </div>
-
+                    <a href="{{ path('app_chapter_show', {id: chapter.id}) }}" class=" custom-btn ">
+                        &#8592; Retour au chapitre
+                    </a>
                     <!-- Center Content (AI Generated Chapter) -->
-                    <div style="margin:10px;">
+                    <div style="margin: 0 auto 250px auto; padding: 50px; max-width: 800px; height:200px;">
                         <div class="d-flex justify-content-end">
                             <button onclick="readChapter()" class="btn btn-info d-flex align-items-center">
                                 <i class="fas fa-volume-up mr-2"></i> Lire
                             </button>
                         </div>
 
-                        <h2 style="text-align:center;">Généré par AI</h2>
+                        <h2 style="text-align:center; margin-bottom:20px">Généré par AI ✨</h2>
 
                         <!-- Chapter Content -->
                         <p style="color:white;" id="chapterContent"></p>
 
                         <!-- Page Number Display -->
-                        <p id="pageNumber" style="color:white; text-align:center;"></p>
-
-                        <!-- Pagination Controls with Arrow Buttons -->
-                        <div class="pagination-controls">
-                            <button id="prevButton" class="arrow-button" onclick="prevPage()" aria-label="Previous Page" disabled>
-                                &#8592; <!-- Left arrow -->
-                            </button>
-                            <button id="nextButton" class="arrow-button" onclick="nextPage()" aria-label="Next Page">
-                                &#8594; <!-- Right arrow -->
-                            </button>
-                        </div>
+                        
                     </div>
                 </div>
 
                 <!-- AI Chapter Generation Link -->
                 <div>
-                    <a href="{{ path('app_chapter_show', {id: chapter.id}) }}" class="btn btn-primary">
-                        Retour au chapitre
-                    </a>
+                <p id="pageNumber" style="color:white; text-align:center;"></p>
+                        <!-- Pagination Controls with Arrow Buttons -->
+                        <div class="pagination-controls" style="display: flex; justify-content: center; margin-top: 20px;">
+    <button id="prevButton" class="arrow-button" onclick="prevPage()" aria-label="Previous Page" disabled>
+        &#8592; <!-- Left arrow -->
+    </button>
+    <button id="nextButton" class="arrow-button" onclick="nextPage()" aria-label="Next Page">
+        &#8594; <!-- Right arrow -->
+    </button>
+</div>
+
+                    
                 </div>
             </div>
         </div>

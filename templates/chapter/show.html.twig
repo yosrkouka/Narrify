@@ -44,32 +44,30 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                <div class="book">
-                    <!-- Left Page (Story Cover) -->
-                    <div class="page left" style="background-image: url('{{ asset('img/hero/' ~ story.coverPhoto) }}');">
+                <div class="">
+                   
+                    <div class="" style="background-image: url('{{ asset('img/hero/' ~ story.coverPhoto) }}');">
                         <h2>{{ story.title }}</h2>
                         <p>{{ story.description }}</p>
                         <p class="author">By {{ story.author }}</p>
                     </div>
 
-                    <!-- Center Content (Chapter) -->
-                    <div style="margin:10px;">
+                   
+<div style="margin: 0 auto 250px auto; padding: 50px; max-width: 800px;">
+
                         <div class="d-flex justify-content-end">
                             <button onclick="readChapter()" class="btn btn-info d-flex align-items-center">
                                 <i class="fas fa-volume-up mr-2"></i> Lire
                             </button>
                         </div>
 
-                        <h2 style="text-align:center;">{{ chapter.tag }}</h2>
+                        <h2 style="text-align:center;margin-bottom:20px;">{{ chapter.tag }}</h2>
 
                         <p style="color:white;" id="chapterContent">{{ chapter.content|striptags|raw }}</p>
                     </div>
 
-                    <!-- Right Page (Next Chapter Preview) -->
-                    <div class="page right">
-                        <h2>Ouvrir le livre!</h2>
-                        <p>D'autres chapitres sont a venir</p>
-                    </div>
+                   
+                    
                 </div>
 
                 <!-- Edit Chapter Link -->
@@ -99,16 +97,25 @@
                         </div>
                     {% else %}
                         {% if nextChapter %}
+                        <div class="container-buttons">
                             <a href="{{ path('app_chapter_show', {id: nextChapter.id}) }}" class="btn btn-primary">
                                 Chapitre suivant
                             </a>
+                        </div>
                         {% else %}
-                            <p>Pas de nouveau chapitre.</p>
-                            Generer un avec AI ?
+                         <div class="bg-yellow-100 text-center p-6 rounded-xl shadow-md">
+    <h3 class="text-xl font-bold text-red-600">Aucun chapitre final trouvé !</h3>
+    <p class="text-gray-700">Pourquoi ne pas laisser l'IA en écrire un pour vous ?</p>
 
-                            <a href="{{ path('app_chapter_AI', {id: chapter.id}) }}" class="btn btn-info">
-        Générer le chapitre avec AI
-    </a>
+    <div class="mt-4">
+        <a href="{{ path('app_chapter_AI', {id: chapter.id}) }}" 
+           class="bg-blue-500  font-bold py-2 px-6 rounded-lg shadow-lg transition duration-300 ease-in-out transform hover:scale-105 btn btn-info">
+            ✨ Générer un chapitre avec l'IA
+        </a>
+    </div>
+</div>
+
+
                         {% endif %}
                     {% endif %}
                 </div>

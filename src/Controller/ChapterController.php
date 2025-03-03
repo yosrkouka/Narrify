@@ -51,16 +51,12 @@ final class ChapterController extends AbstractController
 }
 
     #[Route('/{id}', name: 'app_chapter_show', methods: ['GET'])]
-    public function show(Chapter $chapter, ChapterRepository $chapterRepository, StoryRepository $storyRepository , HuggingFaceAI $huggingFaceAI ): Response
+    public function show(Chapter $chapter, ChapterRepository $chapterRepository, StoryRepository $storyRepository  ): Response
     {
         $lastChapter = $chapterRepository->findOneBy(
             ['story' => $chapter->getStory()],  
             ['tag' => 'DESC'] 
         );
-        
-        $aichapter = $huggingFaceAI->generateFinalChapter($lastChapter->getContent());
-
-
    
         // Fetch the next chapter using the repository method
         $nextChapter = $chapterRepository->findNextChapter($chapter);
@@ -83,15 +79,15 @@ final class ChapterController extends AbstractController
             'story' => $chapter->getStory(),
             'lastChapter' => $lastChapter,
             'nextChapter' => $nextChapter,
-            'aiChapter' => $aichapter,// Now passed from repository
+            
         ]);
     }
 
 
     
     #[Route('/AIgenerated/{id}', name: 'app_chapter_AI')]
-public function aigenerated(Chapter $chapter, ChapterRepository $chapterRepository, HuggingFaceAI $huggingFaceAI)
-{
+    public function aigenerated(Chapter $chapter, ChapterRepository $chapterRepository, HuggingFaceAI $huggingFaceAI)
+    {
     // Fetch the last chapter of the same story
     $lastChapter = $chapterRepository->findOneBy(
         ['story' => $chapter->getStory()],
@@ -107,10 +103,7 @@ public function aigenerated(Chapter $chapter, ChapterRepository $chapterReposito
     $aichapter = $huggingFaceAI->generateFinalChapter($lastChapter->getContent());
 
     // Handle failure in AI generation
-    if (!$aichapter) {
-        $this->addFlash('error', 'AI generation failed. Please try again.');
-        return $this->redirectToRoute('app_chapter_show', ['id' => $chapter->getId()]);
-    }
+    
 
     // Render the template with the generated AI content
     return $this->render('chapter/aiGenerated.html.twig', [
@@ -118,7 +111,7 @@ public function aigenerated(Chapter $chapter, ChapterRepository $chapterReposito
         'story' => $story,
         'chapter' => $chapter
     ]);
-}
+    }
 
     #[Route('/{id}/edit', name: 'app_chapter_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Chapter $chapter, EntityManagerInterface $entityManager): Response
