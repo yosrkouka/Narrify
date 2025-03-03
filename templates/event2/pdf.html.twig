@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ event.titre }} - Détails</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+        .event-title {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .event-type {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 20px;
+            font-style: italic;
+        }
+        .info-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .info-label {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 16px;
+            display: inline-block;
+            width: 120px;
+        }
+        .info-value {
+            margin-left: 10px;
+        }
+        .description {
+            background: #ffffff;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+            border: 2px solid #4CAF50;
+        }
+        .description h2 {
+            color: #4CAF50;
+            margin-top: 0;
+        }
+        .donation-info {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid #4CAF50;
+        }
+        .donation-info h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="event-title">{{ event.titre }}</h1>
+        <div class="event-type">{{ event.typeEvenement }}</div>
+    </div>
+
+    <div class="info-section">
+        <p><span class="info-label">Date:</span> <span class="info-value">{{ event.date|date('d/m/Y H:i') }}</span></p>
+        <p><span class="info-label">Lieu:</span> <span class="info-value">{{ event.lieu }}</span></p>
+        <p><span class="info-label">Participants:</span> <span class="info-value">{{ event.nbrParticipant }}</span></p>
+    </div>
+
+    <div class="description">
+        <h2>Description</h2>
+        {{ event.description }}
+    </div>
+
+    <div class="donation-info">
+        <h2>Informations sur les dons</h2>
+        <p><span class="info-label">Objectif de collecte:</span> <span class="info-value">{{ event.collectObjectif }} €</span></p>
+        {% if event.donations is defined and event.donations is not empty %}
+            <p><span class="info-label">Montant collecté:</span> <span class="info-value">{{ event.totalDonations }} €</span></p>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        <p>Document généré le {{ "now"|date('d/m/Y H:i') }}</p>
+    </div>
+</body>
+</html> 

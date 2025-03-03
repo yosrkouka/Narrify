@@ -5,11 +5,152 @@
 {% block stylesheets %}
     {{ parent() }}
     <link rel="stylesheet" href="{{ asset('css/evenement.css') }}">
+    <style>
+        .top-donateurs-container {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .top-title {
+            color: #2c3e50;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-title i {
+            color: #f1c40f;
+        }
+
+        .donateurs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .donateur-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .donateur-item:hover {
+            transform: translateX(5px);
+        }
+
+        .donateur-item.gold {
+            background: linear-gradient(45deg, #ffd700, #ffa500);
+            color: white;
+        }
+
+        .donateur-item.silver {
+            background: linear-gradient(45deg, #C0C0C0, #A9A9A9);
+            color: white;
+        }
+
+        .donateur-item.bronze {
+            background: linear-gradient(45deg, #CD7F32, #8B4513);
+            color: white;
+        }
+
+        .rank {
+            font-size: 1.2em;
+            font-weight: bold;
+            width: 40px;
+            text-align: center;
+        }
+
+        .donation-info {
+            display: flex;
+            justify-content: space-between;
+            flex-grow: 1;
+            align-items: center;
+        }
+
+        .montant {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .date {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .no-donations {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .no-donations i {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #95a5a6;
+        }
+
+        .action-button {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .action-button i {
+            font-size: 16px;
+        }
+
+        .action-button.edit {
+            background-color: #2ecc71;
+        }
+
+        .action-button.delete {
+            background-color: #e74c3c;
+        }
+
+        .action-button.donate {
+            background-color: #3498db;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .action-button:active {
+            transform: translateY(0);
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+    </style>
 {% endblock %}
 
 {% block body %}
     <div class="page-container">
-        <h1 class="main-title">Évènements</h1>
+        <h1 class="main-title">
+            <i class="fas fa-calendar-week"></i>
+            Gestion des Évènements
+        </h1>
+        
         <div class="events-grid">
             {% for evenement in evenements %}
                 <div class="event-card">
@@ -17,55 +158,87 @@
                         <span class="date-day">{{ evenement.date|date('d') }}</span>
                         <span class="date-month">{{ evenement.date|date('M')|upper }}</span>
                     </div>
-                    
-
 
                     <div class="event-content">
                         <h2 class="event-title">{{ evenement.titre }}</h2>
                         
                         <div class="event-details">
                             <div class="detail-item">
-                                <i class="fas fa-calendar"></i>
-                                {{ evenement.date|date('d-m-Y') }} - {{ evenement.date|date_modify('+1 month')|date('d-m-Y') }}
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>{{ evenement.date|date('d/m/Y') }} - {{ evenement.date|date_modify('+1 month')|date('d/m/Y') }}</span>
                             </div>
                             <div class="detail-item">
                                 <i class="fas fa-map-marker-alt"></i>
-                                {{ evenement.lieu }}
+                                <span>{{ evenement.lieu }}</span>
                             </div>
                         </div>
 
                         <div class="event-actions">
                             <a href="{{ path('app_evenement_show', {'id': evenement.id}) }}" class="btn btn-view">
                                 <i class="fas fa-eye"></i>
-                                <span>Voir</span>
+                                <span>Détails</span>
                             </a>
                             <a href="{{ path('app_evenement_edit', {'id': evenement.id}) }}" class="btn btn-edit">
                                 <i class="fas fa-edit"></i>
                                 <span>Modifier</span>
                             </a>
                             <form method="post" action="{{ path('app_evenement_delete', {'id': evenement.id}) }}" 
-                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet événement ?');">
+                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet événement ?');"
+                                  style="display: inline;">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ evenement.id) }}">
                                 <button class="btn btn-delete">
-                                    <i class="fas fa-trash"></i>
+                                    <i class="fas fa-trash-alt"></i>
                                     <span>Supprimer</span>
                                 </button>
                             </form>
+                        </div>
+
+                        <div class="top-donateurs" 
+                             id="top-donateurs-{{ evenement.id }}" 
+                             data-event-id="{{ evenement.id }}">
+                            {# Le contenu sera chargé dynamiquement #}
                         </div>
                     </div>
                 </div>
             {% else %}
                 <div class="no-events">
                     <i class="fas fa-calendar-times"></i>
-                    <p>Aucun événement trouvé</p>
+                    <p>Aucun événement n'est disponible pour le moment</p>
+                    <p>Créez votre premier événement en cliquant sur le bouton ci-dessous !</p>
                 </div>
             {% endfor %}
         </div>
 
         <div class="floating-action-button">
             <a href="{{ path('app_evenement_new') }}" class="btn-create">
-                <i class="fas fa-plus"></i> Créer un nouvel événement
+                <i class="fas fa-plus-circle"></i>
+                <span>Créer un nouvel événement</span>
             </a>
         </div>
     </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function loadTopDonateurs(eventId) {
+                const container = document.getElementById(`top-donateurs-${eventId}`);
+                fetch(`/evenement/${eventId}/top-donateurs`)
+                    .then(response => response.text())
+                    .then(html => {
+                        container.innerHTML = html;
+                    });
+            }
+
+            // Charger le top donateurs pour chaque événement
+            document.querySelectorAll('.top-donateurs').forEach(container => {
+                const eventId = container.dataset.eventId;
+                loadTopDonateurs(eventId);
+                
+                // Rafraîchir toutes les 30 secondes
+                setInterval(() => loadTopDonateurs(eventId), 30000);
+            });
+        });
+    </script>
 {% endblock %}

@@ -17,6 +17,15 @@ class Event
     #[ORM\Column]
     private ?int $id = null;
 
+    /**
+     * @Assert\NotBlank(message="Le titre est obligatoire")
+     * @Assert\Length(
+     *     min=3,
+     *     max=100,
+     *     minMessage="Le titre doit contenir au moins {{ limit }} caractères",
+     *     maxMessage="Le titre ne peut pas dépasser {{ limit }} caractères"
+     * )
+     */
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: "Le titre ne peut pas être vide")]
     #[Assert\Length(

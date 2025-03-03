@@ -101,4 +101,24 @@ class EvenementController extends AbstractController
             'donations' => $evenement->getDonations()
         ]);
     }
+
+    #[Route('/{id}/top-donateurs', name: 'app_evenement_top_donateurs', methods: ['GET'])]
+    public function getTopDonateurs(Event $event): Response
+    {
+        $donations = $event->getDonations()
+            ->toArray();
+        
+        // Trier les donations par montant décroissant
+        usort($donations, function($a, $b) {
+            return $b->getMontant() - $a->getMontant();
+        });
+        
+        // Prendre les 5 premiers
+        $topDonations = array_slice($donations, 0, 5);
+        
+        return $this->render('evenement/_top_donateurs.html.twig', [
+            'donations' => $topDonations,
+            'event' => $event
+        ]);
+    }
 }
