@@ -15,7 +15,7 @@ class ChapterRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Chapter::class);
     }
-
+ 
     //    /**
     //     * @return Chapter[] Returns an array of Chapter objects
     //     */

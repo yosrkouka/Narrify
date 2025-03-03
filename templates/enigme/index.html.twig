@@ -24,7 +24,7 @@
                     <th>Description</th>
                     <th>Réponse</th>
                     <th>Difficulté</th>
-                    <th>Points</th>
+                    <th onclick="sortTableByPoints()" style="cursor: pointer;">Points ⬍</th>
                     <th>Story ID</th>
                     <th>Actions</th>
                 </tr>
@@ -58,15 +58,16 @@
         <!-- Pagination -->
         <div class="text-center my-3">
             <button onclick="prevPage()" class="btn btn-secondary">Précédent</button>
-<span id="pageNumber" class="mx-3" style="color: white;"></span>
+            <span id="pageNumber" class="mx-3" style="color: white;"></span>
             <button onclick="nextPage()" class="btn btn-secondary">Suivant</button>
         </div>
     </div>
 
-    <!-- Script pour la recherche séquentielle et la pagination -->
+    <!-- Scripts pour la recherche, tri et pagination -->
     <script>
         let currentPage = 1;
         let rowsPerPage = 5;
+        let sortAscending = true;
 
         function filterTable() {
             let input = document.getElementById("searchInput").value.toLowerCase();
@@ -121,6 +122,23 @@
                 currentPage++;
                 updatePagination();
             }
+        }
+
+        function sortTableByPoints() {
+            let table = document.getElementById("enigmeTable");
+            let rows = Array.from(table.getElementsByTagName("tr"));
+
+            rows.sort((rowA, rowB) => {
+                let pointsA = parseInt(rowA.cells[4].innerText) || 0; // Colonne des points
+                let pointsB = parseInt(rowB.cells[4].innerText) || 0;
+
+                return sortAscending ? pointsA - pointsB : pointsB - pointsA;
+            });
+
+            sortAscending = !sortAscending; // Alterner l'ordre du tri
+
+            // Réorganiser les lignes triées dans le tableau
+            rows.forEach(row => table.appendChild(row));
         }
 
         // Initialisation

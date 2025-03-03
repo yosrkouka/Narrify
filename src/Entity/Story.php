@@ -215,6 +215,8 @@ class Story
         }
 
         $this->enigme = $enigme;
+        return $this;
+    }
 
     public function getCreator(): ?User
     {

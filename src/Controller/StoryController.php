@@ -217,12 +217,5 @@ final class StoryController extends AbstractController
         return $this->redirectToRoute('story_list');
     }
 
-    public function sendNotification(HubInterface $hub)
-{
-    $update = new Update(
-        'your_topic',
-        json_encode(['message' => 'New notification!'])
-    );
-    $hub->publish($update);
-}
+
 }

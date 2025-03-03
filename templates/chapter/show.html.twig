@@ -30,29 +30,63 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
-                  <div class="book">
-    <!-- Left Page (Story Cover) -->
-    <div class="page left" style="background-image: url('{{ asset('img/hero/' ~ story.coverPhoto) }}');">
-        <h2>{{ story.title }}</h2>
-        <p>{{ story.description }}</p>
-        <p class="author">By {{ story.author }}</p>
+                    <div class="book">
+                        <!-- Left Page (Story Cover) -->
+                        <div class="page left" style="background-image: url('{{ asset('img/hero/' ~ story.coverPhoto) }}');">
+                            <h2>{{ story.title }}</h2>
+                            <p>{{ story.description }}</p>
+                            <p class="author">By {{ story.author }}</p>
+                        </div>
+
+                        <!-- Center Content (Chapter) -->
+                        <div style="margin:10px;">
+                            <h2 style="text-align:center;">{{ chapter.tag }}</h2>
+                            <p style="color:white;">{{ chapter.content|raw }}</p>
+                        </div>
+
+                        <!-- Right Page (Next Chapter Preview) -->
+                        <div class="page right">
+                            <h2>Next Chapter Preview</h2>
+                            <p>Get ready for the next exciting part of the story!</p>
+                        </div>
+                    </div>
+
+                    <!-- Affichage de l'énigme si c'est le dernier chapitre -->
+    <!-- Bouton pour ouvrir la modal -->
+
+{% if chapter.id==lastChapter.id %}
+
+    <div class="text-center">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#enigmeModal">
+            Résoudre l'énigme
+        </button>
     </div>
 
-    <!-- Center Content (Chapter) -->
-    <div style="margin:10px;">
-        <h2 style="text-align:center;">{{ chapter.tag }}</h2>
-        <p style="color:white;">{{ chapter.content|raw }}</p>
+    <!-- Modal Bootstrap -->
+    <div class="modal fade" id="enigmeModal" tabindex="-1" aria-labelledby="enigmeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="enigmeModalLabel">Énigme à résoudre</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 class="text-dark">Résolvez cette énigme pour gagner une récompense !</h4>
+                    <input type="text" id="reponse_utilisateur" class="form-control mt-3" placeholder="Votre réponse">
+                    <p id="tentative-info" class="text-danger mt-2"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-success" onclick="verifierReponse('{{ story.enigme.reponseC }}')">Valider</button>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <!-- Right Page (Next Chapter Preview) -->
-    <div class="page right" >
-        <h2>Next Chapter Preview</h2>
-        <p>Get ready for the next exciting part of the story!</p>
-    </div>
-</div>
+{% endif %}
 
 
-                    
+
+
 
                     <!-- Edit Chapter Link -->
                     <div>
@@ -153,22 +187,66 @@
 
     {{ include('chapter/_delete_form.html.twig') }}
 
-   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ {% set chaptersWithHint = [2, 4, 6, 8, 10, 12, 14, 16] %} 
 
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        setTimeout(function() { 
+{% if chapter.tag in chaptersWithHint %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
             Swal.fire({
                 icon: 'info',
-                title: 'Indice',
-                text: 'Il y a un indice dans ce chapitre !',
+                title: 'Indice trouvé !',
+                text: 'Ce chapitre contient un indice pour résoudre l\'énigme finale. 🔍',
+                toast: true,
+                position: 'top-end',
                 showConfirmButton: false,
-                timer: 3000
+                timer: 4000,
+                timerProgressBar: true
             });
-        }, 500); // Petite attente pour s'assurer que tout est bien chargé
-    });
-</script>
+        });
+    </script>
+{% endif %}
 
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+   <script>
+    let tentatives = 0;
+    const maxTentatives = 2;
+
+    function verifierReponse(reponseCorrecte) {
+        let inputElement = document.getElementById("reponse_utilisateur");
+        let tentativeInfo = document.getElementById("tentative-info");
+        let reponseUtilisateur = inputElement.value.trim().toLowerCase();
+
+        if (reponseUtilisateur === reponseCorrecte.toLowerCase()) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Bravo !',
+                text: 'Félicitations, vous avez gagné une récompense ! 🎉'
+            }).then(() => {
+                location.reload();
+            });
+        } else {
+            tentatives++;
+            if (tentatives >= maxTentatives) {
+                inputElement.disabled = true;
+                tentativeInfo.textContent = "Vous avez épuisé vos tentatives ! 😞";
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Échec',
+                    text: 'Vous ne pouvez plus tenter cette énigme !',
+                });
+            } else {
+                tentativeInfo.textContent = `Tentative ${tentatives}/${maxTentatives}`;
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Mauvaise réponse',
+                    text: `Essayez encore ! (${tentatives}/${maxTentatives})`
+                });
+            }
+        }
+    }
+</script>
 
 
 {% endblock %}
