@@ -1,192 +1,970 @@
+/* Variables */
+:root {
+    --primary-color: #4CAF50;
+    --secondary-color: #2196F3;
+    --accent-color: #FF4081;
+    --background-dark: #0a0d14;
+    --card-bg: #1a1f2e;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a8bd;
+    --success: #4CAF50;
+    --warning: #FFC107;
+    --danger: #f44336;
+    --border-radius: 12px;
+}
+
 /* Général */
 .page-container {
-    padding: 20px;
-    background-color: #121212; /* Fond sombre */
-    color: #fff;
+    padding: 2rem;
+    background-color: var(--background-dark);
+    min-height: 100vh;
+    color: var(--text-primary);
 }
 
 .main-title {
-    font-size: 32px;
-    color: #00ff00;
-    text-transform: uppercase;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.main-title i {
+    font-size: 2rem;
 }
 
 /* GRID ÉVÉNEMENTS */
 .events-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
 }
 
 /* EVENT CARD */
 .event-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #222;
-    padding: 15px;
-    border-radius: 8px;
-    border-left: 5px solid #ff6600;
-    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+    background: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
 }
 
 /* BADGE DATE */
 .event-date-badge {
-    font-size: 16px;
-    font-weight: bold;
-    background: #ff6600;
-    color: white;
-    padding: 10px;
-    border-radius: 5px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: 15px;
+    border-radius: 12px;
     text-align: center;
-    min-width: 60px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.date-day {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.date-month {
+    display: block;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    opacity: 0.9;
 }
 
 /* CONTENU */
 .event-content {
-    flex: 1;
-    padding: 0 15px;
+    padding: 25px;
 }
 
-/* Détails flexibles */
-h1.page-title {
-    color: green;
+.event-title {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-primary);
 }
+
 .event-details {
     display: flex;
-    gap: 20px;
-    font-size: 14px;
-    color: #bbb;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .detail-item {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 10px;
+    color: var(--text-secondary);
 }
 
 .detail-item i {
-    color: #ff6600;
+    color: var(--primary-color);
+    font-size: 1.1rem;
 }
 
-/* BOUTONS ACTION */
+/* BOUTONS */
 .event-actions {
     display: flex;
     gap: 10px;
+    margin-top: 20px;
 }
 
 .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
     display: flex;
     align-items: center;
-    gap: 5px;
-    text-decoration: none;
-    padding: 8px 12px;
-    border-radius: 5px;
-    font-size: 14px;
-    cursor: pointer;
-    font-weight: bold;
+    gap: 8px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
 }
 
-/* Bouton Voir */
-
 .btn-view {
-    background: #0088ff;
+    background: var(--primary-color);
     color: white;
 }
 
 .btn-view:hover {
-    background: #0056b3;
+    background: #1976D2;
+    transform: translateY(-2px);
 }
 
-/* Bouton Modifier */
 .btn-edit {
-    background: #ffcc00;
-    color: black;
+    background: #FFC107;
+    color: #000;
 }
 
 .btn-edit:hover {
-    background: #e6b800;
+    background: #FFA000;
+    transform: translateY(-2px);
 }
 
-/* Bouton Supprimer */
 .btn-delete {
-    background: #ff4444;
+    background: #F44336;
     color: white;
-    border: none;
 }
 
 .btn-delete:hover {
-    background: #cc0000;
+    background: #D32F2F;
+    transform: translateY(-2px);
 }
 
-/* TABLEAU */
-.table-responsive {
-    overflow-x: auto;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 15px;
-    margin: 30px 0;
-    padding: 20px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+/* Bouton flottant */
+.floating-action-button {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    z-index: 1000;
 }
 
-.event-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
+.btn-create {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
-    min-width: 1000px;
-}
-
-.event-table th {
-    background: rgba(0, 0, 0, 0.4);
-    padding: 20px;
-    text-align: left;
+    padding: 20px 30px;
+    border-radius: 50px;
     font-weight: 600;
-    font-size: 1.1rem;
-    color: white;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 20px rgba(33, 150, 243, 0.3);
+    transition: all 0.3s ease;
 }
 
-.event-table td {
-    padding: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    vertical-align: middle;
-    color: white;
+.btn-create:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(33, 150, 243, 0.4);
 }
 
-.event-table tr:hover {
-    background: rgba(255, 255, 255, 0.05);
+/* Message vide */
+.no-events {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--card-bg);
+    border-radius: 15px;
+    border: 2px dashed rgba(255, 255, 255, 0.1);
 }
 
-/* Barre de progression */
-.progress-container {
-    background-color: #1a1a1a;
-    border-radius: 10px;
-    overflow: hidden;
-    margin-top: 10px;
-    height: 12px;
+.no-events i {
+    font-size: 60px;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
 }
 
-.progress-bar {
-    background: linear-gradient(90deg, #3498db, #2ecc71);
-    height: 100%;
-    transition: width 0.5s ease-in-out;
+.no-events p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin: 10px 0;
 }
 
-/* RESPONSIVE */
+/* Responsive */
 @media (max-width: 768px) {
+    .page-container {
+        padding: 1rem;
+    }
+
     .events-grid {
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 
     .event-card {
-        flex-direction: column;
-        align-items: flex-start;
+        margin-bottom: 20px;
     }
 
     .event-actions {
-        flex-wrap: wrap;
+        flex-direction: column;
     }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Add these styles for the show page */
+.event-details-container {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-size: 2.25rem;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.page-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+}
+
+.page-title i {
+    color: var(--primary-color);
+}
+
+.event-title {
+    font-size: 2.25rem;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(45deg, var(--text-primary), rgba(255,255,255,0.8));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.event-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.info-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(76, 175, 80, 0.2);
+    border-color: rgba(76, 175, 80, 0.3);
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 50%;
+}
+
+.info-item span {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.event-description {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin: 2rem 0;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Donation Progress Styles */
+.donation-progress {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid rgba(76, 175, 80, 0.2);
+    box-shadow: 0 4px 20px rgba(76, 175, 80, 0.1);
+}
+
+.donation-progress h3 {
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.progress {
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-bar {
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+    transition: width 1s ease;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+#donationForm {
+    padding: 0;
+}
+
+.btn-primary {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Action Buttons */
+.event-actions {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.action-button {
+    padding: 0.875rem 1.5rem;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.action-button.edit {
+    background: var(--warning);
+    color: #000;
+}
+
+.action-button.donate {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+}
+
+.action-button.delete {
+    background: var(--danger);
+    color: white;
+}
+
+.action-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.75rem 0;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.back-link:hover {
+    color: var(--primary-color);
+    transform: translateX(-5px);
+}
+
+/* Bootstrap modal overrides */
+.modal.fade {
+    z-index: 1050 !important;
+}
+
+.modal-backdrop {
+    z-index: 1040 !important;
+}
+
+.modal-dialog {
+    z-index: 1050 !important;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.btn-close {
+    background-color: #f8fafc;
+    padding: 0.75rem;
+    border-radius: 50%;
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+
+.btn-close:hover {
+    background-color: #e2e8f0;
+    transform: rotate(90deg);
+}
+
+/* Donations List */
+.donations-list {
+    margin: 2rem 0;
+}
+
+.donations-list h3 {
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.donations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.25rem;
+}
+
+.donation-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 1.25rem;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.donation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(76, 175, 80, 0.15);
+    border-color: rgba(76, 175, 80, 0.2);
+}
+
+.donation-card i {
+    color: var(--accent-color);
+}
+
+/* Form Styles */
+.form-wrapper {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+/* Radio buttons style */
+.radio-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.radio-item {
+    position: relative;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.radio-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.radio-item input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.radio-item label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.radio-item label::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.radio-item input[type="radio"]:checked + label::before {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    box-shadow: inset 0 0 0 4px var(--card-bg);
+}
+
+.radio-item input[type="radio"]:checked + label {
+    color: var(--text-primary);
+}
+
+/* Textarea style */
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Submit button */
+.form-submit {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Date and number inputs */
+input[type="date"],
+input[type="number"] {
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* Error states */
+.form-error {
+    color: var(--danger);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+.has-error .form-control {
+    border-color: var(--danger);
+}
+
+.has-error .form-label {
+    color: var(--danger);
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#map {
+    width: 100%;
+    height: 400px;
+    margin-top: 20px;
+}
+
+/* Add these styles to your existing modal styles */
+.qrcode-container {
+    margin-top: 20px;
+    text-align: center;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qrcode-container h3 {
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#qrcode {
+    display: inline-block;
+    padding: 15px;
+    background: white;
+    border-radius: var(--border-radius);
+}
+
+#qrcode canvas {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Donation Progress in Modal */
+.modal .donation-progress {
+    background-color: #f8fafc;
+    padding: 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.modal .donation-progress p {
+    margin-bottom: 0.5rem;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.modal .donation-progress p:last-of-type {
+    margin-bottom: 1rem;
+}
+
+.modal .progress {
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.modal .progress-bar {
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    transition: width 0.6s ease;
+}
+
+/* Form Styling */
+#donationForm .form-label {
+    color: #2c3e50;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+#donationForm .form-control {
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+#donationForm .form-control:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    outline: none;
+}
+
+#donationForm .btn-primary {
+    background: linear-gradient(45deg, var(--primary-color), #45a049);
+    border: none;
+    border-radius: 10px;
+    padding: 0.875rem 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+#donationForm .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 576px) {
+    .modal-dialog {
+        margin: 1rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .modal .donation-progress {
+        padding: 1rem;
+    }
+    
+    #donationForm .btn-primary {
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* Event Header */
+.event-header {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(33, 150, 243, 0.1));
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.event-header-content {
+    margin-bottom: 1.5rem;
+}
+
+.event-type {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: 0.5rem;
+}
+
+/* Main Info Section */
+.event-main-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.event-description-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.event-description-card h3 {
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.info-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.info-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.info-value {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Donation Section Styling */
+.donation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.donation-amounts {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.current-amount {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.amount-separator {
+    color: var(--text-secondary);
+}
+
+.target-amount {
+    color: var(--text-secondary);
+}
+
+.progress-text {
+    position: absolute;
+    right: 10px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+@media (max-width: 992px) {
+    .event-main-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+.btn-secondary i {
+    font-size: 1rem;
 }

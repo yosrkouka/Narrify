@@ -199,5 +199,74 @@ final class DonationController extends AbstractController
         ]);
     }
 
+    #[Route('/donation/{id}', name: 'app_donation_create', methods: ['POST'])]
+    public function createDonation(Request $request, Event $event, EntityManagerInterface $entityManager): Response
+    {
+        $amount = $request->request->get('amount');
+        
+        if (!is_numeric($amount) || $amount <= 0) {
+            $this->addFlash('error', 'Le montant du don doit être un nombre positif.');
+            return $this->redirectToRoute('app_evenement_show', ['id' => $event->getId()]);
+        }
+
+        // Create new donation
+        $donation = new Donation();
+        $donation->setMontant(floatval($amount));
+        $donation->setDateDon(new \DateTime());
+        $donation->setTypeDon('direct');
+        $donation->setEvent($event);
+        
+        $entityManager->persist($donation);
+        $entityManager->flush();
+
+        $this->addFlash('success', 'Merci pour votre don !');
+        return $this->redirectToRoute('app_evenement_show', ['id' => $event->getId()]);
+    }
+
+    #[Route('/donation/charge/{eventId}', name: 'app_donation_charge', methods: ['POST'])]
+    public function charge(Request $request, EntityManagerInterface $entityManager, int $eventId): Response
+    {
+        $event = $this->eventRepository->find($eventId);
+        if (!$event) {
+            return $this->json(['success' => false, 'message' => 'Événement non trouvé.']);
+        }
+
+        $amount = $request->request->get('amount');
+        $token = $request->request->get('stripeToken');
+
+        // Validate the amount
+        if (!is_numeric($amount) || $amount <= 0) {
+            return $this->json(['success' => false, 'message' => 'Le montant du don doit être un nombre positif.']);
+        }
+
+        // Create a new donation
+        $donation = new Donation();
+        $donation->setMontant(floatval($amount));
+        $donation->setDateDon(new \DateTime());
+        $donation->setTypeDon('stripe'); // Update type to 'stripe'
+        $donation->setEvent($event); // Associate the donation with the event
+
+        // Process the payment with Stripe
+        \Stripe\Stripe::setApiKey('sk_test_51QyKMrRsJkqv4O4PJ6WZmj5ASIWDDWsStI1BK9QblCf3TpkwkX1PLLy04LjfORphyejHYjLBH5A3FljHbpydhIMv00qJNrF8lS');
+
+        try {
+            $charge = \Stripe\Charge::create([
+                'amount' => $amount * 100, // Amount in cents
+                'currency' => 'eur',
+                'source' => $token,
+                'description' => 'Donation',
+            ]);
+
+            // Save the donation to the database
+            $entityManager->persist($donation);
+            $entityManager->flush();
+
+            // Redirect to the index page after successful donation
+            return $this->redirectToRoute('app_evenement_index'); // Adjust the route name as necessary
+        } catch (\Exception $e) {
+            return $this->json(['success' => false, 'message' => 'Erreur lors du traitement du paiement: ' . $e->getMessage()]);
+        }
+    }
+
     //back//
 }
