@@ -6,10 +6,17 @@
 <h1 class="text-center mb-4" style="color: white;">Liste des utilisateurs</h1>
 
 <div class="container">
+
+
     <div class="text-right mb-3">
         <a href="{{ path('app_admin_user_new') }}" class="site-btn">Créer un utilisateur</a>
     </div>
-
+<!-- Formulaire de recherche -->
+        <form class="mb-4">
+            <div class="input-group">
+                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..." onkeyup="searchTable()">
+            </div>
+        </form>
     <table class="table table-dark table-striped text-center table-hover" id="user-table">
         <thead>
             <tr>
@@ -21,7 +28,6 @@
                 <th>Adresse</th>
                 <th>Photo de profil</th>
                 <th>Actions</th>
-                <th>PDF</th>
             </tr>
         </thead>
         <tbody>
@@ -47,9 +53,6 @@
                             <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
                         </form>
                     </td>
-                    <td>
-                        <a href="{{ path('app_user_pdf', {'id': user.id}) }}" class="btn btn-info btn-sm">Télécharger PDF</a>
-                    </td>
                 </tr>
             {% else %}
                 <tr>
@@ -58,6 +61,80 @@
             {% endfor %}
         </tbody>
     </table>
-</div>
 
+    <!-- Pagination Controls (Dynamic) -->
+    <div class="pagination" id="pagination">
+        <ul class="pagination justify-content-center">
+            <li class="page-item {% if currentPage == 1 %} disabled {% endif %}">
+                <a class="page-link" href="javascript:void(0);" onclick="loadPage({{ currentPage - 1 }})" aria-label="Précédent">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% for page in 1..totalPages %}
+                <li class="page-item {% if page == currentPage %} active {% endif %}">
+                    <a class="page-link" href="javascript:void(0);" onclick="loadPage({{ page }})">{{ page }}</a>
+                </li>
+            {% endfor %}
+            <li class="page-item {% if currentPage == totalPages %} disabled {% endif %}">
+                <a class="page-link" href="javascript:void(0);" onclick="loadPage({{ currentPage + 1 }})" aria-label="Suivant">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+<!-- JavaScript pour la recherche -->
+    <script>
+        function searchTable() {
+            const input = document.getElementById('searchInput'); // Récupérer l'input de recherche
+            const filter = input.value.toLowerCase(); // Convertir la valeur en minuscules pour rendre la recherche insensible à la casse
+            const table = document.querySelector('table'); // Récupérer le tableau
+            const rows = table.getElementsByTagName('tr'); // Récupérer toutes les lignes du tableau
+
+            for (let i = 1; i < rows.length; i++) { // Commencer à l'index 1 pour ignorer l'en-tête
+                let cells = rows[i].getElementsByTagName('td');
+                let matchFound = false;
+
+                // Vérifier chaque cellule de la ligne
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].textContent.toLowerCase().includes(filter)) {
+                        matchFound = true;
+                        break; // Si une correspondance est trouvée, on arrête de chercher dans cette ligne
+                    }
+                }
+
+                // Afficher ou masquer la ligne en fonction du résultat
+                if (matchFound) {
+                    rows[i].style.display = '';
+                } else {
+                    rows[i].style.display = 'none';
+                }
+            }
+        }
+    </script>
+
+{% endblock %}
+
+{% block javascripts %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+     
+
+        // Function to load the table with search query and page number
+        function loadPage(page, searchQuery = '') {
+            $.ajax({
+                url: '{{ path('app_admin_user_index') }}', // Make the AJAX request to the controller
+                method: 'GET',
+                data: { page: page, search: searchQuery }, // Send search query and page number
+                success: function(response) {
+                    // Update table rows and pagination from the response
+                    $('#user-table tbody').html($(response).find('#user-table tbody').html());
+                    $('#pagination').html($(response).find('#pagination').html());
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error: ", error); // Handle error (e.g., if AJAX fails)
+                }
+            });
+        }
+    </script>
 {% endblock %}

@@ -52,22 +52,17 @@
 							Username / Password?
 						</a>
 					</div>
-   <title>reCAPTCHA demo: Explicit render after an onload callback</title>
-    <script type="text/javascript">
-      var onloadCallback = function() {
-        grecaptcha.render('html_element', {
-          'sitekey' :'6Ld9i-cqAAAAAHk7apCp1Y15SMqPeGvNtGomrRcg', 'theme' :'dark'
-        });
-      };
-    </script>
-  </head>
-  <body>
-    <form action="?" method="POST">
-      <div id="html_element"></div>
-      <br>
-      <input type="submit" value="Submit">
-    </form>
-    <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit"
-        async defer>
-    </script>
+
+					<div class="text-center p-t-136">
+						<a class="txt2" href="{{ path('app_user_new') }}">
+							Create your Account
+							<i class="fa fa-long-arrow-right m-l-5" aria-hidden="true"></i>
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+      </div>
+
 {% endblock %}
