@@ -11,6 +11,7 @@ use App\Form\StoryType;
 use App\Repository\ChapterRepository;
 use App\Repository\RatingRepository;
 use App\Repository\StoryRepository;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -211,6 +212,86 @@ final class StoryController extends AbstractController
 
         return new JsonResponse($response);
     }
+    #[Route('/{id}/like', name: 'story_like', methods: ['POST'])]
+public function likeStory(Story $story, EntityManagerInterface $em, Request $request, SessionInterface $session,UserRepository $userRepository): JsonResponse
+{
+    $userId = $session->get('user_id');
+    $user = $userRepository->find($userId);
+    
+    if (!$user) {
+        return new JsonResponse(['error' => 'User not logged in'], 403);
+    }
+
+    $session = $request->getSession();
+    $likedStories = $session->get('liked_stories', []);
+    $dislikedStories = $session->get('disliked_stories', []);
+
+    if (in_array($story->getId(), $likedStories)) {
+        // Undo like
+        $story->setLikes($story->getLikes() - 1);
+        $likedStories = array_diff($likedStories, [$story->getId()]);
+    } else {
+        // Remove dislike if exists
+        if (in_array($story->getId(), $dislikedStories)) {
+            $story->setDislikes($story->getDislikes() - 1);
+            $dislikedStories = array_diff($dislikedStories, [$story->getId()]);
+        }
+
+        // Add like
+        $story->setLikes($story->getLikes() + 1);
+        $likedStories[] = $story->getId();
+    }
+
+    $session->set('liked_stories', $likedStories);
+    $session->set('disliked_stories', $dislikedStories);
+    $em->flush();
+
+    return new JsonResponse([
+        'likes' => $story->getLikes(),
+        'dislikes' => $story->getDislikes(),
+    ]);
+}
+
+#[Route('/{id}/dislike', name: 'story_dislike', methods: ['POST'])]
+public function dislikeStory(Story $story, EntityManagerInterface $em, Request $request,SessionInterface $session,UserRepository $userRepository): JsonResponse
+{
+    $userId = $session->get('user_id');
+    $user = $userRepository->find($userId);
+    
+    if (!$user) {
+        return new JsonResponse(['error' => 'User not logged in'], 403);
+    }
+
+    $session = $request->getSession();
+    $likedStories = $session->get('liked_stories', []);
+    $dislikedStories = $session->get('disliked_stories', []);
+
+    if (in_array($story->getId(), $dislikedStories)) {
+        // Undo dislike
+        $story->setDislikes($story->getDislikes() - 1);
+        $dislikedStories = array_diff($dislikedStories, [$story->getId()]);
+    } else {
+        // Remove like if exists
+        if (in_array($story->getId(), $likedStories)) {
+            $story->setLikes($story->getLikes() - 1);
+            $likedStories = array_diff($likedStories, [$story->getId()]);
+        }
+
+        // Add dislike
+        $story->setDislikes($story->getDislikes() + 1);
+        $dislikedStories[] = $story->getId();
+    }
+
+    $session->set('liked_stories', $likedStories);
+    $session->set('disliked_stories', $dislikedStories);
+    $em->flush();
+
+    return new JsonResponse([
+        'likes' => $story->getLikes(),
+        'dislikes' => $story->getDislikes(),
+    ]);
+}
+
 
     #[Route('/{id}', name: 'app_story_show', methods: ['GET'])]
     public function show(
