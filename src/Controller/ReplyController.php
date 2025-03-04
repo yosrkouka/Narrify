@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Reply;
 use App\Form\ReplyType;
-use App\Service\HuggingFaceService;
+use App\Service\HuggingFaceAI;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -13,11 +13,11 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class ReplyController extends AbstractController
 {
-    private $huggingFaceService;
+    private $huggingFaceAI;
 
-    public function __construct(HuggingFaceService $huggingFaceService)
+    public function __construct(huggingFaceAI $huggingFaceAI)
     {
-        $this->huggingFaceService = $huggingFaceService;
+        $this->huggingFaceAI = $huggingFaceAI;
     }
 
     #[Route('/reply/edit/{id}', name: 'reply_edit')]
@@ -28,7 +28,7 @@ class ReplyController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             // Check for toxic content
-            if ($this->huggingFaceService->isToxic($reply->getContent())) {
+            if ($this->huggingFaceAI->isToxic($reply->getContent())) {
                 $this->addFlash('error', 'Your reply contains inappropriate content and cannot be updated.');
                 return $this->redirectToRoute('reply_edit', ['id' => $reply->getId()]);
             }

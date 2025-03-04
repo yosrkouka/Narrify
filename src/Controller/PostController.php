@@ -7,7 +7,7 @@ use App\Entity\Reply;
 use App\Form\PostType;
 use App\Form\ReplyType;
 use App\Repository\PostRepository;
-use App\Service\HuggingFaceService;
+use App\Service\HuggingFaceAI;
 use App\Service\SwearWordFilter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -18,12 +18,12 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class PostController extends AbstractController
 {
-    private $huggingFaceService;
+    private $huggingFaceAI;
     private $swearWordFilter;
 
-    public function __construct(HuggingFaceService $huggingFaceService, SwearWordFilter $swearWordFilter)
+    public function __construct(HuggingFaceAI $huggingFaceAI, SwearWordFilter $swearWordFilter)
     {
-        $this->huggingFaceService = $huggingFaceService;
+        $this->huggingFaceAI = $huggingFaceAI;
         $this->swearWordFilter = $swearWordFilter;
     }
 
@@ -38,7 +38,7 @@ class PostController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             // Check for toxic content using Hugging Face API
-            if ($this->huggingFaceService->isToxic($post->getContent())) {
+            if ($this->huggingFaceAI->isToxic($post->getContent())) {
                 // Return a JSON response for dynamic pop-up
                 return new JsonResponse(['success' => false, 'message' => 'Uh-oh! It looks like your post contains some inappropriate language. Let’s keep the conversation kind and constructive!']);
             }
@@ -80,7 +80,7 @@ class PostController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             // Check for toxic content using Hugging Face API
-            if ($this->huggingFaceService->isToxic($post->getContent())) {
+            if ($this->huggingFaceAI->isToxic($post->getContent())) {
                 // Return a JSON response for dynamic pop-up
                 return new JsonResponse(['success' => false, 'message' => 'Uh-oh! It looks like your post contains some inappropriate language. Let’s keep the conversation kind and constructive!']);
             }
@@ -123,7 +123,7 @@ class PostController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             // Check for toxic content using Hugging Face API
-            if ($this->huggingFaceService->isToxic($reply->getContent())) {
+            if ($this->huggingFaceAI->isToxic($reply->getContent())) {
                 // Return a JSON response for dynamic pop-up
                 return new JsonResponse(['success' => false, 'message' => 'Uh-oh! It looks like your post contains some inappropriate language. Let’s keep the conversation kind and constructive!']);
             }

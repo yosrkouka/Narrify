@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Service;
 
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -6,19 +7,45 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 class HuggingFaceAI
 {
     private $client;
-    private $apiKey;
-    private $apiUrl = 'https://api-inference.huggingface.co/models/tiiuae/falcon-7b-instruct';
-    public function __construct(HttpClientInterface $client, string $huggingFaceApiKey)
+    private $apiToken;
+    private $toxicModelUrl = 'https://api-inference.huggingface.co/models/facebook/roberta-hate-speech-dynabench-r4-target';
+    private $aiModelUrl = 'https://api-inference.huggingface.co/models/tiiuae/falcon-7b-instruct';
+    
+    public function __construct(HttpClientInterface $client, string $apiToken)
     {
         $this->client = $client;
-        $this->apiKey = $huggingFaceApiKey;  // Utiliser la clé API injectée
+        $this->apiToken = $apiToken;  // API key injected
     }
 
+    // Check if content is toxic using the HuggingFace API
+    public function isToxic(string $text): bool
+    {
+        $response = $this->client->request('POST', $this->toxicModelUrl, [
+            'headers' => [
+                'Authorization' => 'Bearer ' . $this->apiToken,
+                'Content-Type' => 'application/json',
+            ],
+            'json' => [
+                'inputs' => $text,
+            ],
+        ]);
+
+        $data = $response->toArray();
+
+        // Check if the content is toxic
+        if (isset($data[0]['label']) && $data[0]['label'] === 'hate' && $data[0]['score'] > 0.7) {
+            return true; // Content is toxic
+        }
+
+        return false; // Content is safe
+    }
+
+    // Generate a final chapter based on the given story
     public function generateFinalChapter(string $story): string
     {
-        $response = $this->client->request('POST', $this->apiUrl, [
+        $response = $this->client->request('POST', $this->aiModelUrl, [
             'headers' => [
-                'Authorization' => 'Bearer ' . $this->apiKey,
+                'Authorization' => 'Bearer ' . $this->apiToken,
                 'Content-Type' => 'application/json',
             ],
             'json' => [
@@ -37,6 +64,7 @@ class HuggingFaceAI
         $generatedText = preg_replace('/^.*?Écris un chapitre final captivant en français\./s', '', $generatedText);
         $generatedText = strip_tags($generatedText);
         $generatedText = html_entity_decode($generatedText);
+
         // Return the cleaned result (only the generated final chapter text)
         return trim($generatedText);
     }
