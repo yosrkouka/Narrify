@@ -1,0 +1,152 @@
+{% extends 'admin/base_admin.html.twig' %}
+{% block title %}New Post{% endblock %}
+
+{% block body %}
+    <!-- Normal Breadcrumb Begin -->
+    <section class="normal-breadcrumb set-bg" data-setbg="img/normal-breadcrumb.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="normal__breadcrumb__text">
+                        <h2>Create a New Post</h2>
+                        <p>Share your thoughts with the community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Normal Breadcrumb End -->
+
+    <!-- Blog Section Begin -->
+    <section class="blog spad">
+        <div class="container">
+            <div class="row d-flex justify-content-center">
+                <div class="col-lg-8">
+                    <div class="blog__details__content">
+                        <div class="blog__details__form">
+                            <h4>Create a New Post</h4>
+                            {{ form_start(form) }}
+                                <div class="form-group">
+                                    {{ form_label(form.title, 'Title', {'label_attr': {'style': 'color: white;'}}) }}
+                                    {{ form_widget(form.title, {'attr': {'class': 'form-control', 'style': 'color: white; background-color: #1e1e1e; border: 1px solid #444;'}}) }}
+                                </div>
+                                <div class="form-group">
+                                    {{ form_label(form.content, 'Content', {'label_attr': {'style': 'color: white;'}}) }}
+                                    {{ form_widget(form.content, {'attr': {'class': 'form-control', 'style': 'color: white; background-color: #1e1e1e; border: 1px solid #444;'}}) }}
+                                </div>
+                                <button type="submit" class="site-btn">Submit</button>
+                            {{ form_end(form) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Blog Section End -->
+
+    <!-- Pop-up Styling --><style>
+        .popup {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ff4444; /* Red background */
+            color: white; /* White text */
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000; /* Ensure it appears above other elements */
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            text-align: center;
+            animation: fadeIn 0.3s ease-in-out; /* Fade-in animation */
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Fade-out animation */
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+        }
+    </style>
+
+    <!-- JavaScript for Dynamic Pop-up -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('form');
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault(); // Prevent default form submission
+
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest', // Indicate this is an AJAX request
+                        },
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        // Redirect on success
+                        window.location.href = result.redirect;
+                    } else {
+                        // Show pop-up for toxic content
+                        showPopup(result.message);
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                }
+            });
+
+            function showPopup(message) {
+                // Create pop-up element
+                const popup = document.createElement('div');
+                popup.className = 'popup';
+                popup.innerText = message;
+
+                // Append pop-up to the body
+                document.body.appendChild(popup);
+
+                // Remove pop-up after 3 seconds with fade-out animation
+                setTimeout(() => {
+                    popup.style.animation = 'fadeOut 0.6s ease-in-out';
+                    popup.addEventListener('animationend', () => {
+                        document.body.removeChild(popup);
+                    });
+                }, 3000);
+            }
+        });
+    </script>
+
+    <!-- Your existing JS plugins -->
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/jquery.nice-select.min.js"></script>
+    <script src="js/mixitup.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+{% endblock %}

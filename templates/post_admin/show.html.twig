@@ -1,0 +1,344 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block body %}
+    <!-- Blog Details Section Begin -->
+    <section class="blog-details spad">
+        <div class="container">
+            <div class="row d-flex justify-content-center">
+                <div class="col-lg-10">
+                    <!-- Flash Messages -->
+                    {% for message in app.flashes('error') %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    {% endfor %}
+
+                    <!-- Post Header -->
+                    <div class="blog__details__header text-center">
+                        <!-- Post Date -->
+                        <div class="blog__details__date">
+                            <span class="date-badge">{{ post.createdAt|date('F d, Y') }}</span>
+                        </div>
+                        <!-- Post Title -->
+                        <h1 class="blog__details__title">
+                            {{ post.title }}
+                        </h1>
+                        <!-- Optional Meta Information -->
+                        <div class="blog__details__meta">
+                            <span class="author">By Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="row d-flex justify-content-center">
+                <div class="col-lg-12">
+                    <div class="blog__details__hero">
+                        <img src="{{ asset('img/blog/details/blog-details-pic.jpg') }}" alt="{{ post.title }}" class="img-fluid rounded" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Content and Stats (Hover Effect) -->
+            <div class="row d-flex justify-content-center">
+                <div class="col-lg-8">
+                    <div class="post-wrapper">
+                        <!-- Post Content -->
+                        <div class="post-content">
+                            <div class="post-body">
+                                <p class="post-text">{{ post.content }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Post Stats (Likes, Dislikes, Rating) -->
+                        <div class="post-stats mt-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <!-- Likes and Dislikes -->
+                                <div>
+                                    <span class="icon-btn">
+                                        <i class="fas fa-thumbs-up"></i> {{ post.likes }}
+                                    </span>
+                                    <span class="icon-btn">
+                                        <i class="fas fa-thumbs-down"></i> {{ post.dislikes }}
+                                    </span>
+                                </div>
+                                <!-- Rating -->
+                                <div>
+                                    <span class="star-rating">
+                                        {% for i in 1..5 %}
+                                            <span class="star {% if post.rating >= i %}active{% endif %}">&#9733;</span>
+                                        {% endfor %}
+                                    </span>
+                                    <span class="rating-text">({{ post.rating ?? 'Not rated yet' }})</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Replies Section -->
+                    <div class="blog__details__comment mt-5">
+                        <h4 class="comment-section-title">Replies</h4>
+                        {% for reply in post.replies %}
+                            <div class="blog__details__comment__item mb-4">
+                                <div class="blog__details__comment__item__pic">
+                                    <img src="{{ asset('img/blog/details/comment-1.png') }}" alt="User avatar" class="rounded-circle" loading="lazy">
+                                </div>
+                                <div class="blog__details__comment__item__text">
+                                    <span class="comment-date">{{ reply.createAt|date('F d, Y') }}</span>
+                                    <h5 class="comment-author">Anonymous</h5>
+                                    <p class="comment-content">{{ reply.content }}</p>
+                                </div>
+                            </div>
+                        {% else %}
+                            <p class="no-replies text-muted">No replies yet.</p>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Reply Form -->
+                    <div class="blog__details__form mt-5">
+                        <h4 class="form-title">Leave A Reply</h4>
+                        {{ form_start(form, {'attr': {'class': 'reply-form'}}) }}
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    {{ form_row(form.content, {
+                                        'attr': {
+                                            'placeholder': 'Your Reply',
+                                            'aria-label': 'Your Reply',
+                                            'class': 'form-control',
+                                            'value': app.request.request.get('reply')['content'] ?? ''
+                                        }
+                                    }) }}
+                                    {{ form_errors(form.content) }}
+                                    <button type="submit" class="site-btn mt-3">Submit</button>
+                                </div>
+                            </div>
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Blog Details Section End -->
+
+    <!-- Custom CSS (Ancient Code Preserved) -->
+    <style>
+    .site-btn {
+    background-color: red !important; /* Rouge */
+    color: white !important; /* Texte en blanc */
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+
+        /* Post Wrapper (Hover Effect) */
+        .post-wrapper {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .post-wrapper:hover {
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        /* Post Content Styling */
+        .post-body .post-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        /* Post Stats */
+        .post-stats {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .post-wrapper:hover .post-stats {
+            background-color: #e9ecef;
+        }
+
+        /* Icon Buttons */
+        .icon-btn {
+            font-size: 18px;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .icon-btn:hover {
+            color: #007bff;
+        }
+
+        /* Star Ratings */
+        .star-rating {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .star {
+            color: #ccc;
+            transition: color 0.2s;
+        }
+
+        .star.active {
+            color: #ffd700;
+        }
+
+        .rating-text {
+            font-size: 0.9rem;
+            color: #666;
+            margin-left: 10px;
+        }
+
+        /* Reply Form Styling */
+        .reply-form .form-control {
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+        }
+
+        .reply-form .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .reply-form .site-btn {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .reply-form .site-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Pop-up Styling */
+        .popup {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ff4444; /* Red background */
+            color: white; /* White text */
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000; /* Ensure it appears above other elements */
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            text-align: center;
+            animation: fadeIn 0.3s ease-in-out; /* Fade-in animation */
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Fade-out animation */
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+        }
+    </style>
+
+    <!-- JavaScript for Dynamic Pop-up -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('.reply-form');
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault(); // Prevent default form submission
+
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest', // Indicate this is an AJAX request
+                        },
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        // Redirect on success
+                        window.location.href = result.redirect;
+                    } else {
+                        // Show pop-up for toxic content
+                        showPopup(result.message);
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                }
+            });
+
+            function showPopup(message) {
+                // Create pop-up element
+                const popup = document.createElement('div');
+                popup.className = 'popup';
+                popup.innerText = message;
+
+                // Append pop-up to the body
+                document.body.appendChild(popup);
+
+                // Remove pop-up after 3 seconds with fade-out animation
+                setTimeout(() => {
+                    popup.style.animation = 'fadeOut 0.6s ease-in-out';
+                    popup.addEventListener('animationend', () => {
+                        document.body.removeChild(popup);
+                    });
+                }, 3000);
+            }
+        });
+    </script>
+
+    <!-- Your existing JS plugins -->
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/jquery.nice-select.min.js"></script>
+    <script src="js/mixitup.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+{% endblock %}
