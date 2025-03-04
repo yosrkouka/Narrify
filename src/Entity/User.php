@@ -162,18 +162,22 @@ class User
     }
 
 
-    public function getNumTel(): ?int
+    public function getNumTel(): ?string
     {
         return $this->num_tel;
     }
-
-    public function setNumTel(int $num_tel): static
+    
+    public function setNumTel(string $num_tel): static
     {
+        if (!str_starts_with($num_tel, '+216')) {
+            $num_tel = '+216' . $num_tel;
+        }
         $this->num_tel = $num_tel;
-
+    
         return $this;
     }
-
+    
+    
     public function getAdresse(): ?string
     {
         return $this->adresse;

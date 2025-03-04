@@ -1,5 +1,86 @@
+/* Styles personnalisés pour le panier */
+body {
+    background-color: #f8f9fa; /* Fond de page clair */
+}
+
+.container {
+    background-color: #343a40; /* Fond du panier sombre */
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #fff;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.paner-table {
+    color: #fff;
+    border-collapse: separate;
+    border-spacing: 0 15px;
+}
+
+.paner-table th,
+.paner-table td {
+    text-align: center;
+    padding: 15px;
+    vertical-align: middle;
+}
+
+.paner-table th {
+    background-color: #007bff; /* Bleu clair pour l'entête */
+}
+
+.paner-table tr {
+    background-color: #495057; /* Gris foncé pour les lignes */
+    border-radius: 8px;
+}
+
+.paner-table tr:hover {
+    background-color: #6c757d; /* Gris plus clair lors du survol */
+}
+
+.panier-img {
+    width: 80px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.btn {
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Ajout des styles .product-details */
 .product-details {
-    color: black;
+    color: white; /* Changer la couleur du texte en blanc */
     padding: 20px;
     max-width: 800px;
     margin: 0 auto;
@@ -16,6 +97,6 @@
 }
 
 .product-details h1 {
-    color: black;
+    color: white; /* Changer la couleur du titre en blanc */
     margin-bottom: 20px;
-} 
+}

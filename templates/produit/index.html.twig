@@ -1,45 +1,189 @@
 {% extends 'admin/base_admin.html.twig' %}
 
-{% block title %}Produit index{% endblock %}
+{% block title %}Gestion des Produits{% endblock %}
 
 {% block body %}
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="text-primary">Liste des Produits</h1>
+            <div>
+                <a href="{{ path('app_produit_pdf') }}" class="btn btn-danger">
+                    <i class="fas fa-file-pdf"></i> Télécharger le PDF
+                </a>
+               
+            </div>
+        </div>
 
-    <h1>Produit index</h1>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>Description</th>
-                <th>Prix</th>
-                <th>Categories</th>
-                <th>Quantite</th>
-                <th>Image</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for produit in produits %}
-            <tr>
-                <td>{{ produit.id }}</td>
-                <td>{{ produit.nom }}</td>
-                <td>{{ produit.description }}</td>
-                <td>{{ produit.prix }}</td>
-                <td>{{ produit.categories }}</td>
-                <td>{{ produit.quantite }}</td>
-                <td>{{ produit.image }}</td>
-                <td>
-                    <a href="{{ path('app_produit_show', {'id': produit.id}) }}" class="btn btn-info">show</a>
-                    <a href="{{ path('app_produit_edit', {'id': produit.id}) }}" class="btn btn-warning">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="8">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
- 
-    <a href="{{ path('app_produit_new') }}" class="btn btn-success">Create new</a>
+        <table class="table table-striped table-bordered shadow-sm text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Description</th>
+                    <th>Prix (€)</th>
+                    <th>Catégorie</th>
+                    <th>Quantité</th>
+                    <th>Image</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produit in produits %}
+                    <tr>
+                        <td>{{ produit.id }}</td>
+                        <td>{{ produit.nom }}</td>
+                        <td>{{ produit.description|length > 50 ? produit.description|slice(0, 50) ~ '...' : produit.description }}</td>
+                        <td>{{ produit.prix|number_format(2, ',', ' ') }} €</td>
+                        <td><span class="badge bg-info text-dark">{{ produit.getCategories() }}</span></td>
+                        <td>{{ produit.quantite }}</td>
+                        <td>
+                            {% if produit.image %}
+                                <img src="{{ asset('uploads/' ~ produit.image) }}" alt="{{ produit.nom }}" width="50">
+                            {% else %}
+                                <span class="text-muted">Pas d'image</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ path('app_produit_show', {'id': produit.id}) }}" class="btn btn-sm btn-info">
+                                <i class="fas fa-eye"></i> Voir
+                            </a>
+                            <a href="{{ path('app_produit_edit', {'id': produit.id}) }}" class="btn btn-sm btn-warning">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">Aucun produit trouvé</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="text-end mb-3">
+            <a href="{{ path('app_produit_new') }}" class="btn btn-success">
+                <i class="fas fa-plus-circle"></i> Ajouter un produit
+            </a>
+        </div>
+
+        <!-- Section des Graphiques -->
+        <div class="row">
+            <!-- Graphique en barres -->
+            <div class="col-md-6">
+                <div class="card shadow-sm p-3">
+                    <h4 class="text-center text-primary">Quantité des Produits</h4>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphique en doughnut -->
+            <div class="col-md-6">
+                <div class="card shadow-sm p-3">
+                    <h4 class="text-center text-primary">Répartition des Quantités</h4>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="doughnutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch("{{ path('app_produit_chart_data') }}")
+                .then(response => response.json())
+                .then(data => {
+                    const labels = data.map(item => item.name);
+                    const quantities = data.map(item => item.quantity);
+
+                    // Bar Chart
+                    var barCtx = document.getElementById('barChart').getContext('2d');
+                    new Chart(barCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Quantité',
+                                data: quantities,
+                                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { display: false }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    });
+
+                    // Doughnut Chart
+                    var doughnutCtx = document.getElementById('doughnutChart').getContext('2d');
+                    new Chart(doughnutCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: quantities,
+                                backgroundColor: [
+                                    'rgba(255, 99, 132, 0.7)',
+                                    'rgba(54, 162, 235, 0.7)',
+                                    'rgba(255, 206, 86, 0.7)',
+                                    'rgba(75, 192, 192, 0.7)',
+                                    'rgba(153, 102, 255, 0.7)',
+                                    'rgba(255, 159, 64, 0.7)',
+                                    'rgba(0, 128, 0, 0.7)',
+                                    'rgba(255, 69, 0, 0.7)',
+                                ],
+                                borderColor: [
+                                    'rgba(255, 99, 132, 1)',
+                                    'rgba(54, 162, 235, 1)',
+                                    'rgba(255, 206, 86, 1)',
+                                    'rgba(75, 192, 192, 1)',
+                                    'rgba(153, 102, 255, 1)',
+                                    'rgba(255, 159, 64, 1)',
+                                    'rgba(0, 128, 0, 1)',
+                                    'rgba(255, 69, 0, 1)',
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    position: 'right',
+                                }
+                            },
+                            tooltips: {
+                                callbacks: {
+                                    label: function (tooltipItem, data) {
+                                        var dataset = data.datasets[tooltipItem.datasetIndex];
+                                        var total = dataset.data.reduce((prev, current) => prev + current, 0);
+                                        var currentValue = dataset.data[tooltipItem.index];
+                                        var percentage = Math.round((currentValue / total) * 100);
+                                        return currentValue + ' (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    });
+                })
+                .catch(error => console.error("Erreur lors du chargement des données :", error));
+        });
+    </script>
+
 {% endblock %}
