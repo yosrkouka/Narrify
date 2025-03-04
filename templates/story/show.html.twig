@@ -5,6 +5,15 @@
 {% block body %}
 <style>
 
+<style>
+    .like-btn.active, .dislike-btn.active {
+        background-color: #dc3545; /* Red for like */
+        color: white;
+    }
+    .dislike-btn.active {
+        background-color: #6c757d; /* Gray for dislike */
+    }
+</style>
 
 
 </style>
@@ -55,9 +64,17 @@
 
                         <!-- Boutons sous l'image -->
                         <div class="mt-3 text-center">
-                            <a href="#" class="btn btn-danger" style="padding: 8px 20px; border-radius: 5px;">
-                                <i class="fa fa-heart-o"></i> Favoris
-                            </a>
+        {% set liked = story.id in app.session.get('liked_stories', []) %}
+{% set disliked = story.id in app.session.get('disliked_stories', []) %}
+
+<a href="#" class="btn btn-danger like-btn {% if liked %}active{% endif %}" data-id="{{ story.id }}">
+    <i class="fa fa-heart"></i> <span class="like-count">{{ story.likes }}</span>
+</a>
+
+<a href="#" class="btn btn-secondary dislike-btn {% if disliked %}active{% endif %}" data-id="{{ story.id }}">
+    <i class="fa fa-thumbs-down"></i> <span class="dislike-count">{{ story.dislikes }}</span>
+</a>
+
                             {% if firstChapter %}
                                 <a href="{{ path('app_chapter_show', { id: firstChapter.id }) }}" class="btn btn-info" style="padding: 8px 20px; border-radius: 5px;">
                                     Commencer
@@ -268,6 +285,55 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".like-btn").forEach(button => {
+        button.addEventListener("click", function (event) {
+            event.preventDefault();
+            let storyId = this.getAttribute("data-id");
+            let dislikeBtn = document.querySelector(`.dislike-btn[data-id="${storyId}"]`);
+
+            fetch(`/story/${storyId}/like`, { method: "POST" })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.likes !== undefined) {
+                        this.querySelector(".like-count").textContent = data.likes;
+                    }
+                    if (data.dislikes !== undefined) {
+                        dislikeBtn.querySelector(".dislike-count").textContent = data.dislikes;
+                    }
+
+                    // Toggle button states
+                    this.classList.toggle("active");
+                    dislikeBtn.classList.remove("active");
+                });
+        });
+    });
+
+    document.querySelectorAll(".dislike-btn").forEach(button => {
+        button.addEventListener("click", function (event) {
+            event.preventDefault();
+            let storyId = this.getAttribute("data-id");
+            let likeBtn = document.querySelector(`.like-btn[data-id="${storyId}"]`);
+
+            fetch(`/story/${storyId}/dislike`, { method: "POST" })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.likes !== undefined) {
+                        likeBtn.querySelector(".like-count").textContent = data.likes;
+                    }
+                    if (data.dislikes !== undefined) {
+                        this.querySelector(".dislike-count").textContent = data.dislikes;
+                    }
+
+                    // Toggle button states
+                    this.classList.toggle("active");
+                    likeBtn.classList.remove("active");
+                });
+        });
+    });
+});
+
+
 
 
 

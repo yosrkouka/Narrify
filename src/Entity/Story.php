@@ -61,6 +61,35 @@ class Story
     #[ORM\OneToMany(targetEntity: Rating::class, mappedBy: 'story')]
     private Collection $ratings;
     
+    #[ORM\Column(type: 'integer')]
+private int $likes = 0;
+
+#[ORM\Column(type: 'integer')]
+private int $dislikes = 0;
+
+/* Getters and Setters */
+public function getLikes(): int
+{
+    return $this->likes;
+}
+
+public function setLikes(int $likes): self
+{
+    $this->likes = $likes;
+    return $this;
+}
+
+public function getDislikes(): int
+{
+    return $this->dislikes;
+}
+
+public function setDislikes(int $dislikes): self
+{
+    $this->dislikes = $dislikes;
+    return $this;
+}
+
 
     public function __construct()
     {
