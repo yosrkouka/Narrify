@@ -8,8 +8,9 @@
             You are connected as Reader.
         {% elseif role == 'ROLE_WRITER' %}
             You are connected as Writer.
-        {% else %}
+        {% elseif role == 'ROLE_READER' %}
             You are connected as ADMIN.
+        
         {% endif %}
     {% endfor %}
 {% else %}

@@ -77,7 +77,7 @@ final class ProduitController extends AbstractController
                 $email = new Email();
                 $email->from('benkhalifatasnim70@gmail.com')
                       ->subject('New Product Added: ' . $produit->getNom())
-                      ->to($user->getEMail())
+                      ->to($user->getEmail())
                       ->html(
                           '<div style="text-align: center;"><img src="' . $logoUrl . '" alt="Logo"></div><br>' 
                           . '<p>We are excited to inform you that a new product has been added to our store: ' . $produit->getNom() . '.</p>'
