@@ -5,9 +5,10 @@ use Twilio\Rest\Client;
 
 class SmsGenerator
 {
-    private $twilioAccountSid = 'ACe9d576f2879890efc753beeb35754017'; // Hardcoded SID
-    private $twilioAuthToken = '16500cb8745128f064c82f2b99a28f78'; // Hardcoded Auth Token
-    private $twilioPhoneNumber = '+15072003704'; // Hardcoded Phone Number
+    private $twilioAccountSid = 'ACcb49f482b1fc23d25c3eff7879a978ff'; // Hardcoded SID
+    private $twilioAuthToken = '1a8a5c02a350a8adc2a32a2b4725ae7b'; // Hardcoded Auth Token
+    private $twilioPhoneNumber = '+19302054538'; // Hardcoded Phone Number
+
 
     public function sendSms(string $toPhoneNumber, string $message): void
     {
