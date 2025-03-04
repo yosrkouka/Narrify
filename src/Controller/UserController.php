@@ -32,11 +32,13 @@ final class UserController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $selectedRole = $request->request->get('role', 'ROLE_READER'); // Défaut à ROLE_READER si vide
+            $user->setRoles([$selectedRole]);
             $entityManager->persist($user);
             $entityManager->flush();
             
 
-            return $this->redirectToRoute('app_user_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_login', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('user/new.html.twig', [

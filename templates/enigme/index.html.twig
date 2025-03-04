@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Liste des Énigmes {% endblock %}
+{% block title %}Liste des Énigmes{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -9,11 +9,11 @@
 
 {% block body %}
     <div class="container mt-4">
-        <h1 class="text-center" style="color:rgb(205, 200, 198);">Liste des Enigmes</h1>
+        <h1 class="text-center" style="color:rgb(205, 200, 198);">Liste des Énigmes</h1>
 
-        <!-- Bouton pour ajouter une nouvelle énigme -->
+        <!-- Champ de recherche -->
         <div class="text-center my-3">
-            <a href="{{ path('app_enigme_new') }}" class="btn btn-danger">Créer une nouvelle énigme</a>
+            <input type="text" id="searchInput" class="form-control" placeholder="Rechercher une énigme..." onkeyup="filterTable()">
         </div>
 
         <!-- Table des énigmes -->
@@ -24,18 +24,20 @@
                     <th>Description</th>
                     <th>Réponse</th>
                     <th>Difficulté</th>
-                    <th>Points</th>
+                    <th onclick="sortTableByPoints()" style="cursor: pointer;">Points ⬍</th>
+                    <th>Story ID</th>
                     <th>Actions</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="enigmeTable">
             {% for enigme in enigmes %}
                 <tr>
-                    <td style="color: #FFD700; font-weight: bold;">{{ enigme.id }}</td> <!-- Jaune -->
-            <td style="color:rgb(220, 222, 224);">{{ enigme.description }}</td> <!-- Bleu -->
-            <td style="color:rgb(215, 219, 215);">{{ enigme.reponseC }}</td> <!-- Vert -->
-            <td style="color:rgb(205, 204, 202);">{{ enigme.difficulte }}/5</td> <!-- Orange -->
-            <td style="color:rgb(212, 209, 210); font-weight: bold;">{{ enigme.points }}</td> <!-- Rouge -->
+                    <td style="color: #FFD700; font-weight: bold;">{{ enigme.id }}</td>
+                    <td style="color:rgb(220, 222, 224);">{{ enigme.description }}</td>
+                    <td style="color:rgb(215, 219, 215);">{{ enigme.reponseC }}</td>
+                    <td style="color:rgb(205, 204, 202);">{{ enigme.difficulte }}/5</td>
+                    <td style="color:rgb(212, 209, 210); font-weight: bold;">{{ enigme.points }}</td>
+                    <td style="color:rgb(215, 219, 215);">{{ enigme.story.id }}</td>
                     <td>
                         <a href="{{ path('app_enigme_show', {'id': enigme.id}) }}" class="btn btn-info btn-sm">Voir</a>
                         <a href="{{ path('app_enigme_edit', {'id': enigme.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
@@ -47,10 +49,99 @@
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="6" class="text-danger">Aucune énigme trouvée.</td>
+                    <td colspan="7" class="text-danger">Aucune énigme trouvée.</td>
                 </tr>
             {% endfor %}
             </tbody>
         </table>
+
+        <!-- Pagination -->
+        <div class="text-center my-3">
+            <button onclick="prevPage()" class="btn btn-secondary">Précédent</button>
+            <span id="pageNumber" class="mx-3" style="color: white;"></span>
+            <button onclick="nextPage()" class="btn btn-secondary">Suivant</button>
+        </div>
     </div>
+
+    <!-- Scripts pour la recherche, tri et pagination -->
+    <script>
+        let currentPage = 1;
+        let rowsPerPage = 5;
+        let sortAscending = true;
+
+        function filterTable() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let rows = document.querySelectorAll("#enigmeTable tr");
+
+            rows.forEach(row => {
+                let cells = row.getElementsByTagName("td");
+                let found = false;
+
+                for (let i = 0; i < cells.length - 1; i++) { // Exclure la colonne des actions
+                    if (cells[i].innerText.toLowerCase().includes(input)) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                row.style.display = found ? "" : "none";
+            });
+
+            currentPage = 1;
+            updatePagination();
+        }
+
+        function updatePagination() {
+            let rows = document.querySelectorAll("#enigmeTable tr");
+            let filteredRows = Array.from(rows).filter(row => row.style.display !== "none");
+
+            let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+            document.getElementById("pageNumber").innerText = `Page ${currentPage} / ${totalPages || 1}`;
+
+            filteredRows.forEach((row, index) => {
+                row.style.display = (index >= (currentPage - 1) * rowsPerPage && index < currentPage * rowsPerPage) ? "" : "none";
+            });
+
+            document.querySelector("button[onclick='prevPage()']").disabled = (currentPage === 1);
+            document.querySelector("button[onclick='nextPage()']").disabled = (currentPage >= totalPages);
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePagination();
+            }
+        }
+
+        function nextPage() {
+            let rows = document.querySelectorAll("#enigmeTable tr");
+            let filteredRows = Array.from(rows).filter(row => row.style.display !== "none");
+            let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePagination();
+            }
+        }
+
+        function sortTableByPoints() {
+            let table = document.getElementById("enigmeTable");
+            let rows = Array.from(table.getElementsByTagName("tr"));
+
+            rows.sort((rowA, rowB) => {
+                let pointsA = parseInt(rowA.cells[4].innerText) || 0; // Colonne des points
+                let pointsB = parseInt(rowB.cells[4].innerText) || 0;
+
+                return sortAscending ? pointsA - pointsB : pointsB - pointsA;
+            });
+
+            sortAscending = !sortAscending; // Alterner l'ordre du tri
+
+            // Réorganiser les lignes triées dans le tableau
+            rows.forEach(row => table.appendChild(row));
+        }
+
+        // Initialisation
+        window.onload = updatePagination;
+    </script>
 {% endblock %}

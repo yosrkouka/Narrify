@@ -36,7 +36,7 @@ final class EnigmeAdminController extends AbstractController
             $entityManager->flush();
             $this->addFlash('success', 'Énigme créée avec succès.');
 
-            return $this->redirectToRoute('app_enigme_admin');
+            return $this->redirectToRoute('app_enigme_admin_index');
         }
 
         return $this->render('enigme_admin/new.html.twig', [

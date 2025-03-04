@@ -1,0 +1,165 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Event{% endblock %}
+
+{% block body %}
+    <h1>Event</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ event.id }}</td>
+            </tr>
+            <tr>
+                <th>Titre</th>
+                <td>{{ event.titre }}</td>
+            </tr>
+            <tr>
+                <th>TypeEvenement</th>
+                <td>{{ event.typeEvenement }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ event.description }}</td>
+            </tr>
+            <tr>
+                <th>Date</th>
+                <td>{{ event.date ? event.date|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Lieu</th>
+                <td>{{ event.lieu }}</td>
+            </tr>
+            <tr>
+                <th>NbrParticipant</th>
+                <td>{{ event.nbrParticipant }}</td>
+            </tr>
+            <tr>
+                <th>Collect_objectif</th>
+                <td>{{ event.collectObjectif }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="action-buttons">
+        <a href="{{ path('app_event2_index') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour à la liste
+        </a>
+        <a href="{{ path('app_event2_edit', {'id': event.id}) }}" class="btn btn-primary">
+            <i class="fas fa-edit"></i> Modifier
+        </a>
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#donationModal">
+            <i class="fas fa-gift"></i> Faire un don
+        </button>
+        {{ include('event2/_delete_form.html.twig') }}
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="donationModal" tabindex="-1" aria-labelledby="donationModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content dark-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="donationModalLabel">Faire un don pour {{ event.titre }}</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="donation-form-container">
+                        {{ render(controller('App\\Controller\\DonationController::newModal', {'eventId': event.id})) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('donationModal');
+            const formContainer = document.getElementById('donation-form-container');
+            
+            // Gestionnaire de soumission du formulaire
+            modal.addEventListener('submit', function(e) {
+                if (e.target.id === 'donation-modal-form') {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(e.target);
+                    
+                    fetch(e.target.action, {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        formContainer.innerHTML = '';
+                        
+                        if (data.success) {
+                            // Succès
+                            formContainer.innerHTML = `
+                                <div class="alert alert-success">
+                                    <h5 class="alert-heading">Merci !</h5>
+                                    <p>${data.message}</p>
+                                    <hr>
+                                    <button type="button" class="btn btn-primary" onclick="location.reload()">
+                                        Actualiser la page
+                                    </button>
+                                </div>
+                            `;
+                        } else {
+                            // Échec
+                            let html = `
+                                <div class="alert alert-warning">
+                                    <h5 class="alert-heading">Information</h5>
+                                    <p>${data.message}</p>
+                                </div>
+                            `;
+                            
+                            // Ajouter les événements similaires si disponibles
+                            if (data.similarEvents && data.similarEvents.length > 0) {
+                                html += `
+                                    <div class="similar-events mt-4">
+                                        <h6 class="text-light mb-3">Événements similaires suggérés :</h6>
+                                        <div class="similar-events-list">
+                                            ${data.similarEvents.map(evt => `
+                                                <div class="similar-event-item mb-3">
+                                                    <div class="card bg-dark">
+                                                        <div class="card-body">
+                                                            <h6 class="card-title text-success">${evt.titre}</h6>
+                                                            <p class="card-text text-light">
+                                                                Type : ${evt.typeEvenement}<br>
+                                                                Objectif : ${evt.objectif}€<br>
+                                                                Reste à collecter : ${evt.remaining}€
+                                                            </p>
+                                                            <a href="/event2/${evt.id}" class="btn btn-outline-success btn-sm">
+                                                                Voir cet événement
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }
+                            
+                            formContainer.innerHTML = html;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Erreur:', error);
+                        formContainer.innerHTML = `
+                            <div class="alert alert-danger">
+                                <h5 class="alert-heading">Erreur</h5>
+                                <p>Une erreur est survenue lors du traitement de votre don. 
+                                   Veuillez réessayer plus tard.</p>
+                            </div>
+                        `;
+                    });
+                }
+            });
+        });
+    </script>
+{% endblock %}

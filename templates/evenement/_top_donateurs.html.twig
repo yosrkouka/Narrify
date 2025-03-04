@@ -1,0 +1,33 @@
+<div class="top-donateurs-container">
+    <h3 class="top-title">
+        <i class="fas fa-trophy"></i> Top 5 Donateurs
+    </h3>
+    {% if donations|length > 0 %}
+        <div class="donateurs-list">
+            {% for donation in donations %}
+                <div class="donateur-item {% if loop.first %}gold{% elseif loop.index == 2 %}silver{% elseif loop.index == 3 %}bronze{% endif %}">
+                    <div class="rank">
+                        {% if loop.first %}
+                            🥇
+                        {% elseif loop.index == 2 %}
+                            🥈
+                        {% elseif loop.index == 3 %}
+                            🥉
+                        {% else %}
+                            #{{ loop.index }}
+                        {% endif %}
+                    </div>
+                    <div class="donation-info">
+                        <span class="montant">{{ donation.montant|number_format(2, ',', ' ') }} €</span>
+                        <span class="date">{{ donation.dateDon|date('d/m/Y') }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-donations">
+            <i class="fas fa-info-circle"></i>
+            <p>Aucun don n'a encore été effectué</p>
+        </div>
+    {% endif %}
+</div> 

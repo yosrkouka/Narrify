@@ -30,10 +30,18 @@
                         <h3>Inscription</h3>
                         
 
-             {{ form_start(form, {'attr':{'novalidate' : 'novalidate'}}) }}
+               {{ form_start(form, { attr: { 'class': 'form-horizontal', 'novalidate': 'novalidate' } }) }}
 
-
-    <button type="submit" class="site-btn">S'inscrire</button>
+{% for field in form %}
+            <div class="form-group row mb-3">
+                {{ form_label(field, null, {'label_attr': {'class': 'col-sm-3 col-form-label'}}) }}
+                <div class="col-sm-9">
+                    {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(field) }}
+                </div>
+            </div>
+        {% endfor %}
+    <button type="submit" class="btn btn-primary">S'inscrire</button>
 {{ form_end(form) }}
                     </div>
                 </div>

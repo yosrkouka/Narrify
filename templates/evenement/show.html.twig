@@ -1,0 +1,292 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ evenement.titre }} - Détails{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/evenement.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="page-container">
+        <div class="event-header">
+            <div class="event-header-content">
+                <h1 class="event-title">{{ evenement.titre }}</h1>
+                <p class="event-type">{{ evenement.typeEvenement }}</p>
+            </div>
+            <div class="event-actions">
+                <a href="{{ path('app_evenement_edit', {'id': evenement.id}) }}" class="action-button edit">
+                    <i class="fas fa-edit"></i> Modifier
+                </a>
+                <button type="button" class="action-button donate" data-bs-toggle="modal" data-bs-target="#donationModal">
+                    <i class="fas fa-heart"></i> Faire un don
+                </button>
+                {{ include('evenement/_delete_form.html.twig', {'event': evenement}) }}
+            </div>
+        </div>
+
+        <div class="event-details-container">
+            <div class="event-main-info">
+                <div class="event-description-card">
+                    <h3><i class="fas fa-info-circle"></i> À propos de l'événement</h3>
+                    <div class="event-description">
+                        {{ evenement.description }}
+                    </div>
+                </div>
+
+                <div class="event-stats-card">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div class="info-content">
+                                <span class="info-label">Date</span>
+                                <span class="info-value">{{ evenement.date|date('d/m/Y H:i') }}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info-content">
+                                <span class="info-label">Lieu</span>
+                                <span class="info-value">
+                                    <a href="#" class="lieu-link" data-lieu="{{ evenement.lieu }}">
+                                        {{ evenement.lieu }}
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fas fa-users"></i>
+                            <div class="info-content">
+                                <span class="info-label">Participants</span>
+                                <span class="info-value">{{ evenement.nbrParticipant }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="donation-section">
+                <div class="donation-progress">
+                    <div class="donation-header">
+                        <h3><i class="fas fa-chart-line"></i> Progression des dons</h3>
+                        <div class="donation-amounts">
+                            <span class="current-amount">{{ evenement.totalDonations|number_format(2, ',', ' ') }} €</span>
+                            <span class="amount-separator">/</span>
+                            <span class="target-amount">{{ evenement.collectObjectif|number_format(2, ',', ' ') }} €</span>
+                        </div>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" 
+                             role="progressbar" 
+                             style="width: {{ evenement.donationProgress }}%"
+                             aria-valuenow="{{ evenement.totalDonations }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="{{ evenement.collectObjectif }}">
+                            <span class="progress-text">{{ evenement.donationProgress|number_format(1, ',', ' ') }}%</span>
+                        </div>
+                    </div>
+                </div>
+
+                {% if evenement.donations is not empty %}
+                    <div class="donations-list">
+                        <h3><i class="fas fa-gift"></i> Dons reçus</h3>
+                        <div class="donations-grid">
+                            {% for donation in evenement.donations %}
+                                <div class="donation-card">
+                                    <div class="donation-icon">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <div class="donation-details">
+                                        <span class="donation-id">Don #{{ donation.id }}</span>
+                                        <span class="donation-date">{{ donation.dateDon|date('d/m/Y') }}</span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <a href="{{ path('app_evenement_index') }}" class="back-link">
+                <i class="fas fa-arrow-left"></i> Retour à la liste
+            </a>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="donationModal" tabindex="-1" aria-labelledby="donationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="donationModalLabel">Faire un don</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="donationForm" method="POST" action="{{ path('app_donation_charge', {'eventId': evenement.id}) }}">
+                        <div class="mb-3">
+                            <label for="amount" class="form-label">Montant du don</label>
+                            <input type="number" class="form-control" id="amount" name="amount" required min="1">
+                        </div>
+                        <div class="mb-3">
+                            <label for="card-element">Informations de carte</label>
+                            <div id="card-element"></div>
+                            <div id="card-errors" role="alert"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Confirmer le don</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update the modal structure -->
+    <div id="mapModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="map" style="height: 400px;"></div>
+            <div id="qrcode-container" class="qrcode-container">
+                <h3>
+                    <i class="fas fa-qrcode"></i>
+                    Scanner pour ouvrir sur votre téléphone
+                </h3>
+                <div id="qrcode"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add these scripts before the closing </body> tag -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <script>
+        // Get the modal
+        var modal = document.getElementById("mapModal");
+        var mapDiv = document.getElementById("map");
+        var span = document.getElementsByClassName("close")[0];
+        var map = null;
+
+        // Add click event to the lieu element
+        document.querySelector('.lieu-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            var lieu = this.getAttribute('data-lieu');
+            showMap(lieu);
+        });
+
+        function showMap(address) {
+            modal.style.display = "block";
+            
+            // Initialize map if not already done
+            if (!map) {
+                map = L.map('map').setView([46.227638, 2.213749], 5); // Center of France
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(map);
+            }
+
+            // Clear existing markers
+            map.eachLayer((layer) => {
+                if (layer instanceof L.Marker) {
+                    map.removeLayer(layer);
+                }
+            });
+
+            // Geocode the address using Nominatim
+            fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        const lat = parseFloat(data[0].lat);
+                        const lon = parseFloat(data[0].lon);
+                        map.setView([lat, lon], 15);
+                        L.marker([lat, lon]).addTo(map);
+
+                        // Generate Google Maps URL
+                        const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+                        
+                        // Clear existing QR code
+                        const qrcodeDiv = document.getElementById('qrcode');
+                        qrcodeDiv.innerHTML = '';
+
+                        // Generate new QR code
+                        new QRCode(qrcodeDiv, {
+                            text: googleMapsUrl,
+                            width: 200,
+                            height: 200,
+                            colorDark: "#000000",
+                            colorLight: "#ffffff",
+                            correctLevel: QRCode.CorrectLevel.H
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error geocoding address:', error);
+                });
+        }
+
+        // Close modal
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        var stripe = Stripe('pk_test_51QyKMrRsJkqv4O4PYzTM14ekQcCt2gWqbD7qBrv0FRqv7kkcyt70x1ixRPPpQPZHxQWTi4xT6z38PKHKBbbuJuyQ00IP18QZUb');
+        var elements = stripe.elements();
+        var cardElement = elements.create('card');
+        cardElement.mount('#card-element');
+
+        var form = document.getElementById('donationForm');
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            stripe.createToken(cardElement).then(function(result) {
+                if (result.error) {
+                    // Show error in #card-errors
+                    document.getElementById('card-errors').textContent = result.error.message;
+                } else {
+                    // Send the token to your server
+                    var hiddenInput = document.createElement('input');
+                    hiddenInput.setAttribute('type', 'hidden');
+                    hiddenInput.setAttribute('name', 'stripeToken');
+                    hiddenInput.setAttribute('value', result.token.id);
+                    form.appendChild(hiddenInput);
+
+                    // Submit the form
+                    form.submit();
+                }
+            });
+        });
+    </script>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const donationForm = document.querySelector('#donation-modal-form');
+            if (donationForm) {
+                donationForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    fetch(this.action, {
+                        method: 'POST',
+                        body: new FormData(this)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            location.reload();
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+{% endblock %}

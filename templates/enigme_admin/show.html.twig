@@ -26,9 +26,9 @@
     <strong>Difficulté:</strong>
     {% for i in 1..5 %}
         {% if i <= enigme.difficulte %}
-            <i class="fas fa-star" style="color: rgb(255, 0, 0);"></i> {# Étoiles remplies en rouge #}
+            <i class="fa fa-star" style="color: rgb(255, 0, 0);"></i> {# Étoiles remplies en rouge #}
         {% else %}
-            <i class="far fa-star" style="color: lightgray;"></i> {# Étoiles vides en gris clair #}
+            <i class="fa fa-star" style="color: lightgray;"></i> {# Étoiles vides en gris clair #}
         {% endif %}
     {% endfor %}
 </p>

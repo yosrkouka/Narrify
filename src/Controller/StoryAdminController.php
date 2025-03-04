@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
-
+use App\Service\NotificationService;
 
 #[Route('/story/admin')]
 final class StoryAdminController extends AbstractController
@@ -26,7 +26,7 @@ final class StoryAdminController extends AbstractController
     }
 
     #[Route('/new', name: 'app_admin_story_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager, ValidatorInterface $validator): Response
+    public function new(Request $request, EntityManagerInterface $entityManager, ValidatorInterface $validator, NotificationService $pusherService): Response
     {
         $story = new Story();
         $form = $this->createForm(StoryType::class, $story);
@@ -37,8 +37,8 @@ final class StoryAdminController extends AbstractController
             $story->setPublishDate(new \DateTime()); // Automatically set publish date
             $entityManager->persist($story);
             $entityManager->flush();
-
-            return $this->redirectToRoute('app_admin_story_index');
+            $pusherService->sendNotification($story);
+            return $this->redirectToRoute('app_story_admin');
         }
 
         return $this->render('story_admin/new.html.twig', [
@@ -46,6 +46,7 @@ final class StoryAdminController extends AbstractController
             'errors' => $errors
         ]);
     }
+    
 
     #[Route('/{id}', name: 'app_admin_story_show', methods: ['GET'])]
     public function show(Story $story,ChapterRepository $chapterRepository): Response
@@ -65,7 +66,7 @@ final class StoryAdminController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
-            return $this->redirectToRoute('app_admin_story_index');
+            return $this->redirectToRoute('app_story_admin');
         }
 
         return $this->render('story_admin/edit.html.twig', [
@@ -82,6 +83,7 @@ final class StoryAdminController extends AbstractController
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_admin_story_index');
+        return $this->redirectToRoute('app_story_admin');
     }
+ 
 }

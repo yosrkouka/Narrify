@@ -4,7 +4,35 @@
 {% block body %}
     <h1>Create new Produit</h1>
 
-    {{ include('produit/_form.html.twig') }}
+    <h1 style="color: white;">Ajouter produit</h1>
 
-    <a href="{{ path('app_produit_index') }}">back to list</a>
+    
+
+   
+      <div class="container mt-4">
+        <h2>Produit</h2>
+
+        {# Display validation errors if any #}
+      
+
+        {# Story Creation Form #}
+         {{ form_start(form, { 'attr': {'class': 'form-horizontal', 'novalidate': 'novalidate'} }) }}
+
+        {% for field in form %}
+            <div class="form-group row mb-3">
+                {{ form_label(field, null, {'label_attr': {'class': 'col-sm-3 col-form-label'}}) }}
+                <div class="col-sm-9">
+                    {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(field) }}
+                </div>
+            </div>
+        {% endfor %}
+        
+ 
+  <button type="submit" class="btn btn-primary mt-3">Ajouter</button>
+    <a href="{{ path('app_produit_index') }}" class="btn btn-secondary" style="color: white;">voir list</a>
+     
+
+        {{ form_end(form) }}
+    </div>
 {% endblock %}

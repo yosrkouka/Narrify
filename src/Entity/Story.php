@@ -52,9 +52,25 @@ class Story
    
     private Collection $chapters;
 
+
+    #[ORM\OneToOne(mappedBy: 'story', cascade: ['persist', 'remove'])]
+    private ?Enigme $enigme = null;
+
+    #[ORM\ManyToOne(inversedBy: 'stories')]
+    private ?User $creator = null;
+
+    /**
+     * @var Collection<int, Rating>
+     */
+    #[ORM\OneToMany(targetEntity: Rating::class, mappedBy: 'story')]
+    private Collection $ratings;
+    
+
+
     public function __construct()
     {
         $this->chapters = new ArrayCollection();
+        $this->ratings = new ArrayCollection();
      
     }
     
@@ -181,6 +197,66 @@ class Story
                 $chapter->setStory(null);
             }
         }
+
+        return $this;
+    }
+
+
+    public function getEnigme(): ?Enigme
+    {
+        return $this->enigme;
+    }
+
+    public function setEnigme(Enigme $enigme): static
+    {
+        // set the owning side of the relation if necessary
+        if ($enigme->getStory() !== $this) {
+            $enigme->setStory($this);
+        }
+
+        $this->enigme = $enigme;
+        return $this;
+    }
+
+    public function getCreator(): ?User
+    {
+        return $this->creator;
+    }
+
+    public function setCreator(?User $creator): static
+    {
+        $this->creator = $creator;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Rating>
+     */
+    public function getRatings(): Collection
+    {
+        return $this->ratings;
+    }
+
+    public function addRating(Rating $rating): static
+    {
+        if (!$this->ratings->contains($rating)) {
+            $this->ratings->add($rating);
+            $rating->setStory($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRating(Rating $rating): static
+    {
+        if ($this->ratings->removeElement($rating)) {
+            // set the owning side to null (unless already changed)
+            if ($rating->getStory() === $this) {
+                $rating->setStory(null);
+            }
+        }
+
 
         return $this;
     }

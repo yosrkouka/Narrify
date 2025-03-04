@@ -2,9 +2,27 @@
 
 {% block body %}
 <!-- Hero Section Begin -->
+{% if roles is not empty %}
+    {% for role in roles %}
+        {% if role == 'ROLE_READER' %}
+            You are connected as Reader.
+        {% elseif role == 'ROLE_WRITER' %}
+            You are connected as Writer.
+        {% else %}
+            You are connected as ADMIN.
+        {% endif %}
+    {% endfor %}
+{% else %}
+    You are not logged in.
+{% endif %}
 <section class="hero">
     <div class="container">
+
         <div class="hero__slider owl-carousel">
+
+
+
+
             {% for story in stories %}
                 <div class="hero__items set-bg" data-setbg="{{ asset('img/hero/' ~ story.coverPhoto) }}">
                     <div class="row">
@@ -101,5 +119,15 @@
     </div>
 </section>
 <!-- Trending Now Section End -->
+    <script>
+  const beamsClient = new PusherPushNotifications.Client({
+    instanceId: '2fc47125-457a-41f1-82c2-9e44c2993fd0',
+  });
+
+  beamsClient.start()
+    .then(() => beamsClient.addDeviceInterest('hello'))
+    .then(() => console.log('Successfully registered and subscribed!'))
+    .catch(console.error);
+</script>
 
 {% endblock %}

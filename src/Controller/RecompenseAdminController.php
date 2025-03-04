@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Controller;
-
+use Dompdf\Dompdf;
 use App\Entity\Recompense;
 use App\Form\RecompenseType;
 use App\Repository\RecompenseRepository;
@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Dompdf\Options;
 
 final class RecompenseAdminController extends AbstractController
 {
@@ -36,7 +37,7 @@ final class RecompenseAdminController extends AbstractController
             $entityManager->flush();
             $this->addFlash('success', 'Récompense créée avec succès.');
 
-            return $this->redirectToRoute('app_recompense_admin');
+            return $this->redirectToRoute('app_recompense_admin_index');
         }
 
         return $this->render('recompense_admin/new.html.twig', [
@@ -61,7 +62,7 @@ final class RecompenseAdminController extends AbstractController
             $entityManager->flush();
             $this->addFlash('success', 'Récompense mise à jour avec succès.');
 
-            return $this->redirectToRoute('app_recompense_admin');
+            return $this->redirectToRoute('app_recompense_admin_index');
         }
 
         return $this->render('recompense_admin/edit.html.twig', [
@@ -80,6 +81,42 @@ final class RecompenseAdminController extends AbstractController
             $this->addFlash('success', 'Récompense supprimée avec succès.');
         }
 
-        return $this->redirectToRoute('app_recompense_admin');
+        return $this->redirectToRoute('app_recompense_admin_index');
     }
+
+    #[Route('/recompense/admin/{id}/pdf', name: 'app_recompense_admin_pdf')]
+public function pdf($id, EntityManagerInterface $entityManager): Response
+{
+    // Récupérer la récompense
+    $recompense = $entityManager->getRepository(Recompense::class)->find($id);
+
+    if (!$recompense) {
+        throw $this->createNotFoundException('Récompense non trouvée.');
+    }
+
+    // Initialiser DomPDF avec des options
+    $pdfOptions = new Options();
+    $pdfOptions->set('defaultFont', 'Arial');
+
+    $dompdf = new Dompdf($pdfOptions);
+
+    // Générer le HTML pour le PDF
+    $html = $this->renderView('recompense_admin/pdf.html.twig', [
+        'recompense' => $recompense,
+    ]);
+
+    // Charger et générer le PDF
+    $dompdf->loadHtml($html);
+    $dompdf->setPaper('A4', 'portrait');
+    $dompdf->render();
+
+    // Retourner la réponse avec le PDF
+    return new Response($dompdf->output(), 200, [
+        'Content-Type' => 'application/pdf',
+        'Content-Disposition' => 'inline; filename="recompense-' . $recompense->getId() . '.pdf"',
+    ]);
 }
+    
+}
+    
+

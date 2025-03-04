@@ -1,0 +1,182 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}AI Generated Chapter{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ asset('css/storychapter.css') }}">
+    <style>
+        
+
+
+
+.pagination-controls {
+    display: flex;
+    justify-content: center; /* Center the buttons */
+    align-items: center;     /* Align items vertically */
+    margin-top: 20px;        /* Add space above the buttons */
+}
+
+.arrow-button {
+    padding: 10px;
+    font-size: 18px;
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.arrow-button:disabled {
+    color: gray;
+    cursor: not-allowed;
+}
+.custom-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #f8a5c2, #f0f0f0);
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+    background: linear-gradient(135deg, #f0f0f0, #f8a5c2);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.custom-btn i {
+    margin-right: 10px;
+}
+
+.custom-btn:focus {
+    outline: none;
+}
+
+
+
+    </style>
+{% endblock %}
+
+{% block body %}
+<script src="https://code.responsivevoice.org/responsivevoice.js?key=iwoCNxah"></script>
+<script>
+    // Define the number of characters per page
+    const charactersPerPage = 1000;
+    let currentPage = 1;
+    let aiChapter = `{{ aiChapter|raw }}`;  // Entire AI-generated content
+
+    // Function to display content for the current page
+    function displayChapterPage() {
+        const totalPages = Math.ceil(aiChapter.length / charactersPerPage);
+        const startIndex = (currentPage - 1) * charactersPerPage;
+        const endIndex = Math.min(startIndex + charactersPerPage, aiChapter.length);
+
+        // Extract the content for the current page
+        const currentContent = aiChapter.slice(startIndex, endIndex);
+
+        // Display the content in the chapterContent element
+        document.getElementById("chapterContent").textContent = currentContent;
+
+        // Update the page number display
+        document.getElementById("pageNumber").textContent = `Page ${currentPage} of ${totalPages}`;
+
+        // Enable/Disable buttons based on current page
+        document.getElementById("prevButton").disabled = currentPage === 1;
+        document.getElementById("nextButton").disabled = currentPage === totalPages;
+    }
+
+    // Function to go to the next page
+    function nextPage() {
+        currentPage++;
+        displayChapterPage();
+    }
+
+    // Function to go to the previous page
+    function prevPage() {
+        currentPage--;
+        displayChapterPage();
+    }
+
+    // Initially display the first page
+    window.onload = function() {
+        displayChapterPage();
+    };
+</script>
+
+<!-- Breadcrumb Navigation -->
+<div class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__links">
+                    <a href="./index.html"><i class="fa fa-home"></i> Home</a>
+                    <a href="./categories.html">Categories</a>
+                    <a href="#">{{ story.genre }}</a>
+                    <span>{{ story.title }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Generated Chapter Content -->
+<section class="anime-details spad" style="color:white;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="">
+                    <!-- Left Page (Story Cover) -->
+                    <div class="" style="background-image: url('{{ asset('img/hero/' ~ story.coverPhoto) }}');">
+                        <h2>{{ story.title }}</h2>
+                        <p>{{ story.description }}</p>
+                        <p class="author">By {{ story.author }}</p>
+                    </div>
+                    <a href="{{ path('app_chapter_show', {id: chapter.id}) }}" class=" custom-btn ">
+                        &#8592; Retour au chapitre
+                    </a>
+                    <!-- Center Content (AI Generated Chapter) -->
+                    <div style="margin: 0 auto 250px auto; padding: 50px; max-width: 800px; height:200px;">
+                        <div class="d-flex justify-content-end">
+                            <button onclick="readChapter()" class="btn btn-info d-flex align-items-center">
+                                <i class="fas fa-volume-up mr-2"></i> Lire
+                            </button>
+                        </div>
+
+                        <h2 style="text-align:center; margin-bottom:20px">Généré par AI ✨</h2>
+
+                        <!-- Chapter Content -->
+                        <p style="color:white;" id="chapterContent"></p>
+
+                        <!-- Page Number Display -->
+                        
+                    </div>
+                </div>
+
+                <!-- AI Chapter Generation Link -->
+                <div>
+                <p id="pageNumber" style="color:white; text-align:center;"></p>
+                        <!-- Pagination Controls with Arrow Buttons -->
+                        <div class="pagination-controls" style="display: flex; justify-content: center; margin-top: 20px;">
+    <button id="prevButton" class="arrow-button" onclick="prevPage()" aria-label="Previous Page" disabled>
+        &#8592; <!-- Left arrow -->
+    </button>
+    <button id="nextButton" class="arrow-button" onclick="nextPage()" aria-label="Next Page">
+        &#8594; <!-- Right arrow -->
+    </button>
+</div>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
