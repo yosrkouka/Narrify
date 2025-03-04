@@ -40,4 +40,12 @@ class PostRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+public function findAllOrderedByPopularity(): array
+{
+    return $this->createQueryBuilder('p')
+        ->orderBy('p.rating', 'DESC') // Trier par note moyenne (étoiles)
+        ->addOrderBy('p.likes', 'DESC') // Ensuite par nombre de likes
+        ->getQuery()
+        ->getResult();
+}
 }

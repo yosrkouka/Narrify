@@ -4,9 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-
-    "content-hash": "5cd1b5e2b50c9ba337d5e0ca09b49dad",
-
+    "content-hash": "67548cfc028472829c37dfaa9e192188",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2478,6 +2476,7 @@
             "time": "2024-07-18T11:15:46+00:00"
         },
         {
+
             "name": "knplabs/knp-components",
             "version": "v5.1.0",
             "source": {
@@ -3016,6 +3015,7 @@
             "time": "2024-03-31T07:05:07+00:00"
         },
         {
+
             "name": "monolog/monolog",
             "version": "3.8.1",
             "source": {
@@ -4003,6 +4003,7 @@
             "time": "2024-09-11T13:17:53+00:00"
         },
         {
+
             "name": "psr/simple-cache",
             "version": "3.0.0",
             "source": {
@@ -4115,6 +4116,7 @@
             "time": "2025-01-06T10:56:20+00:00"
         },
         {
+
             "name": "ralouphie/getallheaders",
             "version": "3.0.3",
             "source": {
@@ -4159,6 +4161,7 @@
             "time": "2019-03-08T08:55:37+00:00"
         },
         {
+
             "name": "sabberworm/php-css-parser",
             "version": "v8.7.0",
             "source": {
@@ -4453,6 +4456,7 @@
             "time": "2025-02-24T22:35:29+00:00"
         },
         {
+
             "name": "symfony/asset",
             "version": "v7.1.6",
             "source": {
@@ -12483,7 +12487,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
@@ -12491,6 +12495,6 @@
         "ext-ctype": "*",
         "ext-iconv": "*"
     },
-    "platform-dev": {},
+    "platform-dev": [],
     "plugin-api-version": "2.6.0"
 }
