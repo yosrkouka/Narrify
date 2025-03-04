@@ -26,8 +26,11 @@
     </div>
  
 
+
     <!-- Section des détails de l'anime -->
     <section class="anime-details spad">
+    <!-- Vérifier si l'énigme existe déjà et afficher le message d'avertissement -->
+
         <div class="container">
             <div class="anime__details__content">
                 <div class="row">
@@ -51,6 +54,24 @@
                             <div class="view" style="position: absolute; bottom: 10px; right: 10px; color: white;">
                                 <i class="fa fa-eye"></i> 9141
                             </div>
+                            
+                         
+<!-- Affichage d'une alerte si l'histoire contient déjà une énigme -->
+
+
+<!-- Bouton d'ajout d'énigme avec badge -->
+<a class="btn btn-primary position-relative {% if story.enigme is not empty %}disabled{% endif %}" 
+   href="{{ path('app_enigme_new', { story_id: story.id }) }}"
+   {% if story.enigme is not empty %}aria-disabled="true" role="button" tabindex="-1"{% endif %}>
+    <i class="fa fa-plus"></i> Énigme
+    {% if story.enigme is not empty %}
+        <span class="badge bg-danger position-absolute top-0 start-100 translate-middle p-2 rounded-circle">
+            <i class="fa fa-check"></i>
+        </span>
+    {% endif %}
+</a>
+
+                    
                         </div>
 
                         <!-- Boutons sous l'image -->
@@ -58,6 +79,9 @@
                             <a href="#" class="btn btn-danger" style="padding: 8px 20px; border-radius: 5px;">
                                 <i class="fa fa-heart-o"></i> Favoris
                             </a>
+
+
+
                             {% if firstChapter %}
                                 <a href="{{ path('app_chapter_show', { id: firstChapter.id }) }}" class="btn btn-info" style="padding: 8px 20px; border-radius: 5px;">
                                     Commencer
@@ -66,6 +90,12 @@
                                 <p class="mt-2 text-muted">Aucun chapitre disponible pour cette histoire.</p>
                             {% endif %}
                         </div>
+                        
+                        {% if story.enigme is not empty %}
+    <div class="alert alert-warning mt-3" role="alert" style="border-radius: 10px;">
+        Cette histoire contient déjà une énigme.
+    </div>
+{% endif %}
                         <br><br>
                         <!-- Informations supplémentaires -->
                         <div class="anime__details__widget">
@@ -138,6 +168,7 @@
                         <!-- Section des chapitres -->
                         <div class="chapter-section mt-4">
                             <h4>.</h4>
+
                             {% for chapter in chapters %}
                                 <div class="chapter-box">
                                     <span>Chapitre {{ loop.index }}</span>
@@ -185,6 +216,7 @@
         <button><a href="{{ path('app_story_index') }}">Retour à la liste</a></button>
         <button><a href="{{ path('app_story_edit', {'id': story.id}) }}">Modifier</a></button>
     </div>
+
     
 <!-- Modal for rating -->
 
@@ -273,6 +305,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 </script>
+
 
 
 

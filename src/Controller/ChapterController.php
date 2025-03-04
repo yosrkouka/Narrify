@@ -12,6 +12,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use App\Service\HuggingFaceAI;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use App\Entity\Enigme;
+use App\Repository\EnigmeRepository;
+
 #[Route('/chapter')]
 final class ChapterController extends AbstractController
 {
@@ -174,6 +177,15 @@ public function viewContent(Chapter $chapter): Response
         'content' => nl2br(htmlspecialchars($content)), // Preserve formatting
     ]);
 }
-    
 
+private $entityManager;
+
+    // Injection de EntityManagerInterface dans le constructeur
+    public function __construct(EntityManagerInterface $entityManager)
+    {
+        $this->entityManager = $entityManager;
+    }
+
+
+ 
 }

@@ -39,6 +39,7 @@
     </div>
 </div>
 
+
 <!-- Chapter Content -->
 <section class="anime-details spad" style="color:white;">
     <div class="container">
@@ -118,6 +119,60 @@
 
                         {% endif %}
                     {% endif %}
+{% if chapter.id==lastChapter.id %}
+
+    <div class="text-center">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#enigmeModal">
+            Résoudre l'énigme
+        </button>
+    </div>
+
+    <!-- Modal Bootstrap -->
+    <div class="modal fade" id="enigmeModal" tabindex="-1" aria-labelledby="enigmeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="enigmeModalLabel">Énigme à résoudre</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 class="text-dark">Résolvez cette énigme pour gagner une récompense !</h4>
+                    <input type="text" id="reponse_utilisateur" class="form-control mt-3" placeholder="Votre réponse">
+                    <p id="tentative-info" class="text-danger mt-2"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-success" onclick="verifierReponse('{{ story.enigme.reponseC }}')">Valider</button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+
+    <!-- Chapter Content -->
+
+
+            <!-- Reviews Section -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="anime__details__review">
+                        <div class="section-title">
+                            <h5>Reviews</h5>
+                        </div>
+                    </div>
+
+                    <!-- Comment Section -->
+                    <div class="anime__details__form">
+                        <div class="section-title">
+                            <h5>Your Comment</h5>
+                        </div>
+                        <form action="#">
+                            <textarea placeholder="Your Comment"></textarea>
+                            <button type="submit"><i class="fa fa-location-arrow"></i> Review</button>
+                        </form>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -162,4 +217,68 @@
         tooltip.style.opacity = "0";
     }
 </script>
+
+ {% set chaptersWithHint = [2, 4, 6, 8, 10, 12, 14, 16] %} 
+
+{% if chapter.tag in chaptersWithHint %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Indice trouvé !',
+                text: 'Ce chapitre contient un indice pour résoudre l\'énigme finale. 🔍',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 4000,
+                timerProgressBar: true
+            });
+        });
+    </script>
+{% endif %}
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+   <script>
+    let tentatives = 0;
+    const maxTentatives = 2;
+
+    function verifierReponse(reponseCorrecte) {
+        let inputElement = document.getElementById("reponse_utilisateur");
+        let tentativeInfo = document.getElementById("tentative-info");
+        let reponseUtilisateur = inputElement.value.trim().toLowerCase();
+
+        if (reponseUtilisateur === reponseCorrecte.toLowerCase()) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Bravo !',
+                text: 'Félicitations, vous avez gagné une récompense ! 🎉'
+            }).then(() => {
+                location.reload();
+            });
+        } else {
+            tentatives++;
+            if (tentatives >= maxTentatives) {
+                inputElement.disabled = true;
+                tentativeInfo.textContent = "Vous avez épuisé vos tentatives ! 😞";
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Échec',
+                    text: 'Vous ne pouvez plus tenter cette énigme !',
+                });
+            } else {
+                tentativeInfo.textContent = `Tentative ${tentatives}/${maxTentatives}`;
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Mauvaise réponse',
+                    text: `Essayez encore ! (${tentatives}/${maxTentatives})`
+                });
+            }
+        }
+    }
+</script>
+
+
+
 {% endblock %}

@@ -52,6 +52,10 @@ class Story
    
     private Collection $chapters;
 
+
+    #[ORM\OneToOne(mappedBy: 'story', cascade: ['persist', 'remove'])]
+    private ?Enigme $enigme = null;
+
     #[ORM\ManyToOne(inversedBy: 'stories')]
     private ?User $creator = null;
 
@@ -61,6 +65,7 @@ class Story
     #[ORM\OneToMany(targetEntity: Rating::class, mappedBy: 'story')]
     private Collection $ratings;
     
+
 
     public function __construct()
     {
@@ -196,6 +201,23 @@ class Story
         return $this;
     }
 
+
+    public function getEnigme(): ?Enigme
+    {
+        return $this->enigme;
+    }
+
+    public function setEnigme(Enigme $enigme): static
+    {
+        // set the owning side of the relation if necessary
+        if ($enigme->getStory() !== $this) {
+            $enigme->setStory($this);
+        }
+
+        $this->enigme = $enigme;
+        return $this;
+    }
+
     public function getCreator(): ?User
     {
         return $this->creator;
@@ -234,6 +256,7 @@ class Story
                 $rating->setStory(null);
             }
         }
+
 
         return $this;
     }

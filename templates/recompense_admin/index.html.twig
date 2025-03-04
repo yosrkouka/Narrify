@@ -6,36 +6,53 @@
     <div class="container mt-5">
         <h1 class="text-center text-light">Liste des Récompenses</h1>
 
+        <!-- Formulaire de recherche -->
+        <form class="mb-4">
+            <div class="input-group">
+                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..." onkeyup="searchTable()">
+            </div>
+        </form>
+
         <div class="table-responsive mt-4">
-            <table class="table table-dark table-hover">
+            <table class="table table-dark table-hover" id="recompenseTable">
                 <thead class="thead-light">
                     <tr>
                         <th>Id</th>
                         <th>Type de Récompense</th>
-                        <th>Date d'Expiration</th>
+                        <th onclick="sortTableByDate()" style="cursor: pointer;">
+                            Date d'Expiration <i class="fas fa-sort"></i>
+                        </th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for recompense in recompenses %}
-                        <tr>
-                            <td>{{ recompense.id }}</td>
-                            <td>{{ recompense.typeRecompense }}</td>
-                            <td>{{ recompense.dateExpiration ? recompense.dateExpiration|date('Y-m-d H:i') : 'Non définie' }}</td>
-                            <td>
-                                <a href="{{ path('app_recompense_admin_show', {'id': recompense.id}) }}" class="btn btn-info btn-sm">Voir</a>
-                                <a href="{{ path('app_recompense_admin_edit', {'id': recompense.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
-                                <form method="post" action="{{ path('app_recompense_admin_delete', {'id': recompense.id}) }}" 
-                                      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette récompense ?');" 
-                                      style="display: inline;">
-                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ recompense.id) }}">
-                                    <button type="submit" class="btn btn-danger btn-sm">
-                                        <i class="fas fa-trash"></i> Supprimer
-                                    </button>
-                                </form>
-                            </td>
-                        </tr>
-                    {% else %}
+    <tr>
+        <td>{{ recompense.id }}</td>
+        <td>{{ recompense.typeRecompense }}</td>
+        <td data-date="{{ recompense.dateExpiration ? recompense.dateExpiration|date('Y-m-d H:i') : '' }}">
+            {{ recompense.dateExpiration ? recompense.dateExpiration|date('Y-m-d H:i') : 'Non définie' }}
+        </td>
+        <td>
+            <a href="{{ path('app_recompense_show', {'id': recompense.id}) }}" class="btn btn-info btn-sm">Voir</a>
+            <a href="{{ path('app_recompense_edit', {'id': recompense.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+            
+            <form method="post" action="{{ path('app_recompense_delete', {'id': recompense.id}) }}" 
+                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette récompense ?');" 
+                  style="display: inline;">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ recompense.id) }}">
+                <button type="submit" class="btn btn-danger btn-sm">
+                    <i class="fas fa-trash"></i> Supprimer
+                </button>
+            </form>
+            <!-- Ajouter le bouton PDF -->
+           <a href="{{ path('app_recompense_admin_pdf', {'id': recompense.id}) }}" class="btn btn-primary btn-sm">
+    <i class="fas fa-file-pdf"></i> Télécharger en PDF
+</a>
+
+        </td>
+    </tr>
+{% else %}
                         <tr>
                             <td colspan="4" class="text-center text-danger">Aucune récompense trouvée.</td>
                         </tr>
@@ -43,9 +60,59 @@
                 </tbody>
             </table>
         </div>
-
         <div class="text-center mt-3">
             <a href="{{ path('app_recompense_admin_new') }}" class="btn btn-success"><i class="fas fa-plus"></i> Ajouter une Récompense</a>
         </div>
+
     </div>
+
+    <!-- JavaScript pour la recherche et le tri -->
+    <script>
+        function searchTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('recompenseTable');
+            const rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                let cells = rows[i].getElementsByTagName('td');
+                let matchFound = false;
+
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].textContent.toLowerCase().includes(filter)) {
+                        matchFound = true;
+                        break;
+                    }
+                }
+
+                rows[i].style.display = matchFound ? '' : 'none';
+            }
+        }
+
+        let sortAscending = true;
+
+        function sortTableByDate() {
+            const table = document.getElementById('recompenseTable');
+            const rows = Array.from(table.getElementsByTagName('tr')).slice(1); // Exclure l'en-tête
+            const tbody = table.getElementsByTagName('tbody')[0];
+
+            rows.sort((rowA, rowB) => {
+                let dateA = rowA.cells[2].getAttribute('data-date');
+                let dateB = rowB.cells[2].getAttribute('data-date');
+
+                if (!dateA) return 1;
+                if (!dateB) return -1;
+
+                dateA = new Date(dateA);
+                dateB = new Date(dateB);
+
+                return sortAscending ? dateA - dateB : dateB - dateA;
+            });
+
+            sortAscending = !sortAscending; // Inverser l'ordre du tri
+
+            tbody.innerHTML = ''; // Nettoyer le tbody
+            rows.forEach(row => tbody.appendChild(row)); // Ajouter les lignes triées
+        }
+    </script>
 {% endblock %}
