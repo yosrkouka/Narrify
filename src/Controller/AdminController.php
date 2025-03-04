@@ -9,10 +9,11 @@ use App\Repository\StoryRepository;
 use App\Repository\EnigmeRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Doctrine\ORM\EntityManagerInterface;
-use App\Entity\Enigme;
+use App\Entity\Enigme;use App\Entity\Story;
 use App\Form\EnigmeType;
 use App\Service\NotificationService;
 use Symfony\Component\HttpFoundation\JsonResponse;
+
 
 #[Route('/admin', name: 'admin_')]
 final class AdminController extends AbstractController
@@ -36,17 +37,4 @@ final class AdminController extends AbstractController
         ]);
     }
 
-    #[Route('/send', name: 'send_notification', methods: ['POST'])]
-    public function sendNotification(Request $request): JsonResponse
-    {
-        $data = json_decode($request->getContent(), true);
-        
-        if (!isset($data['message']) || empty($data['message'])) {
-            return new JsonResponse(['error' => 'Message is required'], 400);
-        }
-
-        $this->notificationService->sendNotification($data['message']);
-
-        return new JsonResponse(['success' => 'Notification sent successfully']);
-    }
 }

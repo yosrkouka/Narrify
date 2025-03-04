@@ -2,9 +2,6 @@
 
 {% block body %}
 <!-- Hero Section Begin -->
-<section class="hero">
-    <div class="container">
-        <div class="hero__slider owl-carousel">
 {% if roles is not empty %}
     {% for role in roles %}
         {% if role == 'ROLE_READER' %}
@@ -18,7 +15,12 @@
 {% else %}
     You are not logged in.
 {% endif %}
-<div id="notifications"></div>
+<section class="hero">
+    <div class="container">
+
+        <div class="hero__slider owl-carousel">
+
+
 
 
             {% for story in stories %}

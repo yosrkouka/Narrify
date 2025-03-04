@@ -523,3 +523,268 @@ select option {
   transform: rotateY(180deg);
 }
 
+
+/* Sidebar styles */
+.sidebar {
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: -250px; /* Sidebar starts off-screen */
+  width: 250px;
+  background-color: #343a40;
+  color: white;
+  padding-top: 20px;
+  transition: left 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.open {
+  left: 0; /* When open, sidebar will slide in */
+}
+
+.sidebar a {
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  display: block;
+  font-size: 16px;
+  transition: background-color 0.2s;
+}
+
+.sidebar a:hover {
+  background-color: #495057;
+}
+
+/* Toggle Button */
+.sidebar-toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  padding: 10px;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.sidebar-toggle-btn:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Content */
+.content {
+  transition: margin-left 0.3s ease;
+  padding: 20px;
+}
+
+.sidebar.open + .content {
+  margin-left: 250px; /* Shift content when sidebar is open */
+}
+
+/* Notification Dropdown */
+form .form-error {
+  color: red;
+  font-size: 0.875em;
+}
+
+/* Rendre les champs avec des erreurs de validation en rouge */
+form .form-group.has-error input,
+form .form-group.has-error select,
+form .form-group.has-error textarea {
+  border-color: red;
+}
+/* Style for the notification icon */
+#notificationDropdown {
+  position: relative;
+  font-size: 1.5rem;
+  color: white; /* Ensure the icon remains black */
+  text-decoration: none;
+}
+
+/* Style for the notification badge */
+#notificationCount {
+  background-color: red;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 3px 7px;
+  position: absolute;
+  top: 0;
+  right: -8px;
+}
+
+/* Style for the dropdown menu */
+.dropdown-menu {
+  min-width: 250px;
+  max-height: 300px;
+  overflow-y: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for each notification item */
+.dropdown-menu .dropdown-item {
+  font-size: 0.9rem;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  transition: background-color 0.3s ease;
+  color: black; /* Ensure text is black */
+}
+
+/* Hover effect */
+.dropdown-menu .dropdown-item:hover {
+  background-color: #f1f1f1;
+}
+
+/* Style for "No new notifications" */
+.text-muted {
+  font-size: 0.9rem;
+  text-align: center;
+  display: block;
+  padding: 10px;
+}
+.floating-btn {
+  position: fixed;
+  bottom: 20px; /* Position from the bottom of the screen */
+  right: 20px; /* Position from the right of the screen */
+  padding: 15px 30px;
+  font-size: 18px;
+  color: white;
+  background-color:rgb(145, 0, 0); /* Button color */
+  border-radius: 50px; /* Circular button */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* Ensure the button is above other content */
+  transition: all 0.3s ease;
+}
+
+.floating-btn:hover {
+  background-color:rgb(127, 0, 0); /* Darker color on hover */
+  transform: translateY(-3px); /* Lift effect */
+}
+
+.floating-btn:focus {
+  outline: none; /* Remove focus outline */
+}
+
+.floating-btn i {
+  margin-right: 8px; /* Space between the icon and text */
+}
+
+/*rating modal*/
+/* Modal */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Fixed positioning */
+  z-index: 1000;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* Centers the modal */
+  width: 80%;
+  max-width: 400px; /* Maximum width */
+  height: auto;
+   /* Transparent black background */
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  color:black;
+}
+
+/* Modal content */
+.modal-content {
+  background: #fff; /* Solid white background for content */
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  color: rgb(0, 0, 0);
+  /* Add shadow for depth */
+  font-family: 'Roboto', sans-serif; 
+  background-color: rgba(255, 255, 255, 0.752);/* Beautiful font */
+}
+.modal-content p {
+
+  text-align: center;
+  color: rgb(0, 0, 0);
+  
+  font-family: 'Roboto', sans-serif; 
+  /* Beautiful font */
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.close:hover {
+  color: #e74c3c; /* Red color on hover */
+}
+
+/* Rating stars */
+.rating i {
+  font-size: 30px;
+  color: #6d6666; /* Default empty star color */
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+.rating i.selected {
+  color: gold; /* Selected star color */
+}
+
+.rating i:hover {
+  color: gold; /* Hover effect for stars */
+}
+
+/* Submit button */
+#submitRating {
+  margin-top: 20px;
+  background-color: #ce7439; /* Beautiful blue */
+  color: white;
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#submitRating:hover {
+  background-color: #2980b9; /* Darker blue on hover */
+}
+
+/* Responsive modal */
+@media (max-width: 768px) {
+  .modal {
+      width: 90%;
+  }
+
+  .modal-content {
+      padding: 20px;
+  }
+
+  .rating i {
+      font-size: 25px; /* Smaller stars on mobile */
+  }
+}
+
+

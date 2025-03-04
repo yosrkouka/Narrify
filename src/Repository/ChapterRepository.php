@@ -40,4 +40,18 @@ class ChapterRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+    // src/Repository/ChapterRepository.php
+public function findNextChapter(Chapter $currentChapter): ?Chapter
+{
+    return $this->createQueryBuilder('c')
+        ->where('c.story = :story')
+        ->andWhere('c.tag > :currentTag') // Get the next chapter by tag
+        ->setParameter('story', $currentChapter->getStory())
+        ->setParameter('currentTag', $currentChapter->getTag())
+        ->orderBy('c.tag', 'ASC') // Order by ascending tag
+        ->setMaxResults(1) // Get only the next one
+        ->getQuery()
+        ->getOneOrNullResult();
+}
+
 }

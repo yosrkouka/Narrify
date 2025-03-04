@@ -4,46 +4,7 @@
 
 {% block body %}
 <style>
-.modal {
-    display: none; /* Caché par défaut */
-   
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 20%;
-    height: 20%;
-    background-color: rgba(0, 0, 0, 0.5);
 
-    justify-content: center;
-    align-items: center;
-}
-
-.modal-content {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    position: relative;
-    color:black;
-}
-
-.close {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 20px;
-    cursor: pointer;
-}
-.rating i {
-    font-size: 24px;
-    color: gray;
-    cursor: pointer;
-    transition: color 0.2s;
-}
-
-.rating i.selected {
-    color: gold;
-}
 
 
 </style>
@@ -98,7 +59,7 @@
                                 <i class="fa fa-heart-o"></i> Favoris
                             </a>
                             {% if firstChapter %}
-                                <a href="{{ path('app_chapter_show', { id: firstChapter.id }) }}" class="btn btn-primary" style="padding: 8px 20px; border-radius: 5px;">
+                                <a href="{{ path('app_chapter_show', { id: firstChapter.id }) }}" class="btn btn-info" style="padding: 8px 20px; border-radius: 5px;">
                                     Commencer
                                 </a>
                             {% else %}
@@ -159,15 +120,24 @@
                         <div class="anime__details__rating text-center">
     <div class="rating" id="rating-stars">
         {% for i in 1..5 %}
-            <a href="#"><i class="fa fa-star {% if i <= averageRating %}filled{% endif %}"></i></a>
+<a href="#">
+    <i class="fa 
+        {% if i <= averageRating %} fa-star 
+        {% elseif i - 1 < averageRating and averageRating < i %} fa-star-half-alt  
+        {% else %} fa-regular fa-star 
+        {% endif %}
+    "></i>
+</a>
+
         {% endfor %}
     </div>
-    <span>{{ averageRating }} Votes</span>
+    <span>Notée {{ averageRating|number_format(1, ',', ' ') }} /5</span>
 </div>
+
 
                         <!-- Section des chapitres -->
                         <div class="chapter-section mt-4">
-                            <h4>Chapitres</h4>
+                            <h4>.</h4>
                             {% for chapter in chapters %}
                                 <div class="chapter-box">
                                     <span>Chapitre {{ loop.index }}</span>
@@ -222,7 +192,7 @@
 <div id="ratingModal" class="modal" data-story-id="{{ story.id }}">
     <div class="modal-content">
         <span class="close">&times;</span>
-        <p style="color:black;">Would you like to rate this story?</p>
+        <p >Voulez-vous noter l'histoire?</p>
         <div class="rating">
             <i class="fa fa-star" data-value="1"></i>
             <i class="fa fa-star" data-value="2"></i>
@@ -230,7 +200,7 @@
             <i class="fa fa-star" data-value="4"></i>
             <i class="fa fa-star" data-value="5"></i>
         </div>
-        <button id="submitRating"><a href="#" id="submitLink" class="btn btn-secondary">Submit</a></button>
+      <a href="#" id="submitLink" >  <button id="submitRating">Submit</button></a>
     </div>
 </div>
 
@@ -239,7 +209,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     let rating = null;
     const storyId = document.getElementById("ratingModal").getAttribute("data-story-id");
-    
+
     // Show the modal after 3 seconds
     setTimeout(() => {
         document.getElementById("ratingModal").style.display = "flex";
@@ -262,7 +232,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Submit rating
+    // Submit rating without reloading
     const submitLink = document.getElementById("submitLink");
     submitLink.addEventListener("click", function (event) {
         event.preventDefault();
@@ -272,8 +242,19 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Redirect to the rate-story route with the storyId and selected rating
-         window.location.href = `/story/rate-story/${storyId}/${rating}`;
+        // Send rating via AJAX
+        fetch(`/story/rate-story/${storyId}/${rating}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.message === "Already rated") {
+                    alert("Vous avez déjà notez cette histoire.");
+                } else {
+                    alert("Note enregistrée!");
+                }
+                // Close the modal after submitting
+                document.getElementById("ratingModal").style.display = "none";
+            })
+            .catch(error => console.error("Error:", error));
     });
 
     // Function to highlight the stars based on the rating
@@ -287,6 +268,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+
 
 
 </script>

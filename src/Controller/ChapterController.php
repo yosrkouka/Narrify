@@ -10,7 +10,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-
+use App\Service\HuggingFaceAI;
+use Symfony\Component\HttpFoundation\JsonResponse;
 #[Route('/chapter')]
 final class ChapterController extends AbstractController
 {
@@ -34,25 +35,7 @@ final class ChapterController extends AbstractController
     $form->handleRequest($request);
 
     if ($form->isSubmitted() && $form->isValid()) {
-        // Get the content from the form
-        $content = $chapter->getContent();
-
-        // Define the path where to save the text file
-        $fileName = 'chapter_' . uniqid() . '.txt';
-        $filePath = $this->getParameter('kernel.project_dir') . '/public/uploads/' . $fileName;
-
-        // Save the content as a text file
-        file_put_contents($filePath, $content);
-
-        // Set the file path in the Chapter entity (store the path in the 'content' column)
-        $rawContent = $form->get('content')->getData();
-        $allowedTags = '<p><br><strong><em><u><a><h1><h2><h3>'; // Allow these tags
-        $cleanedContent = strip_tags($rawContent, $allowedTags); // Clean the content
-
-        // Set the cleaned content
-        $chapter->setContent($cleanedContent);
-
-        // Persist the Chapter entity
+        
         $entityManager->persist($chapter);
         $entityManager->flush();
 
@@ -68,13 +51,16 @@ final class ChapterController extends AbstractController
 }
 
     #[Route('/{id}', name: 'app_chapter_show', methods: ['GET'])]
-    public function show(Chapter $chapter, ChapterRepository $chapterRepository, StoryRepository $storyRepository): Response
+    public function show(Chapter $chapter, ChapterRepository $chapterRepository, StoryRepository $storyRepository  ): Response
     {
         $lastChapter = $chapterRepository->findOneBy(
             ['story' => $chapter->getStory()],  
             ['tag' => 'DESC'] 
         );
-        
+   
+        // Fetch the next chapter using the repository method
+        $nextChapter = $chapterRepository->findNextChapter($chapter);
+    
         // Ensure to load the 'choices' properly with the 'leftJoin'
         $chapter = $chapterRepository->createQueryBuilder('c')
             ->leftJoin('c.choices', 'choice')
@@ -83,16 +69,48 @@ final class ChapterController extends AbstractController
             ->setParameter('id', $chapter->getId())
             ->getQuery()
             ->getOneOrNullResult();
-        $story=$chapter->getStory();
+        
         if (!$chapter) {
             throw $this->createNotFoundException('Chapter not found');
         }
-
+    
         return $this->render('chapter/show.html.twig', [
             'chapter' => $chapter,
-            'story' => $story,
-            'lastChapter' =>$lastChapter
+            'story' => $chapter->getStory(),
+            'lastChapter' => $lastChapter,
+            'nextChapter' => $nextChapter,
+            
         ]);
+    }
+
+
+    
+    #[Route('/AIgenerated/{id}', name: 'app_chapter_AI')]
+    public function aigenerated(Chapter $chapter, ChapterRepository $chapterRepository, HuggingFaceAI $huggingFaceAI)
+    {
+    // Fetch the last chapter of the same story
+    $lastChapter = $chapterRepository->findOneBy(
+        ['story' => $chapter->getStory()],
+        ['tag' => 'DESC']
+    );
+    $story= $chapter->getStory();
+    // Handle case where no last chapter is found
+    if (!$lastChapter) {
+        throw $this->createNotFoundException('No previous chapter found.');
+    }
+
+    // Generate AI chapter content based on the last chapter's content
+    $aichapter = $huggingFaceAI->generateFinalChapter($lastChapter->getContent());
+
+    // Handle failure in AI generation
+    
+
+    // Render the template with the generated AI content
+    return $this->render('chapter/aiGenerated.html.twig', [
+        'aiChapter' => $aichapter,
+        'story' => $story,
+        'chapter' => $chapter
+    ]);
     }
 
     #[Route('/{id}/edit', name: 'app_chapter_edit', methods: ['GET', 'POST'])]
@@ -156,6 +174,6 @@ public function viewContent(Chapter $chapter): Response
         'content' => nl2br(htmlspecialchars($content)), // Preserve formatting
     ]);
 }
-
+    
 
 }
