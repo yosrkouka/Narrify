@@ -178,10 +178,13 @@
 /* Bouton flottant */
 .floating-action-button {
     position: fixed;
-    bottom: 40px;
-    right: 40px;
+    bottom: 80px;
+    right: 50px;
     z-index: 1000;
+
 }
+
+
 
 .btn-create {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));

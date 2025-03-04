@@ -6,6 +6,36 @@
     {{ parent() }}
     <link rel="stylesheet" href="{{ asset('css/evenement.css') }}">
     <style>
+    .floating-btn {
+    position: fixed;
+    bottom: 20px; /* Position from the bottom of the screen */
+    right: 20px; /* Position from the right of the screen */
+    padding: 15px 30px;
+    font-size: 18px;
+    color: white;
+    background-color:rgb(145, 0, 0); /* Button color */
+    border-radius: 50px; /* Circular button */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999; /* Ensure the button is above other content */
+    transition: all 0.3s ease;
+}
+
+.floating-btn:hover {
+    background-color:rgb(127, 0, 0); /* Darker color on hover */
+    transform: translateY(-3px); /* Lift effect */
+}
+
+.floating-btn:focus {
+    outline: none; /* Remove focus outline */
+}
+
+.floating-btn i {
+    margin-right: 8px; /* Space between the icon and text */
+}
         .top-donateurs-container {
             background: white;
             border-radius: 10px;
@@ -209,7 +239,7 @@
             {% endfor %}
         </div>
 
-        <div class="floating-action-button">
+        <div class="floating-action-button ">
             <a href="{{ path('app_evenement_new') }}" class="btn-create">
                 <i class="fas fa-plus-circle"></i>
                 <span>Créer un nouvel événement</span>
