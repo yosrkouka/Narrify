@@ -2,13 +2,14 @@
 namespace App\Controller;
 
 use App\Entity\User;
-use App\Form\UserType;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 
 #[Route('/admin/user')]
 final class UserAdminController extends AbstractController
@@ -61,67 +62,81 @@ final class UserAdminController extends AbstractController
     
         // If not AJAX, return the full page
         return $this->render('user_admin/index.html.twig', [
+            'users' => $userRepository->findAll(),
             'users' => $users,
             'currentPage' => $page,
             'totalPages' => $totalPages,
             'searchQuery' => $searchQuery, // Return the search query for the initial load
         ]);
     }
-    
 
+     
 
     #[Route('/new', name: 'app_admin_user_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
-        $user = new User();
-        $form = $this->createForm(UserType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_admin_user_index');
-        }
-
-        return $this->render('user_admin/new.html.twig', [
-            'form' => $form,
-        ]);
-    }
-
-    #[Route('/{id}', name: 'app_admin_user_show', methods: ['GET'])]
-    public function show(User $user): Response
-    {
-        return $this->render('user_admin/show.html.twig', [
-            'user' => $user,
-        ]);
-    }
-
-    #[Route('/{id}/edit', name: 'app_admin_user_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, User $user, EntityManagerInterface $entityManager): Response
-    {
-        $form = $this->createForm(UserType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-            return $this->redirectToRoute('app_admin_user_index');
-        }
-
-        return $this->render('user_admin/edit.html.twig', [
-            'form' => $form,
-            'user' => $user,
-        ]);
-    }
-
-    #[Route('/{id}/delete', name: 'app_admin_user_delete', methods: ['POST'])]
-    public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
-    {
-        if ($this->isCsrfTokenValid('delete' . $user->getId(), $request->request->get('_token'))) {
-            $entityManager->remove($user);
-            $entityManager->flush();
-        }
-
+        // Your logic for creating a new user
         return $this->redirectToRoute('app_admin_user_index');
+    }
+
+    #[Route('/download/pdf', name: 'app_admin_user_download_pdf', methods: ['GET'])]
+    public function downloadPdf(UserRepository $userRepository): Response
+    {
+        $users = $userRepository->findAll();
+        $options = new Options();
+        $options->set('defaultFont', 'Arial');
+        $dompdf = new Dompdf($options);
+
+        $html = $this->renderView('user_admin/pdf.html.twig', ['users' => $users]);
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+
+        return $dompdf->stream('users.pdf', ['Attachment' => true]);
+    }
+
+    #[Route('/download/pdf/{id}', name: 'app_admin_user_download_pdf', methods: ['GET'])]
+    public function downloadUserPdf(User $user): Response
+    {
+        $options = new Options();
+        $options->set('defaultFont', 'Arial');
+        $dompdf = new Dompdf($options);
+
+        $html = $this->renderView('user_admin/user_pdf.html.twig', ['user' => $user]);
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+
+        return $dompdf->stream('user_' . $user->getId() . '.pdf', ['Attachment' => true]);
+    }
+
+    #[Route('/test', name: 'app_test', methods: ['GET'])]
+    public function test(): Response
+    {
+        return new Response('Test successful!');
+    }
+
+    #[Route('/pdf/{id}', name: 'app_user_pdf', methods: ['GET'])]
+    public function generatePdf(User $user): Response
+    {
+        $pdfOptions = new Options();
+        $pdfOptions->set('defaultFont', 'Arial');
+        $pdfOptions->setIsRemoteEnabled(true);
+        
+        $dompdf = new Dompdf($pdfOptions);
+        $html = $this->renderView('user_admin/user_pdf.html.twig', ['user' => $user]);
+        
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+
+        return new Response(
+            $dompdf->output(),
+            Response::HTTP_OK,
+            [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="user_' . $user->getId() . '.pdf"'
+            ]
+        );
     }
 }
